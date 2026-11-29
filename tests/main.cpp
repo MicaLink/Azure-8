@@ -69,6 +69,13 @@ void TestMemoryBoundaryWrite16High();
 void TestReset();
 
 //-----------------------------------------------------
+// Protection Tests
+//-----------------------------------------------------
+
+void TestInvalidOpcode();
+void TestInvalidRegister();
+
+//-----------------------------------------------------
 // Instructions
 //-----------------------------------------------------
 
@@ -90,6 +97,9 @@ void TestCMP();
 void TestJMP();
 void TestJZ();
 void TestJNZ();
+
+void TestNOP();
+void TestHLT();
 
 //-----------------------------------------------------
 // Main
@@ -182,6 +192,9 @@ int main()
     TestJZ();
     TestJNZ();
 
+    TestNOP();
+    TestHLT();
+
     printf("Instruction Tests Passed\n\n");
 
     //-----------------------------------------------------
@@ -231,6 +244,17 @@ int main()
     TestReset();
 
     printf("CPU Tests Passed\n\n");
+
+    //-------------------------------------------------
+    // Protection Tests
+    //-------------------------------------------------
+
+    printf("Running Protection tests...\n");
+
+    TestInvalidOpcode();
+    TestInvalidRegister();
+
+    printf("Protection Tests Passed\n\n");
 
     //-------------------------------------------------
     // Success

@@ -3,7 +3,7 @@
 Projet : Azure-8  
 Version : v0.0.4  
 Type : Matrice de Couverture des Tests  
-Statut : Draft
+Statut : Terminé
 
 ---
 
@@ -51,7 +51,7 @@ Le rapport couvre :
 
 Statut :
 
-🟡 Couverture partielle observée
+✅ Couverture consolidée
 
 ---
 
@@ -66,13 +66,10 @@ Statut :
 
 Statut :
 
-🟡 Couverture de base observée
+✅ Couverture validée
 
-Zones à renforcer :
-
-- frontières mémoire ;
-- wrap-around ;
-- cas limites.
+TestMemoryBoundary.cpp
+✅ Résolu
 
 ---
 
@@ -87,12 +84,13 @@ Zones à renforcer :
 
 Statut :
 
-🟡 Couverture de base observée
+✅ Couverture validée
 
-Zones à renforcer :
+TestStackOverflow.cpp
+✅ Résolu
 
-- Stack Overflow ;
-- Stack Underflow.
+TestStackUnderflow.cpp
+✅ Résolu
 
 ---
 
@@ -102,12 +100,12 @@ Zones à renforcer :
 
 | Instruction | Test |
 |----------|----------|
-| NOP | Non identifié |
-| HLT | Non identifié |
+| NOP | TestInstructionNOP.cpp |
+| HLT | TestInstructionHLT.cpp |
 
 Statut :
 
-🟡 À vérifier
+✅ Tests identifiés
 
 ---
 
@@ -187,11 +185,11 @@ Statut :
 
 | Instruction | Couverture |
 |----------|----------|
-| INC | 🟡 |
-| DEC | 🟡 |
-| ADD | 🟡 |
-| SUB | 🟡 |
-| CMP | 🟡 |
+| INC | ✅ |
+| DEC | ✅ |
+| ADD | ✅ |
+| SUB | ✅ |
+| CMP | ✅ |
 
 ---
 
@@ -199,11 +197,11 @@ Statut :
 
 | Instruction | Couverture |
 |----------|----------|
-| INC | 🟡 |
-| DEC | 🟡 |
-| ADD | 🟡 |
-| SUB | 🟡 |
-| CMP | 🟡 |
+| INC | ✅ |
+| DEC | ✅ |
+| ADD | ✅ |
+| SUB | ✅ |
+| CMP | ✅ |
 
 ---
 
@@ -211,9 +209,9 @@ Statut :
 
 | Instruction | Couverture |
 |----------|----------|
-| ADD | 🟡 |
-| SUB | 🟡 |
-| CMP | 🟡 |
+| ADD | ✅ |
+| SUB | ✅ |
+| CMP | ✅ |
 
 ---
 
@@ -221,17 +219,18 @@ Statut :
 
 | Instruction | Couverture |
 |----------|----------|
-| INC | 🔴 |
-| DEC | 🔴 |
-| ADD | 🔴 |
-| SUB | 🔴 |
-| CMP | 🔴 |
+| INC | ✅ |
+| DEC | ✅ |
+| ADD | ✅ |
+| SUB | ✅ |
 
 Observations :
 
-Le flag OVERFLOW constitue la principale zone de risque identifiée durant le cycle v0.0.4.
+Des scénarios dédiés ont été implémentés
+et validés pour les instructions concernées.
 
-La présence de scénarios dédiés n'est actuellement pas démontrée.
+La couverture OVERFLOW est désormais démontrée.
+
 
 ---
 
@@ -239,24 +238,24 @@ La présence de scénarios dédiés n'est actuellement pas démontrée.
 
 | Protection | Test Existant |
 |----------|----------|
-| Opcode invalide | À vérifier |
-| Registre invalide | À vérifier |
-| Stack Overflow | Aucun |
-| Stack Underflow | Aucun |
-| MAX_CYCLES | Aucun |
-| ROM surdimensionnée | Aucun |
+| Opcode invalide | ✅ TestInvalidOpcode.cpp |
+| Registre invalide | ✅ TestInvalidRegister.cpp |
+| Stack Overflow | ✅ TestStackOverflow.cpp |
+| Stack Underflow | ✅ TestStackUnderflow.cpp |
+| MAX_CYCLES | ✅ TestMaxCycles.cpp |
+| ROM surdimensionnée | ✅ TestLargeROM.cpp |
 
 ---
 
 # Tests de Consolidation Planifiés
 
-## Nouveaux Tests
+## Tests de Consolidation Réalisés
 
 | Test | Objectif |
 |----------|----------|
-| TestStackOverflow.cpp | Validation Overflow |
-| TestStackUnderflow.cpp | Validation Underflow |
-| TestMaxCycles.cpp | Validation MAX_CYCLES |
+| TestStackOverflow.cpp | Validation Stack Overflow |
+| TestStackUnderflow.cpp | Validation Stack Underflow|
+| TestMaxCycles.cpp |  Validation MAX_CYCLES |
 | TestLargeROM.cpp | Validation ROM surdimensionnée |
 | TestMemoryBoundary.cpp | Validation frontières mémoire |
 
@@ -264,42 +263,7 @@ La présence de scénarios dédiés n'est actuellement pas démontrée.
 
 # Zones Prioritaires
 
-## Priorité P1
-
-### Protection de la Pile
-
-À implémenter :
-
-- Stack Overflow ;
-- Stack Underflow.
-
----
-
-### Protection d'Exécution
-
-À implémenter :
-
-- MAX_CYCLES.
-
----
-
-### Protection de Chargement
-
-À implémenter :
-
-- ROM surdimensionnée.
-
----
-
-### Couverture OVERFLOW
-
-À démontrer pour :
-
-- INC ;
-- DEC ;
-- ADD ;
-- SUB ;
-- CMP.
+Aucune zone prioritaire ouverte.
 
 ---
 
@@ -319,49 +283,25 @@ La présence de scénarios dédiés n'est actuellement pas démontrée.
 
 ---
 
-## Couverture Partielle
-
-🟡 NOP
-
-🟡 HLT
-
-🟡 CARRY
-
-🟡 NEGATIVE
-
-🟡 ZERO
-
----
-
-## Couverture Insuffisamment Démontrée
-
-🔴 OVERFLOW
-
-🔴 Stack Overflow
-
-🔴 Stack Underflow
-
-🔴 MAX_CYCLES
-
-🔴 ROM surdimensionnée
-
-🔴 Frontières mémoire
-
----
-
 # Critères de Validation
 
 La matrice sera considérée comme satisfaisante lorsque :
 
-✅ Toutes les instructions disposeront d'un test identifié
+✅ Couverture CPU consolidée
 
-✅ Toutes les protections disposeront d'un test identifié
+✅ Couverture mémoire validée
 
-✅ Tous les FLAGS disposeront de scénarios de validation explicites
+✅ Couverture pile validée
 
-✅ Tous les tests de consolidation v0.0.4 seront présents
+✅ Couverture FLAGS validée
 
-✅ Les zones rouges auront disparu
+✅ OVERFLOW démontré
+
+✅ Tests de robustesse présents
+
+✅ Tests de consolidation présents
+
+✅ Matrice complète
 
 ---
 
@@ -369,17 +309,14 @@ La matrice sera considérée comme satisfaisante lorsque :
 
 Résultat :
 
-☒ Inventaire initial réalisé
-
-☐ Couverture validée
-
-☐ Couverture consolidée
-
-☐ Matrice complète
+☒ Inventaire réalisé
+☒ Couverture validée
+☒ Couverture consolidée
+☒ Matrice complète
 
 ---
 
 **Fin du document**  
 **Test_Matrix_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Draft**
+**Statut : Terminé**

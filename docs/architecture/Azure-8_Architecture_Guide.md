@@ -10,7 +10,7 @@
 >
 > Public cible : **Développeurs et contributeurs**
 >
-> Version du module : **v0.0.3**
+> Version du module : **v0.0.4**
 
 ---
 
@@ -20,7 +20,6 @@ Ce document décrit l'organisation interne du projet Azure‑8.
 
 Son objectif est d'aider les développeurs à comprendre :
 
-```txt
 La structure du projet
 
 Les responsabilités de chaque composant
@@ -30,7 +29,6 @@ Le flux d'exécution
 Les règles d'évolution du code
 
 Le processus d'ajout de fonctionnalités
-```
 
 Contrairement aux spécifications techniques, ce document explique l'architecture logicielle du projet et la manière dont ses composants collaborent.
 
@@ -40,7 +38,6 @@ Contrairement aux spécifications techniques, ce document explique l'architectur
 
 Azure‑8 repose sur cinq principes fondamentaux :
 
-```txt
 Simplicité
 
 Lisibilité
@@ -50,7 +47,6 @@ Modularité
 Testabilité
 
 Documentation
-```
 
 Chaque évolution doit respecter ces principes.
 
@@ -60,7 +56,7 @@ Chaque évolution doit respecter ces principes.
 
 Architecture logique :
 
-```txt
+
                      ROM
                       │
                       ▼
@@ -91,13 +87,10 @@ Le mécanisme de pile n'est pas implémenté comme une classe autonome.
 La pile est réalisée conjointement par le registre SP, les fonctions Push8(),
 Pop8(), Push16(), Pop16() du CPU et l'espace mémoire associé.
 
-```
-
 ---
 
 # Organisation du Dépôt
 
-```txt
 Azure-8/
 
 ├── assets/
@@ -112,7 +105,6 @@ Azure-8/
 ├── CHANGELOG.md
 ├── LICENSE
 └── azure8.module.json
-```
 
 ---
 
@@ -120,30 +112,31 @@ Azure-8/
 
 L'intégralité du moteur est située dans :
 
-```txt
 src/
-```
 
 ---
 
 ## Structure
 
-```txt
 src/
 
-├── main.cpp
-
 ├── Azure8/
+
 │   ├── CPU.cpp
 │   ├── CPU.h
 │   ├── Memory.cpp
 │   ├── Memory.h
 │   ├── Emulator.cpp
-│   └── Emulator.h
+│   ├── Emulator.h
+│   │
+│   └── CPU/
+│       ├── CPUFlags.cpp
+│       ├── CPUFlags.h
+│       ├── CPUInstructions.cpp
+│       └── CPUInstructions.h
 │
 └── Core/
     └── Type.h
-```
 
 ---
 
@@ -153,7 +146,6 @@ src/
 
 Le CPU est chargé de :
 
-```txt
 Lire les opcodes
 
 Décoder les instructions
@@ -163,17 +155,14 @@ Exécuter les instructions
 Mettre à jour les registres
 
 Mettre à jour les FLAGS
-```
 
 ---
 
 ## Fichiers
 
-```txt
 CPU.cpp
 
 CPU.h
-```
 
 ---
 
@@ -181,7 +170,6 @@ CPU.h
 
 ### Utilisateur
 
-```txt
 A
 
 B
@@ -189,19 +177,16 @@ B
 C
 
 D
-```
 
 ---
 
 ### Système
 
-```txt
 PC
 
 SP
 
 FLAGS
-```
 
 ---
 
@@ -209,7 +194,6 @@ FLAGS
 
 Chaque instruction suit :
 
-```txt
 FETCH
 
 ↓
@@ -219,7 +203,6 @@ DECODE
 ↓
 
 EXECUTE
-```
 
 ---
 
@@ -229,7 +212,6 @@ EXECUTE
 
 Le composant mémoire fournit :
 
-```txt
 Lecture mémoire
 
 Écriture mémoire
@@ -237,37 +219,30 @@ Lecture mémoire
 Stockage ROM
 
 Support pile
-```
 
 ---
 
 ## Fichiers
 
-```txt
 Memory.cpp
 
 Memory.h
-```
 
 ---
 
 ## Adresse Mémoire
 
-```txt
 0x0000
 
 ↓
 
 0xFFFF
-```
 
 ---
 
 ## Taille
 
-```txt
 64 Ko
-```
 
 ---
 
@@ -277,7 +252,6 @@ La pile n'est pas implémentée dans une classe spécifique.
 
 Elle est gérée par :
 
-```txt
 CPU
 
 +
@@ -287,13 +261,11 @@ Memory
 +
 
 SP
-```
 
 ---
 
 ## Fonctions
 
-```txt
 Push8()
 
 Pop8()
@@ -301,13 +273,11 @@ Pop8()
 Push16()
 
 Pop16()
-```
 
 ---
 
 ## Utilisation
 
-```txt
 PUSH
 
 POP
@@ -315,7 +285,6 @@ POP
 CALL
 
 RET
-```
 
 ---
 
@@ -329,29 +298,24 @@ L'émulateur orchestre l'ensemble du système.
 
 ## Fichiers
 
-```txt
 Emulator.cpp
 
 Emulator.h
-```
 
 ---
 
 ## Fonctions Principales
 
-```txt
 Reset()
 
 LoadROM()
 
 Run()
-```
 
 ---
 
 ## Flux de Démarrage
 
-```txt
 Créer Emulator
 
 ↓
@@ -365,7 +329,6 @@ LoadROM()
 ↓
 
 Run()
-```
 
 ---
 
@@ -373,15 +336,12 @@ Run()
 
 Les ROMs sont stockées dans :
 
-```txt
 roms/
-```
 
 ---
 
 ## Processus
 
-```txt
 Lecture du fichier
 
 ↓
@@ -395,7 +355,6 @@ Initialisation CPU
 ↓
 
 Exécution
-```
 
 ---
 
@@ -403,37 +362,30 @@ Exécution
 
 Version actuelle :
 
-```txt
-v0.0.3
-```
+v0.0.4
 
 ---
 
 ## Contrôle CPU
 
-```txt
 NOP
 
 HLT
-```
 
 ---
 
 ## Manipulation des Données
 
-```txt
 MOV
 
 LOAD
 
 STORE
-```
 
 ---
 
 ## Gestion de Pile
 
-```txt
 PUSH
 
 POP
@@ -441,13 +393,11 @@ POP
 CALL
 
 RET
-```
 
 ---
 
 ## Arithmétique
 
-```txt
 INC
 
 DEC
@@ -455,27 +405,22 @@ DEC
 ADD
 
 SUB
-```
 
 ---
 
 ## Comparaison
 
-```txt
 CMP
-```
 
 ---
 
 ## Branchements
 
-```txt
 JMP
 
 JZ
 
 JNZ
-```
 
 ---
 
@@ -487,21 +432,17 @@ Toute nouvelle instruction doit suivre la procédure suivante.
 
 ## Étape 1
 
-Implémentation dans :
+Déclaration de l'instruction dans CPU.h
 
-```txt
-CPU.cpp
-```
+Implémentation dans CPUInstructions.cpp
+
+Ajout du dispatch dans CPU.cpp
 
 ---
 
 ## Étape 2
 
-Ajout de la définition dans :
-
-```txt
-Azure-8_Instruction_Set_vX.X.X.md
-```
+Ajout dans Azure-8_Instruction_Set_vX.X.X.md
 
 ---
 
@@ -509,15 +450,11 @@ Azure-8_Instruction_Set_vX.X.X.md
 
 Création d'une ROM dédiée :
 
-```txt
 roms/
-```
 
 Exemple :
 
-```txt
 newinstruction.rom
-```
 
 ---
 
@@ -525,9 +462,7 @@ newinstruction.rom
 
 Création d'un test dédié :
 
-```txt
 TestInstructionXXX.cpp
-```
 
 ---
 
@@ -535,11 +470,9 @@ TestInstructionXXX.cpp
 
 Validation des tests
 
-```txt
 Build Debug
 
 Build Release
-```
 
 ---
 
@@ -551,9 +484,7 @@ Les tests sont séparés du moteur.
 
 ## Répertoire
 
-```txt
 tests/
-```
 
 ---
 
@@ -561,7 +492,6 @@ tests/
 
 ### Infrastructure
 
-```txt
 TestCPU
 
 TestMemory
@@ -569,23 +499,18 @@ TestMemory
 TestStack
 
 TestFlags
-```
 
 ---
 
 ### Instructions
 
-```txt
 Un fichier par instruction.
-```
 
 Exemple :
 
-```txt
 TestInstructionADD.cpp
 
 TestInstructionSUB.cpp
-```
 
 ---
 
@@ -597,33 +522,27 @@ Les ROMs sont organisées suivant leur objectif.
 
 ## Fondamentales
 
-```txt
 nop.rom
 
 halt.rom
 
 invalid.rom
-```
 
 ---
 
 ## Instructions
 
-```txt
 Une ROM par instruction.
-```
 
 ---
 
 ## Infrastructure
 
-```txt
 memory16.rom
 
 stack8.rom
 
 stack16.rom
-```
 
 ---
 
@@ -631,7 +550,6 @@ stack16.rom
 
 Toute modification du moteur doit respecter :
 
-```txt
 Code
 
 ↓
@@ -645,7 +563,6 @@ ROM
 ↓
 
 Documentation
-```
 
 Une fonctionnalité n'est considérée comme terminée que lorsque les quatre éléments sont présents.
 
@@ -655,7 +572,6 @@ Une fonctionnalité n'est considérée comme terminée que lorsque les quatre é
 
 Les nouvelles contributions doivent :
 
-```txt
 Préserver la lisibilité
 
 Préserver la simplicité
@@ -663,7 +579,6 @@ Préserver la simplicité
 Préserver les tests
 
 Préserver la documentation
-```
 
 ---
 
@@ -671,7 +586,6 @@ Préserver la documentation
 
 Les extensions prévues concernent :
 
-```txt
 Azure8-SDK
 
 Azure8-IDE
@@ -679,7 +593,6 @@ Azure8-IDE
 Outils avancés
 
 Intégration AzureEngine
-```
 
 Ces projets ne doivent pas modifier l'architecture fondamentale du cœur Azure‑8.
 
@@ -689,7 +602,6 @@ Ces projets ne doivent pas modifier l'architecture fondamentale du cœur Azure�
 
 L'architecture Azure‑8 repose sur un ensemble réduit de composants clairement séparés :
 
-```txt
 CPU
 
 Memory
@@ -701,7 +613,6 @@ Emulator
 ROMs
 
 Tests
-```
 
 Cette organisation garantit un code simple à comprendre, facile à tester et facile à maintenir.
 

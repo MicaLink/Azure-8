@@ -91,6 +91,10 @@
                 "tests\\TestMemoryBoundary.cpp",
                 "tests\\TestLargeROM.cpp",
                 "tests\\TestMaxCycles.cpp",
+                "tests\\TestInvalidOpcode.cpp",
+                "tests\\TestInvalidRegister.cpp",
+                "tests\\TestInstructionNOP.cpp",
+                "tests\\TestInstructionHLT.cpp",
 
                 "tests\\TestInstructionMOV.cpp",
                 "tests\\TestInstructionLOAD.cpp",

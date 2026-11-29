@@ -44,8 +44,8 @@ Ce principe s'applique notamment à :
 | Refactorisation | ✅ |
 | Tests | ✅ |
 | Couverture FLAGS | ✅ |
-| Documentation | 🟡 |
-| Audits | 🟡 |
+| Documentation | ✅ |
+| Audits | ✅ |
 
 Légende :
 
@@ -90,7 +90,7 @@ Légende :
 | Élément | État |
 |----------|----------|
 | Opcode invalide | ✅ |
-| Registre invalide | ⚪ |
+| Registre invalide | ✅ |
 | MAX_CYCLES | ✅ |
 
 ---
@@ -315,13 +315,13 @@ Supprimer uniquement les complexités inutiles.
 
 ## Harmonisation
 
-☐ Rapports harmonisés
+☒ Rapports harmonisés
 
-☐ Roadmaps harmonisées
+☒ Roadmaps harmonisées
 
-☐ Documents de release harmonisés
+☒ Documents de release harmonisés
 
-☐ Références croisées vérifiées
+☒ Références croisées vérifiées
 
 ---
 
@@ -391,9 +391,9 @@ Le cœur Azure‑8 est considéré comme consolidé lorsque :
 
 ✅ FLAGS correctement couverts
 
-🟡 Documentation harmonisée
+✅ Documentation harmonisée
 
-🟡 Audits clôturés
+✅ Audits clôturés
 
 ✅ Aucun point critique ouvert
 
@@ -409,10 +409,10 @@ Consolidation technique
 ✅ Terminée
 
 Consolidation documentaire
-🟡 En finalisation
+✅ Terminée
 
 Audits de clôture
-🟡 En cours
+✅ Terminés
 
 ---
 
