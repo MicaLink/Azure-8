@@ -149,8 +149,13 @@ Fichiers :
 
 ```txt
 CPU.cpp
-
 CPU.h
+
+CPUFlags.cpp
+CPUFlags.h
+
+CPUInstructions.cpp
+CPUInstructions.h
 ```
 
 ---
@@ -202,22 +207,20 @@ Responsabilités :
 
 ```txt
 src/
-
 ├── main.cpp
-
 ├── Azure8/
-│   │
 │   ├── CPU.cpp
 │   ├── CPU.h
-│   │
 │   ├── Memory.cpp
 │   ├── Memory.h
-│   │
 │   ├── Emulator.cpp
-│   └── Emulator.h
-│
+│   ├── Emulator.h
+│   └── CPU/
+│       ├── CPUFlags.cpp
+│       ├── CPUFlags.h
+│       ├── CPUInstructions.cpp
+│       └── CPUInstructions.h
 └── Core/
-    │
     └── Type.h
 ```
 
@@ -477,6 +480,12 @@ Validation mémoire
 Validation pile
 
 Validation instructions
+
+Validation FLAGS
+
+Validation protections
+
+Validation robustesse
 ```
 
 ---
@@ -585,7 +594,7 @@ Aucune de ces fonctionnalités ne modifie l'architecture fondamentale du cœur A
 
 ---
 
-# Architecture v0.0.3
+# Architecture v0.0.4
 
 État actuel :
 

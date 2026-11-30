@@ -14,7 +14,7 @@
 >
 > Type : **Machine**
 >
-> Version du module : **0.0.3**
+> Version du module : **0.0.4**
 
 ---
 
@@ -101,7 +101,7 @@ Thomas GALLIOT
 ## Version
 
 ```txt
-0.0.3
+0.0.4
 ```
 
 ---
@@ -548,7 +548,7 @@ azure8.module.json
 {
     "id": "azure8",
     "name": "Azure-8",
-    "version": "0.0.3",
+    "version": "0.0.4",
     "type": "machine",
     "author": "Thomas GALLIOT"
 }
@@ -664,6 +664,17 @@ TestMemory
 TestStack
 
 TestFlags
+
+TestInvalidOpcode.cpp
+TestInvalidRegister.cpp
+
+TestMemoryBoundary.cpp
+
+TestStackOverflow.cpp
+TestStackUnderflow.cpp
+
+TestMaxCycles.cpp
+TestLargeROM.cpp
 ```
 
 ---
@@ -671,6 +682,8 @@ TestFlags
 ## Instructions
 
 ```txt
+TestInstructionNOP.cpp
+TestInstructionHLT.cpp
 TestInstructionMOV.cpp
 TestInstructionLOAD.cpp
 TestInstructionSTORE.cpp
@@ -693,15 +706,15 @@ TestInstructionJNZ.cpp
 
 # Intégration Future
 
-Azure‑8 servira de base pour :
+Azure‑8 servira de module de référence pour :
 
-```txt
+AzureLauncher
+
 Azure8-SDK
 
 Azure8-IDE
 
-AzureEngine Launcher
-```
+Les futurs modules Azure
 
 ---
 
@@ -726,7 +739,7 @@ Préparer les futurs modules
 ## Fonctionnalités
 
 ```txt
-Complètes pour v0.0.3
+Complètes pour 0.0.4
 ```
 
 ---
@@ -750,7 +763,7 @@ Complète
 ## Release
 
 ```txt
-En préparation
+Validée
 ```
 
 ---

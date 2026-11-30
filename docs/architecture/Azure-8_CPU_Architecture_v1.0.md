@@ -393,7 +393,7 @@ si nécessaire.
 Version :
 
 ```txt
-v0.0.3
+v0.0.4
 ```
 
 ---
@@ -514,7 +514,7 @@ sans provoquer de comportement imprévisible.
 
 # Limitations Actuelles
 
-Version v0.0.3 :
+Version v0.0.4 :
 
 ```txt
 Pas d'interruptions

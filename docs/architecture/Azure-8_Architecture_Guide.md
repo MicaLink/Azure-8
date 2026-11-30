@@ -587,17 +587,30 @@ Préserver la documentation
 
 # Architecture Future
 
-Les extensions prévues concernent :
+Azure‑8 est conçu pour s'intégrer à l'écosystème Azure.
 
-Azure8-SDK
+Les évolutions prévues concernent notamment :
 
-Azure8-IDE
+- AzureLauncher
+- Azure8-SDK
+- Azure8-IDE
+- Outils avancés
+- Intégration avec les futurs modules Azure
 
-Outils avancés
+Ces évolutions sont décrites dans :
 
-Intégration AzureEngine
+Azure_Ecosystem_Architecture_v1.0.md
 
-Ces projets ne doivent pas modifier l'architecture fondamentale du cœur Azure‑8.
+Elles ne doivent pas modifier l'architecture fondamentale du cœur Azure‑8.
+
+---
+
+# Documents Associés
+
+- Azure_Ecosystem_Architecture_v1.0.md
+- Azure-8_Module_Specification_v1.0.md
+- Azure-8_Architecture_Overview_v1.0.md
+- Azure-8_CPU_Architecture_v1.0.md
 
 ---
 

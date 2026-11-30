@@ -1,235 +1,448 @@
-Projet : Azure-8
-Version : v0.0.4
-Type : Checklist d'Audit Documentaire
-Statut : En cours
-
-1. Structure Générale
-Arborescence
-
-☐ Aucun document orphelin
-
-☐ Aucun document dupliqué
-
-☐ Aucun dossier vide inutile
-
-☐ Organisation cohérente
-
-☐ Convention de nommage respectée
-
-Dossiers validés
-
-☐ architecture
-
-☐ developpement
-
-☐ releases
-
-☐ reports
-
-☐ roadmap
-
-☐ security
-
-☐ specifications
-
-☐ archive
-
-2. Documentation d'Architecture
-Documents
-
-☐ Azure-8_Architecture_Guide.md
-
-☐ Azure-8_Architecture_Overview_v1.0.md
-
-☐ Azure-8_CPU_Architecture_v1.0.md
-
-☐ Azure-8_Module_Specification_v1.0.md
-
-☐ Azure-8_Testing_Strategy_v1.0.md
-
-Vérifications
-
-☐ Cohérence CPU
-
-☐ Cohérence mémoire
-
-☐ Cohérence pile
-
-☐ Cohérence ISA
-
-☐ Terminologie homogène
-
-3. Spécifications
-Actives
-
-☐ Azure-8_Technical_Specification_v0.0.3.md
-
-☐ Azure-8_Instruction_Set_v0.0.3.md
-
-Archives
-
-☐ Technical_Specification_v0.0.1
-
-☐ Technical_Specification_v0.0.2
-
-Vérifications
-
-☐ Versions cohérentes
-
-☐ Références cohérentes
-
-☐ ISA documentée
-
-☐ FLAGS documentés
-
-4. Roadmaps
-Historique
-
-☐ Azure-8_Roadmap_v0.0.1.md
-
-☐ Azure-8_Roadmap_v0.0.2.md
-
-☐ Azure-8_Roadmap_v0.0.3.md
-
-☐ Azure-8_Roadmap_v0.0.4.md
-
-Vérifications
-
-☐ Continuité logique
-
-☐ Objectifs réalisés
-
-☐ Versions cohérentes
-
-☐ Aucun point contradictoire
-
-5. Rapports v0.0.4
-Consolidation
-
-☐ Core_Review_Report_v0.0.4.md
-
-☐ Core_Consolidation_Report_v0.0.4.md
-
-☐ CPU_Modularization_Report_v0.0.4.md
-
-☐ CPU_Refactoring_Checklist_v0.0.4.md
-
-☐ Technical_Debt_Report_v0.0.4.md
-
-☐ Flag_Coverage_Report_v0.0.4.md
-
-☐ Test_Matrix_v0.0.4.md
-
-Vérifications
-
-☐ Statuts cohérents
-
-☐ Décisions cohérentes
-
-☐ Aucune contradiction interne
-
-☐ Versions cohérentes
-
-☐ Références croisées cohérentes
-
-7. Audits Historiques
-v0.0.3
-
-☐ Architecture_Consistency_Report
-
-☐ Documentation_Audit
-
-☐ Quality_Audit
-
-☐ Security_Audit
-
-Vérifications
-
-☐ Conclusions cohérentes
-
-☐ Aucune dette documentaire ouverte
-
-☐ Archivage correct
-
-8. Documentation Technique
-Build
-
-☐ Azure-8_Build_Guide.md
-
-Développement
-
-☐ Azure-8_Development_Roadmap_v1.0.md
-
-Vérifications
-
-☐ Build encore valide
-
-☐ Arborescence cohérente
-
-☐ Compilation conforme
-
-☐ Références aux outils conformes
-
-9. Cohérence Projet ↔ Code
-Architecture
-
-☐ CPU.cpp
-
-☐ CPUFlags.cpp
-
-☐ CPUInstructions.cpp
-
-☐ Memory.cpp
-
-☐ Emulator.cpp
-
-Vérifications
-
-☐ Documentation conforme au code
-
-☐ ISA conforme au code
-
-☐ FLAGS conformes au code
-
-☐ Architecture conforme au code
-
-10. Clôture v0.0.4
-Validation Finale
-
-☐ Documentation harmonisée
-
-☐ Historique validé
-
-☐ Archives validées
-
-☐ Rapports validés
-
-☐ Roadmaps validées
-
-☐ Références croisées validées
-
-☐ Aucune incohérence restante
-
-☐ Audit documentaire clôturé
-
-Décision
-
-Résultat :
-
-☐ Documentation à corriger
-
-☐ Validation partielle
-
-☒ Validation complète
-
-☐ Audit reporté à v0.0.5
-
+# Documentation Audit Checklist v0.0.4
+
+**Projet :** Azure-8  
+**Document :** Checklist d'Audit Documentaire  
+**Version :** 0.0.4  
+**Statut :** Officiel
 
 ---
 
-Mon conseil : **ne cherche pas la perfection absolue**. Parcours tous les documents avec cette checklist, corrige les contradictions factuelles (statuts, versions, tests, NOP/HLT, protections) puis ferme la v0.0.4. Une fois cette checklist à 100 %, tu pourras ouvrir la v0.0.5 avec une base documentaire réellement propre. 🚀
+# Objectif
 
-Projet : Azure-8
-Version : v0.0.4
-Type : Checklist d'Audit Documentaire
-Statut : En cours
+Cette checklist garantit la cohérence documentaire de la version v0.0.4 d'Azure‑8.
+
+L'audit vérifie :
+
+- la cohérence de l'architecture ;
+- la cohérence des spécifications ;
+- la cohérence des tests ;
+- la cohérence des rapports ;
+- la cohérence avec l'écosystème Azure.
+
+---
+
+# Niveau 0 — Architecture de l'Écosystème
+
+## Azure Ecosystem
+
+Document :
+
+```text
+docs/architecture/Azure_Ecosystem_Architecture_v1.0.md
+```
+
+Vérifications :
+
+```text
+☒ Présence du document
+
+☒ AzureEngine défini
+
+☒ AzureLauncher défini
+
+☒ Distinction AzureEngine / AzureLauncher documentée
+
+☒ Modules documentés
+
+☒ Plugins documentés
+
+☒ SDK documenté
+
+☒ IDE documenté
+
+☒ Azure-8 identifié comme module
+
+☒ Architecture globale cohérente
+```
+
+---
+
+# Niveau 1 — Spécification du Module
+
+Document :
+
+```text
+docs/architecture/Azure-8_Module_Specification_v1.0.md
+```
+
+Vérifications :
+
+```text
+☒ Module ID cohérent
+
+☒ Version cohérente
+
+☒ Manifest cohérent
+
+☒ Capacités cohérentes
+
+☒ ROMs cohérentes
+
+☒ Tests cohérents
+
+☒ Cohérence avec Azure_Ecosystem_Architecture_v1.0.md
+```
+
+---
+
+# Niveau 2 — Architecture Azure-8
+
+## Architecture Guide
+
+```text
+☒ Azure-8_Architecture_Guide.md
+```
+
+Vérifications :
+
+```text
+☒ Arborescence conforme
+
+☒ Architecture CPU conforme
+
+☒ Architecture mémoire conforme
+
+☒ Architecture pile conforme
+
+☒ Architecture émulateur conforme
+```
+
+---
+
+## Architecture Overview
+
+```text
+☐ Azure-8_Architecture_Overview_v1.0.md
+```
+
+Vérifications :
+
+```text
+☐ Vue système cohérente
+
+☐ Flux d'exécution cohérent
+
+☐ Flux mémoire cohérent
+
+☐ Dépendances cohérentes
+
+☐ Cohérence avec Architecture Guide
+```
+
+---
+
+## CPU Architecture
+
+```text
+☐ Azure-8_CPU_Architecture_v1.0.md
+```
+
+Vérifications :
+
+```text
+☐ Registres documentés
+
+☐ FLAGS documentés
+
+☐ Mémoire documentée
+
+☐ Pile documentée
+
+☐ ISA documentée
+
+☐ Gestion des erreurs documentée
+```
+
+---
+
+# Niveau 3 — Spécifications Fonctionnelles
+
+## Technical Specification
+
+```text
+☐ Azure-8_Technical_Specification_v0.0.3.md
+```
+
+Vérifications :
+
+```text
+☐ Architecture cohérente
+
+☐ ISA cohérente
+
+☐ Registres cohérents
+
+☐ Mémoire cohérente
+
+☐ FLAGS cohérents
+```
+
+---
+
+## Instruction Set
+
+```text
+☐ Azure-8_Instruction_Set_v0.0.3.md
+```
+
+Vérifications :
+
+```text
+☐ Instructions documentées
+
+☐ Opcodes documentés
+
+☐ Modes opératoires cohérents
+
+☐ FLAGS documentés
+```
+
+---
+
+# Niveau 4 — Stratégie de Tests
+
+## Testing Strategy
+
+```text
+☐ Azure-8_Testing_Strategy_v1.0.md
+```
+
+Vérifications :
+
+```text
+☐ Tests CPU documentés
+
+☐ Tests mémoire documentés
+
+☐ Tests pile documentés
+
+☐ Tests FLAGS documentés
+
+☐ Tests robustesse documentés
+```
+
+---
+
+# Vérification des ROMs
+
+## ROMs Fondamentales
+
+```text
+☐ nop.rom
+
+☐ halt.rom
+
+☐ invalid.rom
+```
+
+---
+
+## ROMs Instructions
+
+```text
+☐ mov.rom
+
+☐ load.rom
+
+☐ store.rom
+
+☐ push.rom
+
+☐ pop.rom
+
+☐ call.rom
+
+☐ ret.rom
+
+☐ inc.rom
+
+☐ dec.rom
+
+☐ add.rom
+
+☐ sub.rom
+
+☐ cmp.rom
+
+☐ jmp.rom
+
+☐ jz.rom
+
+☐ jnz.rom
+```
+
+---
+
+## ROMs Infrastructure
+
+```text
+☐ memory16.rom
+
+☐ stack8.rom
+
+☐ stack16.rom
+```
+
+---
+
+# Vérification des Tests
+
+## Infrastructure
+
+```text
+☐ TestCPU
+
+☐ TestMemory
+
+☐ TestStack
+
+☐ TestFlags
+```
+
+---
+
+## Robustesse
+
+```text
+☐ TestInvalidOpcode.cpp
+
+☐ TestInvalidRegister.cpp
+
+☐ TestMemoryBoundary.cpp
+
+☐ TestStackOverflow.cpp
+
+☐ TestStackUnderflow.cpp
+
+☐ TestMaxCycles.cpp
+
+☐ TestLargeROM.cpp
+```
+
+---
+
+## Instructions
+
+```text
+☐ TestInstructionNOP.cpp
+
+☐ TestInstructionHLT.cpp
+
+☐ TestInstructionMOV.cpp
+
+☐ TestInstructionLOAD.cpp
+
+☐ TestInstructionSTORE.cpp
+
+☐ TestInstructionPUSH.cpp
+
+☐ TestInstructionPOP.cpp
+
+☐ TestInstructionCALL.cpp
+
+☐ TestInstructionRET.cpp
+
+☐ TestInstructionINC.cpp
+
+☐ TestInstructionDEC.cpp
+
+☐ TestInstructionADD.cpp
+
+☐ TestInstructionSUB.cpp
+
+☐ TestInstructionCMP.cpp
+
+☐ TestInstructionJMP.cpp
+
+☐ TestInstructionJZ.cpp
+
+☐ TestInstructionJNZ.cpp
+```
+
+---
+
+# Cohérence Générale
+
+```text
+☐ README cohérent
+
+☐ CHANGELOG cohérent
+
+☐ LICENSE présent
+
+☐ azure8.module.json cohérent
+
+☐ Version documentaire cohérente
+
+☐ Version module cohérente
+
+☐ Documentation alignée sur v0.0.4
+
+☐ Références croisées cohérentes
+```
+
+---
+
+# Résultat Final
+
+## Architecture
+
+```text
+☐ Validée
+
+☐ À corriger
+```
+
+---
+
+## Spécifications
+
+```text
+☐ Validées
+
+☐ À corriger
+```
+
+---
+
+## Tests
+
+```text
+☐ Validés
+
+☐ À corriger
+```
+
+---
+
+## Documentation
+
+```text
+☐ Validée
+
+☐ À corriger
+```
+
+---
+
+# Clôture
+
+```text
+☐ Audit incomplet
+
+☐ Audit partiel
+
+☐ Audit complet
+```
+
+Résultat :
+
+```text
+☐ Documentation v0.0.4 validée
+```
+
+---
+
+**Fin du document**
+
+**Documentation_Audit_Checklist_v0.0.4.md**
