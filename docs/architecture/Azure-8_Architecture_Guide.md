@@ -91,6 +91,7 @@ Pop8(), Push16(), Pop16() du CPU et l'espace mémoire associé.
 
 # Organisation du Dépôt
 
+```text
 Azure-8/
 
 ├── assets/
@@ -105,6 +106,7 @@ Azure-8/
 ├── CHANGELOG.md
 ├── LICENSE
 └── azure8.module.json
+```
 
 ---
 
@@ -118,10 +120,10 @@ src/
 
 ## Structure
 
+```text
 src/
 
 ├── Azure8/
-
 │   ├── CPU.cpp
 │   ├── CPU.h
 │   ├── Memory.cpp
@@ -137,6 +139,7 @@ src/
 │
 └── Core/
     └── Type.h
+```
 
 ---
 
