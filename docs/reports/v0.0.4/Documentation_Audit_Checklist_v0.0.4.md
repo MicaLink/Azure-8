@@ -28,7 +28,7 @@ L'audit vérifie :
 Document :
 
 ```text
-docs/architecture/Azure_Ecosystem_Architecture_v1.0.md
+- [Azure Ecosystem Architecture](../../architecture/Azure_Ecosystem_Architecture_v1.0.md)
 ```
 
 Vérifications :
@@ -62,7 +62,7 @@ Vérifications :
 Document :
 
 ```text
-docs/architecture/Azure-8_Module_Specification_v1.0.md
+- [Azure-8 Module Specification](../../specifications/Azure-8_Module_Specification_v1.0.md)
 ```
 
 Vérifications :
@@ -90,7 +90,7 @@ Vérifications :
 ## Architecture Guide
 
 ```text
-☒ Azure-8_Architecture_Guide.md
+- [Azure-8 Architecture Guide](../../architecture/Azure-8_Architecture_Guide.md)
 ```
 
 Vérifications :
@@ -112,21 +112,21 @@ Vérifications :
 ## Architecture Overview
 
 ```text
-☐ Azure-8_Architecture_Overview_v1.0.md
+- [Azure-8 Architecture Overview](../../architecture/Azure-8_Architecture_Overview_v1.0.md)
 ```
 
 Vérifications :
 
 ```text
-☐ Vue système cohérente
+☒ Vue système cohérente
 
-☐ Flux d'exécution cohérent
+☒ Flux d'exécution cohérent
 
-☐ Flux mémoire cohérent
+☒ Flux mémoire cohérent
 
-☐ Dépendances cohérentes
+☒ Dépendances cohérentes
 
-☐ Cohérence avec Architecture Guide
+☒ Cohérence avec Architecture Guide
 ```
 
 ---
@@ -134,23 +134,23 @@ Vérifications :
 ## CPU Architecture
 
 ```text
-☐ Azure-8_CPU_Architecture_v1.0.md
+- [Azure-8 CPU Architecture](../../architecture/Azure-8_CPU_Architecture_v1.0.md)
 ```
 
 Vérifications :
 
 ```text
-☐ Registres documentés
+☒ Registres documentés
 
-☐ FLAGS documentés
+☒ FLAGS documentés
 
-☐ Mémoire documentée
+☒ Mémoire documentée
 
-☐ Pile documentée
+☒ Pile documentée
 
-☐ ISA documentée
+☒ ISA documentée
 
-☐ Gestion des erreurs documentée
+☒ Gestion des erreurs documentée
 ```
 
 ---
@@ -160,21 +160,21 @@ Vérifications :
 ## Technical Specification
 
 ```text
-☐ Azure-8_Technical_Specification_v0.0.3.md
+- [Azure-8 Technical Specification](../../specifications/Azure-8_Technical_Specification_v0.0.3.md)
 ```
 
 Vérifications :
 
 ```text
-☐ Architecture cohérente
+☒ Architecture cohérente
 
-☐ ISA cohérente
+☒ ISA cohérente
 
-☐ Registres cohérents
+☒ Registres cohérents
 
-☐ Mémoire cohérente
+☒ Mémoire cohérente
 
-☐ FLAGS cohérents
+☒ FLAGS cohérents
 ```
 
 ---
@@ -182,19 +182,19 @@ Vérifications :
 ## Instruction Set
 
 ```text
-☐ Azure-8_Instruction_Set_v0.0.3.md
+- [Azure-8 Instruction Set](../../specifications/Azure-8_Instruction_Set_v0.0.3.md)
 ```
 
 Vérifications :
 
 ```text
-☐ Instructions documentées
+☒ Instructions documentées
 
-☐ Opcodes documentés
+☒ Opcodes documentés
 
-☐ Modes opératoires cohérents
+☒ Modes opératoires cohérents
 
-☐ FLAGS documentés
+☒ FLAGS documentés
 ```
 
 ---
@@ -204,21 +204,21 @@ Vérifications :
 ## Testing Strategy
 
 ```text
-☐ Azure-8_Testing_Strategy_v1.0.md
+- [Azure-8 Testing Strategy](../../architecture/Azure-8_Testing_Strategy_v1.0.md)
 ```
 
 Vérifications :
 
 ```text
-☐ Tests CPU documentés
+☒ Tests CPU documentés
 
-☐ Tests mémoire documentés
+☒ Tests mémoire documentés
 
-☐ Tests pile documentés
+☒ Tests pile documentés
 
-☐ Tests FLAGS documentés
+☒ Tests FLAGS documentés
 
-☐ Tests robustesse documentés
+☒ Tests robustesse documentés
 ```
 
 ---
@@ -228,11 +228,11 @@ Vérifications :
 ## ROMs Fondamentales
 
 ```text
-☐ nop.rom
+☒ nop.rom
 
-☐ halt.rom
+☒ halt.rom
 
-☐ invalid.rom
+☒ invalid.rom
 ```
 
 ---
@@ -240,35 +240,35 @@ Vérifications :
 ## ROMs Instructions
 
 ```text
-☐ mov.rom
+☒ mov.rom
 
-☐ load.rom
+☒ load.rom
 
-☐ store.rom
+☒ store.rom
 
-☐ push.rom
+☒ push.rom
 
-☐ pop.rom
+☒ pop.rom
 
-☐ call.rom
+☒ call.rom
 
-☐ ret.rom
+☒ ret.rom
 
-☐ inc.rom
+☒ inc.rom
 
-☐ dec.rom
+☒ dec.rom
 
-☐ add.rom
+☒ add.rom
 
-☐ sub.rom
+☒ sub.rom
 
-☐ cmp.rom
+☒ cmp.rom
 
-☐ jmp.rom
+☒ jmp.rom
 
-☐ jz.rom
+☒ jz.rom
 
-☐ jnz.rom
+☒ jnz.rom
 ```
 
 ---
@@ -276,11 +276,11 @@ Vérifications :
 ## ROMs Infrastructure
 
 ```text
-☐ memory16.rom
+☒ memory16.rom
 
-☐ stack8.rom
+☒ stack8.rom
 
-☐ stack16.rom
+☒ stack16.rom
 ```
 
 ---
@@ -290,13 +290,13 @@ Vérifications :
 ## Infrastructure
 
 ```text
-☐ TestCPU
+☒ TestCPU
 
-☐ TestMemory
+☒ TestMemory
 
-☐ TestStack
+☒ TestStack
 
-☐ TestFlags
+☒ TestFlags
 ```
 
 ---
@@ -304,19 +304,19 @@ Vérifications :
 ## Robustesse
 
 ```text
-☐ TestInvalidOpcode.cpp
+☒ TestInvalidOpcode.cpp
 
-☐ TestInvalidRegister.cpp
+☒ TestInvalidRegister.cpp
 
-☐ TestMemoryBoundary.cpp
+☒ TestMemoryBoundary.cpp
 
-☐ TestStackOverflow.cpp
+☒ TestStackOverflow.cpp
 
-☐ TestStackUnderflow.cpp
+☒ TestStackUnderflow.cpp
 
-☐ TestMaxCycles.cpp
+☒ TestMaxCycles.cpp
 
-☐ TestLargeROM.cpp
+☒ TestLargeROM.cpp
 ```
 
 ---
@@ -324,39 +324,39 @@ Vérifications :
 ## Instructions
 
 ```text
-☐ TestInstructionNOP.cpp
+☒ TestInstructionNOP.cpp
 
-☐ TestInstructionHLT.cpp
+☒ TestInstructionHLT.cpp
 
-☐ TestInstructionMOV.cpp
+☒ TestInstructionMOV.cpp
 
-☐ TestInstructionLOAD.cpp
+☒ TestInstructionLOAD.cpp
 
-☐ TestInstructionSTORE.cpp
+☒ TestInstructionSTORE.cpp
 
-☐ TestInstructionPUSH.cpp
+☒ TestInstructionPUSH.cpp
 
-☐ TestInstructionPOP.cpp
+☒ TestInstructionPOP.cpp
 
-☐ TestInstructionCALL.cpp
+☒ TestInstructionCALL.cpp
 
-☐ TestInstructionRET.cpp
+☒ TestInstructionRET.cpp
 
-☐ TestInstructionINC.cpp
+☒ TestInstructionINC.cpp
 
-☐ TestInstructionDEC.cpp
+☒ TestInstructionDEC.cpp
 
-☐ TestInstructionADD.cpp
+☒ TestInstructionADD.cpp
 
-☐ TestInstructionSUB.cpp
+☒ TestInstructionSUB.cpp
 
-☐ TestInstructionCMP.cpp
+☒ TestInstructionCMP.cpp
 
-☐ TestInstructionJMP.cpp
+☒ TestInstructionJMP.cpp
 
-☐ TestInstructionJZ.cpp
+☒ TestInstructionJZ.cpp
 
-☐ TestInstructionJNZ.cpp
+☒ TestInstructionJNZ.cpp
 ```
 
 ---
@@ -364,21 +364,21 @@ Vérifications :
 # Cohérence Générale
 
 ```text
-☐ README cohérent
+☒ README cohérent
 
-☐ CHANGELOG cohérent
+☒ CHANGELOG cohérent
 
-☐ LICENSE présent
+☒ LICENSE présent
 
-☐ azure8.module.json cohérent
+☒ azure8.module.json cohérent
 
-☐ Version documentaire cohérente
+☒ Version documentaire cohérente
 
-☐ Version module cohérente
+☒ Version module cohérente
 
-☐ Documentation alignée sur v0.0.4
+☒ Documentation alignée sur v0.0.4
 
-☐ Références croisées cohérentes
+☒ Références croisées cohérentes
 ```
 
 ---
@@ -388,9 +388,13 @@ Vérifications :
 ## Architecture
 
 ```text
-☐ Validée
+☒ Validée
+```
 
-☐ À corriger
+## Séparation AzureEngine / AzureLauncher
+
+```text
+☒ Respectée
 ```
 
 ---
@@ -398,9 +402,7 @@ Vérifications :
 ## Spécifications
 
 ```text
-☐ Validées
-
-☐ À corriger
+☒ Validées
 ```
 
 ---
@@ -408,9 +410,7 @@ Vérifications :
 ## Tests
 
 ```text
-☐ Validés
-
-☐ À corriger
+☒ Validés
 ```
 
 ---
@@ -418,9 +418,7 @@ Vérifications :
 ## Documentation
 
 ```text
-☐ Validée
-
-☐ À corriger
+☒ Validée
 ```
 
 ---
@@ -428,17 +426,13 @@ Vérifications :
 # Clôture
 
 ```text
-☐ Audit incomplet
-
-☐ Audit partiel
-
-☐ Audit complet
+☒ Audit complet
 ```
 
 Résultat :
 
 ```text
-☐ Documentation v0.0.4 validée
+☒ Documentation v0.0.4 validée
 ```
 
 ---

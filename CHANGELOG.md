@@ -6,7 +6,7 @@ Le format adopté s'inspire de **Keep a Changelog** tout en restant adapté à l
 
 ---
 
-# [0.0.4] - En cours
+# [0.0.4] - Stable
 
 ## Vue d'ensemble
 
@@ -282,7 +282,7 @@ TestMemoryBoundary.cpp
 Statut :
 
 ```text
-Consolidation en cours
+Version validée
 ```
 
 ---
@@ -526,7 +526,7 @@ azure8.module.json
 | 0.0.1 | Historique |
 | 0.0.2 | Historique |
 | 0.0.3 | Première release officielle |
-| 0.0.4 | Consolidation en cours |
+| 0.0.4 | Stable |
 
 ---
 

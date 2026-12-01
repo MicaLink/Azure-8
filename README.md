@@ -34,7 +34,7 @@ v0.0.4
 ##### Statut
 
 ```text
-Consolidation du coeur
+Stable
 ```
 
 Avancement :
@@ -46,7 +46,7 @@ Avancement :
 - ROMs de validation : Termine
 - Tests unitaires : Termine
 - Documentation : Termine
-- Consolidation v0.0.4 : En cours
+- Consolidation v0.0.4 : Terminée
 
 ---
 
@@ -73,15 +73,18 @@ Azure-8 est le premier module officiel de l'ecosysteme AzureEngine.
 ### Vision cible
 
 ```text
-AzureEngine
-|
-+-- Azure-8
-+-- Azure8-SDK
-+-- Azure8-IDE
-+-- CHIP-8
-+-- CHIP8-SDK
-+-- CHIP8-IDE
-+-- Futurs modules
+Azure Ecosystem
+
+├── AzureEngine
+│   ├── SDK
+│   ├── IDE
+│   ├── Runtime
+│   └── Toolchain
+
+├── AzureLauncher
+│   ├── Azure-8
+│   ├── CHIP-8
+│   └── Futurs modules
 ```
 
 AzureEngine represente la plateforme.
@@ -343,8 +346,11 @@ Tests d'instructions :
 
 Architecture :
 
+- Azure_Ecosystem_Architecture_v1.0.md
 - Azure-8_Architecture_Guide.md
+- Azure-8_Architecture_Overview_v1.0.md
 - Azure-8_CPU_Architecture_v1.0.md
+- Azure-8_Testing_Strategy_v1.0.md
 
 Specifications :
 
