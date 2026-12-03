@@ -1,10 +1,14 @@
-# AzureEngine Roadmap v0.0.1
+# Azure-8 Roadmap v0.0.1
 
-> Version : **v0.0.1-alpha**
->
-> Statut : **Archived**
->
-> Tag Git : **v0.0.1-alpha**
+Projet : Azure-8
+
+Version : v0.0.1-alpha
+
+Statut : Historique
+
+Type : Fondation
+
+Version suivante : v0.0.2
 
 ---
 
@@ -210,6 +214,11 @@ La version v0.0.1-alpha représente :
 - Le premier tag Git officiel
 - Le premier jalon public d'AzureEngine
 
+Note historique :
+
+Cette roadmap a été rédigée avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
+
 ---
 
 # Statut
@@ -217,7 +226,9 @@ La version v0.0.1-alpha représente :
 ```txt
 Version : v0.0.1-alpha
 
-État : Publié
+État : Historique
+
+Release : Publiée
 
 Développement : Clôturé
 ```
