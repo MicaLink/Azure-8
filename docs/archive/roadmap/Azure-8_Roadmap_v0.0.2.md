@@ -1,16 +1,14 @@
-# AzureEngine Roadmap v0.0.2
+# Azure-8 Roadmap v0.0.2
 
-> Version : **v0.0.2-alpha**
->
-> Statut : **Archived**
->
-> Version précédente : **v0.0.1-alpha**
->
-> Architecture : **CPU 8 bits / Adressage mémoire 16 bits**
->
-> Progression : **100 %**
->
-> Date de clôture : **v0.0.2-alpha publiée**
+Projet : Azure-8
+
+Version : v0.0.2-alpha
+
+Statut : Historique
+
+Type : Fondation Avancée
+
+Version suivante : v0.0.3
 
 ---
 
@@ -533,11 +531,11 @@ Lot H ✅
 # État final de la release
 
 ```txt
-Projet      : AzureEngine
+Projet      : Azure-8
 
 Version     : v0.0.2-alpha
 
-Statut      : Publiée
+Statut      : Historique
 
 CPU         : 8 bits
 
@@ -645,6 +643,11 @@ JNZ
 ```
 
 L'objectif est de transformer Azure-8 en une plateforme réellement programmable capable d'exécuter des programmes complexes.
+
+Note historique :
+
+Ce document a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
 
 ---
 

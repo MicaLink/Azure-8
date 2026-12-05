@@ -173,11 +173,23 @@ P1
 
 ## T1.2 — Harmonisation v0.0.2
 
+### Objectif
+
+Uniformiser les documents de la version v0.0.2.
+
 ### Travaux
 
-- normalisation documentaire ;
-- cohérence des versions ;
-- cohérence des liens.
+harmonisation de présentation ;
+
+harmonisation des métadonnées ;
+
+mise à jour des références ;
+
+harmonisation de la roadmap v0.0.2 ;
+
+harmonisation de la spécification technique v0.0.2 ;
+
+ajout du contexte historique AzureEngine / AzureLauncher.
 
 ### Priorité
 
@@ -185,7 +197,7 @@ P1
 
 ### Statut
 
-⬜ À réaliser
+✅ Réalisée
 
 ---
 
