@@ -6,7 +6,9 @@ Version : v0.0.3
 
 Type : Rapport de Cohérence Architecturale
 
-Statut : Terminé
+Statut : Historique
+
+Version suivante : v0.0.4
 
 ---
 
@@ -93,3 +95,7 @@ Statut Final :
 
 ✅ COHÉRENCE ARCHITECTURALE VALIDÉE SUR LE PÉRIMÈTRE EXAMINÉ
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.

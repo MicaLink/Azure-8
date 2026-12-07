@@ -1,14 +1,16 @@
 # Security Audit v0.0.3
 
-Projet : Azure\-8
+Projet : Azure-8
 
-Version Auditée : v0.0.3
+Version auditée : v0.0.3
 
 Type : Audit Défensif de Sécurité
 
-Version du Rapport : 1.2
+Version du rapport : 1.2
 
-Statut : Validé sur le périmètre examiné
+Statut : Historique
+
+Version suivante : v0.0.4
 
 ---
 
@@ -480,6 +482,11 @@ Ajouter des tests dédiés pour :
 - opcode invalide ;
 - limite d'exécution MAX\_CYCLES.
 
+Historique :
+
+Les recommandations de priorité moyenne
+ont été traitées durant le cycle v0.0.4.
+
 ---
 
 ## Priorité Faible
@@ -578,3 +585,7 @@ Elle concerne exclusivement les éléments effectivement examinés dans le cadre
 
 **Statut : Validé sur le périmètre examiné**
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher

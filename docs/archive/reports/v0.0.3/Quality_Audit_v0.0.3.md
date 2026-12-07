@@ -1,14 +1,16 @@
 # Quality Audit v0.0.3
 
-Projet : Azure\-8
+Projet : Azure-8
 
-Version Auditée : v0.0.3
+Version auditée : v0.0.3
 
-Type : Audit Qualité Statique
+Type : Audit Qualité
 
-Version du Rapport : 1.0
+Version du rapport : 1.0
 
-Statut : Validé sur le périmètre examiné
+Statut : Historique
+
+Version suivante : v0.0.4
 
 ---
 
@@ -443,9 +445,11 @@ Bonne cohérence documentation / code.
 
 ## Statut
 
-✅ Exécution réelle observée
-✅ Suite de tests complétée
-✅ Aucun échec observé
+✅ Inventaire des résultats observé
+
+✅ Suite de tests documentée
+
+✅ Aucun échec observé dans les éléments examinés
 
 ## Catégorie
 
@@ -479,10 +483,13 @@ Moyenne.
 
 ## Statut
 
-✅ Build Debug exécuté avec succès
-✅ Build Release exécuté avec succès
+✅ Journaux de Build Debug examinés
+
+✅ Journaux de Build Release examinés
+
 ✅ Harnais de tests compilé
-✅ Suite de tests exécutée sans erreur observée
+
+✅ Résultats de tests observés
 
 ## Catégorie
 
@@ -647,3 +654,7 @@ Cette décision porte exclusivement sur les éléments effectivement examinés e
 
 **Statut : Validé sur le périmètre examiné**
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.

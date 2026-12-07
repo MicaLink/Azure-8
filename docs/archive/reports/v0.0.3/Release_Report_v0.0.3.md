@@ -1,10 +1,14 @@
 # Release Report v0.0.3
 
-Projet : Azure\-8
+Projet : Azure-8
 
 Version : v0.0.3
 
-Statut : Préparation de Release
+Statut : Historique
+
+Type : Rapport de Release
+
+Version suivante : v0.0.4
 
 ---
 
@@ -67,6 +71,8 @@ Les audits du périmètre examiné ont été réalisés :
 
 ✅ Aucun échec observé pendant la campagne de tests
 
+✅ Publication de release réalisée
+
 ---
 
 # Éléments Non Vérifiés
@@ -75,7 +81,6 @@ Les audits du périmètre examiné ont été réalisés :
 
 ⚪ Pipeline CI/CD
 
-⚪ Publication de release
 
 ---
 
@@ -85,13 +90,20 @@ Le projet présente un niveau satisfaisant de maturité documentaire et techniqu
 
 Les audits réalisés n'ont pas identifié d'incohérence critique.
 
+La publication de la v0.0.3 a été réalisée avec succès.
+
 ---
 
 # Décision
 
-🟨 READY FOR FINAL RELEASE REVIEW
+✅ RELEASE PUBLIÉE
 
-Les validations documentaires, qualité et sécurité sont terminées.
+Les validations documentaires, qualité et sécurité ont été réalisées.
 
-Les validations opérationnelles restent à effectuer avant publication officielle.
+La publication officielle de la v0.0.3 a été effectuée avec succès.
+
+Note historique :
+
+Ce document a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
 

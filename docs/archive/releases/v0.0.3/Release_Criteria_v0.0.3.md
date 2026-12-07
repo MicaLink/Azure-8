@@ -1,8 +1,14 @@
 # Release Criteria v0.0.3
 
-Projet : Azure-8  
+Projet : Azure-8
+
 Version : v0.0.3
 
+Statut : Historique
+
+Type : Critères de Release
+
+Version suivante : v0.0.4
 ---
 
 # Critères de Documentation
@@ -20,7 +26,7 @@ Version : v0.0.3
 
 | Critère | État |
 |----------|----------|
-| Tests présents | ✅
+| Tests présents | ✅ |
 | Suite de tests exécutée | ✅ |
 | Échec observé | Aucun |
 | Harnais de tests présent | ✅ |
@@ -48,12 +54,19 @@ Version : v0.0.3
 | Release Notes présentes | ✅ |
 | Build Debug validé | ✅ |
 | Build Release validé | ✅ |
-| Publication effectuée | ⚪ Non réalisée |
+| Publication effectuée | ✅ |
 
 ---
 
 # Décision
 
-La release satisfait les critères documentaires, qualité et sécurité observables.
+La release v0.0.3 a satisfait les critères documentaires,
+qualité et sécurité définis pour le projet.
 
-Les validations opérationnelles restent à vérifier avant publication définitive.
+La publication a été réalisée avec succès.
+
+Cette version constitue la première release officielle d'Azure‑8.
+
+Note historique :
+
+Ce document a été rédigé avant la formalisation de la séparation AzureEngine / AzureLauncher.

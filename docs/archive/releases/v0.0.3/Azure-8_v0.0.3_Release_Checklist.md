@@ -1,10 +1,14 @@
 # Azure\-8 v0.0.3 Release Checklist
 
-Projet : Azure\-8
+Projet : Azure-8
 
 Version : v0.0.3
 
-Statut : Review
+Statut : Historique
+
+Type : Checklist de Release
+
+Version suivante : v0.0.4
 
 ---
 
@@ -48,7 +52,7 @@ Statut : Review
 
 ✅ Tests d'instructions présents
 
-✅ Exécution des tests non vérifiée
+✅ Exécution des tests vérifiée
 
 ⚪ Couverture mesurée non vérifiée
 
@@ -74,19 +78,24 @@ Statut : Review
 
 ✅ Documentation cohérente
 
-✅ Build Debug non vérifié
+✅ Build Debug validé
 
-✅ Build Release non vérifié
+✅ Build Release validé
 
-⚪ Publication non réalisée
+✅ Publication réalisée
 
 ---
 
 # Résultat
 
-🟨 Prêt pour revue finale de release.
+✅ Release publiée
 
 La validation documentaire, qualité et sécurité du périmètre examiné est terminée.
 
 Certaines validations opérationnelles restent hors périmètre.
+
+Note historique :
+
+Cette checklist a été rédigée avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
 

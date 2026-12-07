@@ -4,9 +4,11 @@ Projet : Azure\-8
 
 Version : v0.0.3
 
-Statut : Released
+Statut : Historique
 
 Type : Roadmap de Version
+
+Version suivante : v0.0.4
 
 Dernière mise à jour : Novembre 2026
 
@@ -441,6 +443,12 @@ La présente roadmap synthétise l'état observé du projet et des audits dispon
 - Formaliser les procédures de contribution.
 - Consolider la documentation d'industrialisation.
 
+Historique :
+
+Les priorités initialement envisagées pour la v0.0.4
+ont été réévaluées au profit d'un cycle complet
+de consolidation du cœur Azure‑8.
+
 ---
 
 # Évaluation de Release
@@ -461,7 +469,7 @@ Tests : ✅ Résultats transmis sans erreur visible
 
 # Décision
 
-🟢 RELEASE CANDIDATE
+✅ RELEASE PUBLIÉE
 
 La version v0.0.3 atteint les principaux objectifs techniques définis pour le cœur de la machine virtuelle Azure‑8.
 
@@ -478,11 +486,15 @@ Les travaux restants concernent principalement :
 
 ---
 
+Note historique :
+
+Cette roadmap a été rédigée avant la formalisation de la séparation AzureEngine / AzureLauncher.
+
 **Fin du document**
 
 **Azure\-8\_Roadmap\_v0.0.3.md**
 
 **Version : v0.0.3**
 
-**Statut : Released**
+**Statut : Historique**
 

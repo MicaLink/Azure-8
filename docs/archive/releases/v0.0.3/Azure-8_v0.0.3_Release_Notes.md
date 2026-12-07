@@ -8,7 +8,9 @@
 >
 > Type : **Première Release Officielle**
 >
-> Statut : **Review**
+> Statut : **Historique**
+>
+> Version suivante : **v0.0.4**
 >
 > Tag Git :
 >
@@ -28,23 +30,15 @@ Azure‑8 n'est plus considéré comme le projet principal.
 
 Azure‑8 devient désormais :
 
-```txt
-Le premier module officiel AzureEngine.
-```
+- Le premier module officiel AzureEngine.
 
-Cette release sert de référence technique pour les futurs composants :
+Cette release sert de référence technique pour :
 
-```txt
-Azure8-SDK
-
-Azure8-IDE
-
-AzureEngine Launcher
-
-CHIP-8
-
-Futurs modules AzureEngine
-```
+- Azure8-SDK
+- Azure8-IDE
+- AzureLauncher
+- CHIP-8
+- Les futurs modules Azure
 
 ---
 
@@ -74,17 +68,13 @@ Futurs modules AzureEngine
 
 ## État Général
 
-```txt
-Fonctionnalités      ✅ Terminées
-
-Tests               ✅ Terminés
-
-ROMs                ✅ Terminées
-
-Documentation       ✅ Terminée
-
-Préparation Release 🟨 En cours
-```
+| Domaine | État |
+|----------|----------|
+| Fonctionnalités | ✅ Terminées |
+| Tests | ✅ Terminés |
+| ROMs | ✅ Terminées |
+| Documentation | ✅ Terminée |
+| Release | ✅ Publiée |
 
 ---
 
@@ -92,15 +82,11 @@ Préparation Release 🟨 En cours
 
 ## CPU Azure‑8
 
-Architecture :
+### Architecture
 
-```txt
-CPU 8 bits
-
-Adressage mémoire 16 bits
-
-Little Endian
-```
+- CPU 8 bits
+- Adressage mémoire 16 bits
+- Little Endian
 
 ---
 
@@ -108,75 +94,50 @@ Little Endian
 
 ### Registres Utilisateur
 
-```txt
-A
-
-B
-
-C
-
-D
-```
+- A
+- B
+- C
+- D
 
 ---
 
 ### Registres Système
 
-```txt
-PC
-
-SP
-
-FLAGS
-```
+- PC
+- SP
+- FLAGS
 
 ---
 
 ## Mémoire
 
-Capacités :
+### Capacités
 
-```txt
-64 Ko RAM
-
-Read8()
-
-Write8()
-
-Read16()
-
-Write16()
-```
+- 64 Ko RAM
+- Read8()
+- Write8()
+- Read16()
+- Write16()
 
 ---
 
 ## Pile
 
-Capacités :
+### Capacités
 
-```txt
-Push8()
-
-Pop8()
-
-Push16()
-
-Pop16()
-```
+- Push8()
+- Pop8()
+- Push16()
+- Pop16()
 
 ---
 
 ## FLAGS
 
-```txt
-ZERO
-
-CARRY
-
-NEGATIVE
-
-OVERFLOW
-```
+- ZERO
+- CARRY
+- NEGATIVE
+- OVERFLOW
 
 ---
 
@@ -184,71 +145,48 @@ OVERFLOW
 
 ## Contrôle CPU
 
-```txt
-NOP
-
-HLT
-```
+- NOP
+- HLT
 
 ---
 
 ## Manipulation des Données
 
-```txt
-MOV
-
-LOAD
-
-STORE
-```
+- MOV
+- LOAD
+- STORE
 
 ---
 
 ## Pile
 
-```txt
-PUSH
-
-POP
-
-CALL
-
-RET
-```
+- PUSH
+- POP
+- CALL
+- RET
 
 ---
 
 ## Arithmétique
 
-```txt
-INC
-
-DEC
-
-ADD
-
-SUB
-```
+- INC
+- DEC
+- ADD
+- SUB
 
 ---
 
 ## Comparaison
 
-```txt
-CMP
-```
+- CMP
 
 ---
 
 ## Branchements
 
-```txt
-JMP
-
-JZ
-
-JNZ
-```
+- JMP
+- JZ
+- JNZ
 
 ---
 
@@ -256,69 +194,43 @@ JNZ
 
 ## ROMs Fondamentales
 
-```txt
-nop.rom
-
-halt.rom
-
-invalid.rom
-```
+- nop.rom
+- halt.rom
+- invalid.rom
 
 ---
 
 ## ROMs Instructions
 
-```txt
-mov.rom
-
-load.rom
-
-store.rom
-
-push.rom
-
-pop.rom
-
-call.rom
-
-ret.rom
-
-inc.rom
-
-dec.rom
-
-add.rom
-
-sub.rom
-
-cmp.rom
-
-jmp.rom
-
-jz.rom
-
-jnz.rom
-```
+- mov.rom
+- load.rom
+- store.rom
+- push.rom
+- pop.rom
+- call.rom
+- ret.rom
+- inc.rom
+- dec.rom
+- add.rom
+- sub.rom
+- cmp.rom
+- jmp.rom
+- jz.rom
+- jnz.rom
 
 ---
 
 ## ROMs Infrastructure
 
-```txt
-memory16.rom
-
-stack8.rom
-
-stack16.rom
-```
+- memory16.rom
+- stack8.rom
+- stack16.rom
 
 ---
 
 ## Résultat
 
-```txt
-21 ROMs de validation disponibles.
-```
+- 21 ROMs de validation disponibles.
 
 ---
 
@@ -326,51 +238,30 @@ stack16.rom
 
 ## Tests Infrastructure
 
-```txt
-TestCPU
-
-TestMemory
-
-TestStack
-
-TestFlags
-```
+- TestCPU
+- TestMemory
+- TestStack
+- TestFlags
 
 ---
 
 ## Tests Instructions
 
-```txt
-TestInstructionMOV.cpp
-
-TestInstructionLOAD.cpp
-
-TestInstructionSTORE.cpp
-
-TestInstructionPUSH.cpp
-
-TestInstructionPOP.cpp
-
-TestInstructionCALL.cpp
-
-TestInstructionRET.cpp
-
-TestInstructionINC.cpp
-
-TestInstructionDEC.cpp
-
-TestInstructionADD.cpp
-
-TestInstructionSUB.cpp
-
-TestInstructionCMP.cpp
-
-TestInstructionJMP.cpp
-
-TestInstructionJZ.cpp
-
-TestInstructionJNZ.cpp
-```
+- TestInstructionMOV.cpp
+- TestInstructionLOAD.cpp
+- TestInstructionSTORE.cpp
+- TestInstructionPUSH.cpp
+- TestInstructionPOP.cpp
+- TestInstructionCALL.cpp
+- TestInstructionRET.cpp
+- TestInstructionINC.cpp
+- TestInstructionDEC.cpp
+- TestInstructionADD.cpp
+- TestInstructionSUB.cpp
+- TestInstructionCMP.cpp
+- TestInstructionJMP.cpp
+- TestInstructionJZ.cpp
+- TestInstructionJNZ.cpp
 
 ---
 
@@ -378,17 +269,11 @@ TestInstructionJNZ.cpp
 
 Cette version couvre :
 
-```txt
-CPU
-
-Mémoire
-
-Pile
-
-FLAGS
-
-Instructions
-```
+- CPU
+- Mémoire
+- Pile
+- FLAGS
+- Instructions
 
 ---
 
@@ -428,27 +313,13 @@ Azure-8/
 
 Azure‑8 devient officiellement :
 
-```txt
-Module AzureEngine
-```
+- Premier module AzureEngine
 
-Manifest :
+Manifest : azure8.module.json
 
-```txt
-azure8.module.json
-```
+Type : machine
 
-Type :
-
-```txt
-machine
-```
-
-Identifiant :
-
-```txt
-azure8
-```
+Identifiant : azure8
 
 ---
 
@@ -456,47 +327,32 @@ azure8
 
 ## Documentation Technique
 
-```txt
-Azure-8_CPU_Architecture_v1.0.md
-
-Azure-8_Technical_Specification_v0.0.3.md
-
-Azure-8_Instruction_Set_v0.0.3.md
-```
+- Azure-8_CPU_Architecture_v1.0.md
+- Azure-8_Technical_Specification_v0.0.3.md
+- Azure-8_Instruction_Set_v0.0.3.md
 
 ---
 
 ## Documentation Développeur
 
-```txt
-Azure-8_Architecture_Guide.md
-
-Azure-8_Development_Roadmap_v1.0.md
-```
+- Azure-8_Architecture_Guide.md
+- Azure-8_Development_Roadmap_v1.0.md
 
 ---
 
 ## Roadmaps
 
-```txt
-Azure-8_Roadmap_v0.0.1.md
-
-Azure-8_Roadmap_v0.0.2.md
-
-Azure-8_Roadmap_v0.0.3.md
-```
+- Azure-8_Roadmap_v0.0.1.md
+- Azure-8_Roadmap_v0.0.2.md
+- Azure-8_Roadmap_v0.0.3.md
 
 ---
 
 ## Documentation de Release
 
-```txt
-Release Checklist
-
-Release Report
-
-Release Notes
-```
+- Release Checklist
+- Release Report
+- Release Notes
 
 ---
 
@@ -504,13 +360,9 @@ Release Notes
 
 Avant publication définitive :
 
-```txt
-Security Audit
-
-Quality Audit
-
-Documentation Audit
-```
+- Security Audit
+- Quality Audit
+- Documentation Audit
 
 doivent être validés.
 
@@ -555,47 +407,43 @@ Azure‑8 devient le premier module officiel.
 
 Les éléments suivants ne font pas partie de la v0.0.3 :
 
-```txt
-Azure8-SDK
-
-Azure8-IDE
-
-Launcher AzureEngine
-
-Marketplace
-
-CHIP‑8
-```
+- Azure8-SDK
+- Azure8-IDE
+- AzureLauncher
+- Marketplace
+- CHIP‑8
 
 Ils seront développés dans les versions futures de l'écosystème.
+
+Historique :
+
+Les orientations initialement envisagées
+après la v0.0.3 ont été réévaluées.
+
+La v0.0.4 est finalement devenue un cycle
+de consolidation du cœur Azure‑8.
 
 ---
 
 # Étapes Suivantes
 
-Après la publication de :
+Après la publication du tag :
 
-```txt
 azure8-v0.0.3
-```
 
-le développement se poursuivra selon le plan :
+Le développement devait initialement suivre :
 
-```txt
 Azure8-SDK v0.0.1
-
 ↓
-
 Azure8-IDE v0.0.1
-
 ↓
-
 AzureEngine Launcher
-
 ↓
-
 CHIP‑8
-```
+
+Historique :
+
+La v0.0.4 a finalement été réorientée vers un cycle de consolidation complète du cœur Azure‑8.
 
 ---
 
@@ -603,7 +451,6 @@ CHIP‑8
 
 La release Azure‑8 v0.0.3 marque :
 
-```txt
 ✅ L'aboutissement du premier cycle de développement
 
 ✅ La stabilisation de l'architecture Azure‑8
@@ -611,9 +458,13 @@ La release Azure‑8 v0.0.3 marque :
 ✅ La validation du modèle AzureEngine
 
 ✅ La création du premier module officiel de l'écosystème
-```
 
 Cette version constitue la base de référence technique sur laquelle reposera la suite du développement AzureEngine.
+
+Note historique :
+
+Ce document a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
 
 ---
 

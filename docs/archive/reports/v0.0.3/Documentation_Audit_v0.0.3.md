@@ -8,7 +8,9 @@ Type : Audit de Cohérence Documentaire
 
 Version du Rapport : 2.3
 
-Statut : Validé sur le périmètre examiné
+Statut : Historique
+
+Version suivante : v0.0.4
 
 ---
 
@@ -517,3 +519,7 @@ Ces sujets relèvent respectivement des audits qualité, sécurité et des valid
 
 **Statut : Validé sur le périmètre examiné**
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
