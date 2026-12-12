@@ -1,13 +1,18 @@
 # Flag Coverage Report v0.0.4
 
-Projet : Azure-8  
-Version : v0.0.4  
-Type : Rapport de Couverture des FLAGS  
-Statut : Terminé
+Projet : Azure-8
+
+Version : v0.0.4
+
+Type : Rapport de Couverture des FLAGS
+
+Statut : Historique
+
+Version suivante : v0.0.5
 
 ---
 
-# Objectif
+## Objectif
 
 Le présent document a pour objectif d'identifier précisément la couverture actuelle des FLAGS du processeur Azure‑8.
 
@@ -23,12 +28,12 @@ Plus particulièrement, il vise à :
 
 ---
 
-# Périmètre
+## Périmètre
 
 Le rapport couvre uniquement les FLAGS du processeur Azure‑8 :
 
 | Flag | Description |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | Résultat nul |
 | NEGATIVE | Résultat négatif |
 | CARRY | Retenue ou emprunt |
@@ -36,7 +41,7 @@ Le rapport couvre uniquement les FLAGS du processeur Azure‑8 :
 
 ---
 
-# État de Référence
+## État de Référence
 
 Les informations de ce rapport reposent :
 
@@ -49,12 +54,12 @@ de la v0.0.4.
 
 ---
 
-# Matrice de Couverture des FLAGS
+## Matrice de Couverture des FLAGS
 
-## ADD
+### ADD
 
 | Flag | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | ✅ |
@@ -70,10 +75,10 @@ Observations :
 
 ---
 
-## SUB
+### SUB
 
 | Flag | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | ✅ |
@@ -89,10 +94,10 @@ Observations :
 
 ---
 
-## INC
+### INC
 
 | Flag | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | N/A |
@@ -107,10 +112,10 @@ Observations :
 
 ---
 
-## DEC
+### DEC
 
 | Flag | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | N/A |
@@ -125,10 +130,10 @@ Observations :
 
 ---
 
-## CMP
+### CMP
 
 | Flag | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | ✅ |
@@ -143,10 +148,10 @@ Observations :
 
 ---
 
-# Vue Consolidée
+## Vue Consolidée
 
 | Flag | État |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | 🟢 Couverture largement démontrée |
 | NEGATIVE | 🟢 Couverture largement démontrée |
 | CARRY | 🟢 Couverture largement démontrée |
@@ -154,19 +159,19 @@ Observations :
 
 ---
 
-# Zones de Risque
+## Zones de Risque
 
 Aucune zone de risque identifiée.
 
 ---
 
-# Travaux Prévus
+## Travaux Prévus
 
 Aucun travail complémentaire identifié.
 
 ---
 
-# Critères de Validation
+## Critères de Validation
 
 La couverture des FLAGS sera considérée comme satisfaisante lorsque :
 
@@ -182,23 +187,9 @@ La couverture des FLAGS sera considérée comme satisfaisante lorsque :
 
 ---
 
-# Checklist de Validation
+## Checklist de Validation
 
-## ZERO
-
-☒ ADD
-
-☒ SUB
-
-☒ INC
-
-☒ DEC
-
-☒ CMP
-
----
-
-## NEGATIVE
+### ZERO
 
 ☒ ADD
 
@@ -212,7 +203,21 @@ La couverture des FLAGS sera considérée comme satisfaisante lorsque :
 
 ---
 
-## CARRY
+### NEGATIVE
+
+☒ ADD
+
+☒ SUB
+
+☒ INC
+
+☒ DEC
+
+☒ CMP
+
+---
+
+### CARRY
 
 ☒ ADD
 
@@ -222,7 +227,7 @@ La couverture des FLAGS sera considérée comme satisfaisante lorsque :
 
 ---
 
-## OVERFLOW
+### OVERFLOW
 
 ☒ ADD
 
@@ -236,29 +241,20 @@ La couverture des FLAGS sera considérée comme satisfaisante lorsque :
 
 ---
 
-# État Global
+## État Global
 
-ADD
-✅ Terminé
-
-SUB
-✅ Terminé
-
-CMP
-✅ Terminé
-
-INC
-✅ Terminé
-
-DEC
-✅ Terminé
-
-Couverture FLAGS globale
-✅ Terminée
+| Domaine | État |
+| ---------- | ---------- |
+| ADD | ✅ Terminé |
+| SUB | ✅ Terminé |
+| CMP | ✅ Terminé |
+| INC | ✅ Terminé |
+| DEC | ✅ Terminé |
+| Couverture FLAGS globale | ✅ Terminée |
 
 ---
 
-# Décision
+## Décision
 
 Résultat :
 
@@ -276,9 +272,14 @@ Résultat :
 
 ☒ Couverture complète
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
+
 ---
 
 **Fin du document**  
 **Flag_Coverage_Report_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Terminé**
+**Statut : Historique**

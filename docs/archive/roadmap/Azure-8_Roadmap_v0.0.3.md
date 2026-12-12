@@ -14,7 +14,7 @@ Dernière mise à jour : Novembre 2026
 
 ---
 
-# Vision
+## Vision
 
 Azure‑8 est une machine virtuelle 8 bits conçue pour :
 
@@ -34,7 +34,7 @@ Les principes directeurs du projet sont :
 
 ---
 
-# Objectifs de la Version v0.0.3
+## Objectifs de la Version v0.0.3
 
 La version v0.0.3 constitue une étape de stabilisation du cœur de la machine virtuelle.
 
@@ -50,7 +50,7 @@ Objectifs principaux :
 
 ---
 
-# État Global de la Version
+## État Global de la Version
 
 | Domaine | État |
 | --- | --- |
@@ -68,9 +68,9 @@ Objectifs principaux :
 
 ---
 
-# Fonctionnalités Livrées
+## Fonctionnalités Livrées
 
-## Architecture CPU
+### Architecture CPU
 
 ✅ CPU 8 bits
 
@@ -136,7 +136,7 @@ Objectifs principaux :
 
 ✅ STORE
 
-### Gestion de Pile
+### Instructions de Pile
 
 ✅ PUSH
 
@@ -170,9 +170,9 @@ Objectifs principaux :
 
 ---
 
-# ROMs Disponibles
+## ROMs Disponibles
 
-## Validation CPU
+### Validation CPU
 
 ✅ nop.rom
 
@@ -226,9 +226,9 @@ Objectifs principaux :
 
 ---
 
-# Audits Réalisés
+## Audits Réalisés
 
-## Documentation
+### Documentation
 
 ✅ Documentation\_Audit\_v0.0.3.md validé sur le périmètre examiné
 
@@ -280,9 +280,9 @@ Objectifs principaux :
 
 ---
 
-# Éléments de Validation Observés
+## Éléments de Validation Observés
 
-## Compilation
+### Compilation
 
 ### Build Debug
 
@@ -316,7 +316,7 @@ Objectifs principaux :
 
 ✅ Aucune erreur visible dans les résultats transmis
 
-### Mémoire
+### Tests de mémoire
 
 ✅ Résultats transmis sans erreur visible
 
@@ -368,9 +368,9 @@ Objectifs principaux :
 
 ---
 
-# Limites Connues
+## Limites Connues
 
-## Couverture Qualité
+### Couverture Qualité
 
 ⚪ Aucun taux de couverture mesuré observé
 
@@ -406,9 +406,9 @@ La présente roadmap synthétise l'état observé du projet et des audits dispon
 
 ---
 
-# Priorités v0.0.4
+## Priorités v0.0.4
 
-## P1 — Industrialisation
+### P1 — Industrialisation
 
 - Mettre en place un pipeline CI/CD.
 - Automatiser les builds Debug et Release.
@@ -451,7 +451,7 @@ de consolidation du cœur Azure‑8.
 
 ---
 
-# Évaluation de Release
+## Évaluation de Release
 
 Documentation : ✅ Validée sur le périmètre examiné
 
@@ -467,7 +467,7 @@ Tests : ✅ Résultats transmis sans erreur visible
 
 ---
 
-# Décision
+## Décision
 
 ✅ RELEASE PUBLIÉE
 
@@ -490,11 +490,10 @@ Note historique :
 
 Cette roadmap a été rédigée avant la formalisation de la séparation AzureEngine / AzureLauncher.
 
-**Fin du document**
+## Fin du document
 
-**Azure\-8\_Roadmap\_v0.0.3.md**
+Azure\-8\_Roadmap\_v0.0.3.md
 
-**Version : v0.0.3**
+Version : v0.0.3
 
-**Statut : Historique**
-
+Statut : Historique

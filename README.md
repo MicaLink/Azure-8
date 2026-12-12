@@ -23,15 +23,15 @@ Il s'agit d'une architecture proprietaire concue pour l'apprentissage, l'experim
 
 ---
 
-# Etat du projet
+## Etat du projet
 
-##### Version actuelle
+### Version actuelle
 
 ```text
 v0.0.4
 ```
 
-##### Statut
+### Statut
 
 ```text
 Stable
@@ -50,7 +50,7 @@ Avancement :
 
 ---
 
-# Utilisation de l'IA
+## Utilisation de l'IA
 
 L'intelligence artificielle est utilisee pour :
 
@@ -93,9 +93,9 @@ Azure-8 constitue la premiere implementation de reference.
 
 ---
 
-# Architecture
+## Architecture
 
-## CPU
+### CPU
 
 Caracteristiques :
 
@@ -153,7 +153,7 @@ Protections :
 
 ---
 
-# Jeu d'instructions
+## Jeu d'instructions
 
 Controle CPU :
 
@@ -233,7 +233,7 @@ src
 
 ---
 
-# Documentation
+## Documentation
 
 Dossiers principaux :
 
@@ -254,7 +254,7 @@ Les documents actifs sont separes des archives historiques.
 
 ---
 
-# Compilation
+## Compilation
 
 Sous Windows :
 
@@ -268,7 +268,7 @@ Les taches de compilation peuvent etre configurees dans :
 
 ---
 
-# Execution
+## Execution
 
 Procedure generale :
 
@@ -279,7 +279,7 @@ Procedure generale :
 
 ---
 
-# ROMs de validation
+## ROMs de validation
 
 ROMs fondamentales :
 
@@ -313,7 +313,7 @@ ROMs d'infrastructure :
 
 ---
 
-# Tests
+## Tests
 
 Tests d'infrastructure :
 
@@ -342,7 +342,7 @@ Tests d'instructions :
 
 ---
 
-# Documentation principale
+## Documentation principale
 
 Architecture :
 
@@ -372,7 +372,7 @@ Documentation v0.0.4 :
 
 ---
 
-# Feuille de route actuelle
+## Feuille de route actuelle
 
 La version v0.0.4 est consacree a :
 
@@ -388,7 +388,7 @@ Aucune nouvelle fonctionnalite n'est prevue durant ce cycle.
 
 ---
 
-# Philosophie
+## Philosophie
 
 Azure-8 repose sur plusieurs principes :
 
@@ -403,19 +403,19 @@ Le projet privilegie une architecture simple a comprendre et facile a maintenir.
 
 ---
 
-# Auteur
+## Auteur
 
 Thomas Galliot
 
 ---
 
-# Licence
+## Licence
 
 Voir le fichier LICENSE.
 
 ---
 
-# Futur du projet
+## Futur du projet
 
 Une fois la consolidation v0.0.4 terminee, les futures versions pourront preparer :
 

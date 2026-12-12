@@ -9,12 +9,13 @@ Statut : Historique
 Type : Critères de Release
 
 Version suivante : v0.0.4
+
 ---
 
-# Critères de Documentation
+## Critères de Documentation
 
 | Critère | État |
-|----------|----------|
+| ---------- | ---------- |
 | Documentation cohérente | ✅ |
 | Architecture documentée | ✅ |
 | Roadmap documentée | ✅ |
@@ -22,10 +23,10 @@ Version suivante : v0.0.4
 
 ---
 
-# Critères Qualité
+## Critères Qualité
 
 | Critère | État |
-|----------|----------|
+| ---------- | ---------- |
 | Tests présents | ✅ |
 | Suite de tests exécutée | ✅ |
 | Échec observé | Aucun |
@@ -35,10 +36,10 @@ Version suivante : v0.0.4
 
 ---
 
-# Critères Sécurité
+## Critères Sécurité
 
 | Critère | État |
-|----------|----------|
+| ---------- | ---------- |
 | Audit sécurité réalisé | ✅ |
 | Contrôles principaux présents | ✅ |
 | ROMs contrôlées | ✅ |
@@ -46,10 +47,10 @@ Version suivante : v0.0.4
 
 ---
 
-# Critères Release
+## Critères Release
 
 | Critère | État |
-|----------|----------|
+| ---------- | ---------- |
 | Manifest cohérent | ✅ |
 | Release Notes présentes | ✅ |
 | Build Debug validé | ✅ |
@@ -58,7 +59,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Décision
+## Décision
 
 La release v0.0.3 a satisfait les critères documentaires,
 qualité et sécurité définis pour le projet.

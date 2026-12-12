@@ -14,7 +14,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document présente l'architecture générale du projet Azure‑8.
 
@@ -30,7 +30,7 @@ qui décrit le fonctionnement interne du processeur, ce document décrit l'organ
 
 ---
 
-# Objectifs
+## Objectifs
 
 L'architecture Azure‑8 a été conçue pour être :
 
@@ -58,7 +58,7 @@ Azure8-IDE
 
 ---
 
-# Vue Générale
+## Vue Générale
 
 Architecture logique :
 
@@ -97,7 +97,7 @@ Pop8(), Push16(), Pop16() du CPU et l'espace mémoire associé.
 
 ---
 
-# Composants Principaux
+## Composants Principaux
 
 ## Emulator
 
@@ -203,7 +203,7 @@ Responsabilités :
 
 ---
 
-# Organisation des Sources
+## Organisation des Sources
 
 ```txt
 src/
@@ -226,7 +226,7 @@ src/
 
 ---
 
-# Flux d'Exécution
+## Flux d'Exécution
 
 Le cycle classique d'exécution est :
 
@@ -272,7 +272,7 @@ Le cycle classique d'exécution est :
 
 ---
 
-# Flux Mémoire
+## Flux Mémoire
 
 La mémoire est utilisée par :
 
@@ -302,7 +302,7 @@ Représentation :
 
 ---
 
-# Registres
+## Registres
 
 ## Utilisateur
 
@@ -340,7 +340,7 @@ FLAGS
 
 ---
 
-# Gestion des Instructions
+## Gestion des Instructions
 
 Le CPU exécute les instructions en trois étapes.
 
@@ -370,7 +370,7 @@ Exécution de l'opération demandée.
 
 ---
 
-# Gestion des FLAGS
+## Gestion des FLAGS
 
 Les FLAGS sont mis à jour après certaines opérations.
 
@@ -388,7 +388,7 @@ OVERFLOW
 
 ---
 
-# Gestion des ROMs
+## Gestion des ROMs
 
 Les ROMs sont stockées dans :
 
@@ -398,7 +398,7 @@ roms/
 
 ---
 
-# Catégories de ROMs
+## Catégories de ROMs
 
 ## Validation CPU
 
@@ -460,7 +460,7 @@ stack16.rom
 
 ---
 
-# Architecture de Test
+## Architecture de Test
 
 Les tests sont séparés du moteur.
 
@@ -490,7 +490,7 @@ Validation robustesse
 
 ---
 
-# Outils
+## Outils
 
 Le projet prévoit des outils dédiés.
 
@@ -508,7 +508,7 @@ tools/
 
 ---
 
-# Samples
+## Samples
 
 Exemples d'utilisation :
 
@@ -536,7 +536,7 @@ Démonstration
 
 ---
 
-# Dépendances Internes
+## Dépendances Internes
 
 Relations entre composants :
 
@@ -558,7 +558,7 @@ Stack
 
 ---
 
-# Contraintes Architecturales
+## Contraintes Architecturales
 
 Le projet suit plusieurs principes :
 
@@ -576,7 +576,7 @@ Testabilité
 
 ---
 
-# Évolutions Futures
+## Évolutions Futures
 
 Versions futures :
 
@@ -594,7 +594,7 @@ Aucune de ces fonctionnalités ne modifie l'architecture fondamentale du cœur A
 
 ---
 
-# Architecture v0.0.4
+## Architecture v0.0.4
 
 État actuel :
 
@@ -616,7 +616,7 @@ Documentation   ✅
 
 ---
 
-# Conclusion
+## Conclusion
 
 L'architecture Azure‑8 repose sur un ensemble réduit et clairement identifié de composants :
 
@@ -632,10 +632,10 @@ Cette organisation permet de maintenir une machine virtuelle simple, robuste et 
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Architecture_Overview_v1.0.md**
+Azure-8_Architecture_Overview_v1.0.md
 
-**Version : 1.0**
+Version : 1.0
 
-**Statut : Officiel**
+Statut : Officiel

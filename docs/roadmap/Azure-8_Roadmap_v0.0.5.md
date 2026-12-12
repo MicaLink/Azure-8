@@ -12,7 +12,7 @@ Version Précédente : v0.0.4 Stable
 
 ---
 
-# Vision
+## Vision
 
 La version v0.0.5 marque la transition entre la consolidation du cœur Azure‑8 et la construction de l'écosystème de développement Azure.
 
@@ -29,7 +29,7 @@ Le cœur Azure‑8 étant désormais considéré comme stable, les efforts se co
 
 ---
 
-# Objectif Principal
+## Objectif Principal
 
 Permettre la création de programmes Azure‑8 sans manipulation manuelle des ROMs.
 
@@ -47,7 +47,7 @@ Consolidation
 
 ---
 
-# État Initial
+## État Initial
 
 La version v0.0.4 a validé :
 
@@ -73,9 +73,9 @@ La version v0.0.4 a validé :
 
 ---
 
-# Principe Directeur
+## Principe Directeur
 
-## Exploiter avant d'étendre
+### Exploiter avant d'étendre
 
 Avant toute évolution du processeur :
 
@@ -127,7 +127,7 @@ l'architecture actuelle doit être pleinement exploitée.
 
 ---
 
-# Priorité Stratégique
+## Priorité Stratégique
 
 La priorité du cycle v0.0.5 devient :
 
@@ -137,9 +137,9 @@ Créer l'outillage officiel Azure‑8
 
 ---
 
-# T1 — Harmonisation Documentaire Historique
+## T1 — Harmonisation Documentaire Historique
 
-## Objectif
+### Objectif
 
 Uniformiser les documents historiques du projet.
 
@@ -173,11 +173,11 @@ P1
 
 ## T1.2 — Harmonisation v0.0.2
 
-### Objectif
+### Objectif de l'harmonisation v0.0.2
 
 Uniformiser les documents de la version v0.0.2.
 
-### Travaux
+### Travaux de l'harmonisation v0.0.2
 
 harmonisation de présentation ;
 
@@ -191,11 +191,11 @@ harmonisation de la spécification technique v0.0.2 ;
 
 ajout du contexte historique AzureEngine / AzureLauncher.
 
-### Priorité
+### Priorité de l'harmonisation v0.0.2
 
 P1
 
-### Statut
+### Statut de l'harmonisation v0.0.2
 
 ✅ Réalisée
 
@@ -279,57 +279,55 @@ Aucun point critique ouvert
 
 La documentation historique de la version v0.0.3 est désormais considérée comme harmonisée, validée et archivable.
 
-### Statut
+### État
 
 ✅ Réalisée
 
 ---
 
-## T1.4 — Vérification Finale des Archives v0.0.4
+## T1.4 — Certification des Archives v0.0.4
 
-### Objectif
+### Objectif de la certification
 
-Valider individuellement l'ensemble des documents produits durant le cycle v0.0.4 avant leur archivage définitif.
+Valider définitivement les documents produits durant le cycle de consolidation v0.0.4 avant leur archivage de référence.
 
-Cette étape garantit qu'aucun document n'est archivé alors qu'il contient encore :
+Cette étape garantit :
 
-- des statuts obsolètes ;
-- des tâches ouvertes ;
-- des critères non validés ;
-- des incohérences documentaires ;
-- des références cassées ;
-- des décisions non clôturées.
+- la cohérence documentaire ;
+- la cohérence des statuts ;
+- la cohérence des références croisées ;
+- la cohérence avec l'architecture Azure ;
+- la cohérence avec la séparation AzureEngine / AzureLauncher ;
+- l'absence de point critique ouvert.
 
----
+### Travaux de certification
 
-### Travaux
+✅ Certification de la roadmap v0.0.4
 
-Pour chaque document :
+✅ Certification du plan de validation des FLAGS
 
-```text
-Lecture complète
+✅ Certification du rapport de consolidation du cœur
 
-Vérification du statut
+✅ Certification du rapport de revue du cœur
 
-Vérification des versions
+✅ Certification du rapport de modularisation CPU
 
-Vérification des liens
+✅ Certification de la checklist de refactorisation CPU
 
-Vérification des références croisées
+✅ Certification de la checklist d'audit documentaire
 
-Vérification des critères de sortie
+✅ Certification du rapport de couverture des FLAGS
 
-Vérification des checklists
+✅ Certification du rapport de dette technique
 
-Vérification des décisions finales
-```
+✅ Certification de la matrice de couverture des tests
 
----
-
-### Documents concernés
+### Documents certifiés
 
 ```text
 Azure-8_Roadmap_v0.0.4.md
+
+Arithmetic_Flag_Validation_Plan_v0.0.4.md
 
 Core_Consolidation_Report_v0.0.4.md
 
@@ -339,108 +337,60 @@ CPU_Modularization_Report_v0.0.4.md
 
 CPU_Refactoring_Checklist_v0.0.4.md
 
+Documentation_Audit_Checklist_v0.0.4.md
+
 Flag_Coverage_Report_v0.0.4.md
 
 Technical_Debt_Report_v0.0.4.md
 
 Test_Matrix_v0.0.4.md
-
-Documentation_Audit_Checklist_v0.0.4.md
 ```
 
----
-
-### Vérifications Complémentaires
+### Résultats de la certification
 
 ```text
-Séparation AzureEngine / AzureLauncher cohérente
+Documentation harmonisée
 
-Architecture Azure Ecosystem cohérente
+Archives cohérentes
 
-Références vers Azure_Ecosystem_Architecture_v1.0.md cohérentes
+Références cohérentes
 
-Documentation alignée sur v0.0.4 Stable
+Dette documentaire résorbée
 
-Aucun point critique restant
+Aucun point critique ouvert
 
-Aucun point de dette documentaire restant
+Archivage validé
 ```
 
----
+### Décision de certification
 
-### Critères de Validation
+✅ Archives v0.0.4 certifiées
 
-```text
-☐ Aucun statut incohérent
+✅ Cycle v0.0.4 définitivement clôturé
 
-☐ Aucun document obsolète
+✅ Transition vers la phase d'outillage validée
 
-☐ Aucun point critique ouvert
-
-☐ Aucune tâche restante
-
-☐ Aucune référence obsolète
-
-☐ Toutes les décisions cohérentes
-
-☐ Toutes les checklists clôturées
-
-☐ Documentation alignée avec la release v0.0.4
-
-☐ Audit documentaire v0.0.4 définitivement clôturé
-```
-
----
-
-### Résultat Attendu
-
-```text
-Archivage définitif de la documentation v0.0.4
-
-Base documentaire stabilisée
-
-Historique documentaire cohérent
-
-Préparation propre de la v0.0.5
-
-Réduction du risque de dette documentaire historique
-```
-
----
-
-### Priorité
+### Priorité de la certification
 
 P1
 
-### Statut
+### Statut de la certification
 
-⬜ À réaliser
-
-## Résultat Attendu
-
-```text
-Archives cohérentes
-
-Documentation cohérente
-
-Versions cohérentes
-
-Références cohérentes
-```
+✅ Réalisée
 
 ---
 
-# T2 — Assembleur Azure‑8
+## T2 — Assembleur Azure‑8
 
-## Objectif
+### Objectif du T2
 
 Créer le premier assembleur officiel Azure‑8.
 
-### Priorité
+### Priorité du T2
 
 P1
 
-### Statut
+### Statut du T2
 
 🟡 Initialisée
 
@@ -501,17 +451,17 @@ tools/
 
 ---
 
-# T3 — ROMs de Démonstration
+## T3 — ROMs de Démonstration
 
-## Objectif
+### Objectif du lot T3
 
 Créer des exemples complets d'utilisation d'Azure‑8.
 
-### Priorité
+### Priorité du T3
 
 P2
 
-### Statut
+### Statut du lot T3
 
 ⬜ À réaliser
 
@@ -549,17 +499,17 @@ CALL / RET.
 
 ---
 
-# T4 — Documentation Développeur
+## T4 — Documentation Développeur
 
-## Objectif
+### Objectif de la phase
 
 Documenter l'utilisation d'Azure‑8.
 
-### Priorité
+### Priorité de la documentation développeur
 
 P2
 
-### Statut
+### Statut de la documentation développeur
 
 ⬜ À réaliser
 
@@ -577,9 +527,9 @@ Azure-8_ROM_Format_v1.0.md
 
 ---
 
-# T5 — Validation de l'Assembleur
+## T5 — Validation de l'Assembleur
 
-## Objectif
+### Objectif de la validation
 
 Garantir la conformité entre :
 
@@ -599,11 +549,11 @@ ROM générée
 CPU Azure‑8
 ```
 
-### Priorité
+### Priorité de la validation
 
 P1
 
-### Statut
+### Statut de la validation
 
 ⬜ À réaliser
 
@@ -638,9 +588,9 @@ TestAssemblerJNZ
 
 ---
 
-# Écosystème Azure
+## Écosystème Azure
 
-## Objectif
+### Objectif de l'écosystème
 
 Préparer progressivement :
 
@@ -654,9 +604,9 @@ sans implémentation complète durant ce cycle.
 
 ---
 
-# Livrables
+## Livrables de la version
 
-## Outils
+### Outils
 
 ```text
 Azure8Assembler
@@ -692,7 +642,7 @@ CallDemo
 
 ---
 
-# Critères de Sortie
+## Critères de Sortie
 
 La v0.0.5 est terminée lorsque :
 
@@ -714,7 +664,7 @@ La v0.0.5 est terminée lorsque :
 
 ---
 
-# Préparation de la Suite
+## Préparation de la Suite
 
 Une fois la v0.0.5 validée, le projet pourra étudier :
 
@@ -732,7 +682,7 @@ Intégration avancée AzureLauncher
 
 ---
 
-# Décision
+### Décision finale
 
 La v0.0.5 transforme Azure‑8 :
 
@@ -748,10 +698,10 @@ Cette version constitue la fondation de tous les futurs outils de l'écosystème
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Roadmap_v0.0.5.md**
+Nom du document : Azure-8_Roadmap_v0.0.5.md
 
-**Version : v0.0.5**
+Version : v0.0.5
 
-**Statut : Planification**
+Statut : Planification

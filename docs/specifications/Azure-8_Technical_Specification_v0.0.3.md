@@ -14,7 +14,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Azure‑8 est une machine virtuelle 8 bits développée dans le cadre de l'écosystème AzureEngine.
 
@@ -36,7 +36,7 @@ Elle n'émule aucun processeur réel existant.
 
 ---
 
-# Objectifs
+## Objectifs
 
 Azure‑8 a été conçu pour :
 
@@ -54,9 +54,9 @@ Valider l'architecture AzureEngine
 
 ---
 
-# Caractéristiques Générales
+## Caractéristiques Générales
 
-## Architecture
+### Architecture
 
 ```txt
 CPU 8 bits
@@ -86,7 +86,7 @@ Machine virtuelle
 
 ---
 
-# Vue d'Ensemble
+## Vue d'Ensemble
 
 Architecture générale :
 
@@ -110,9 +110,9 @@ Architecture générale :
 
 ---
 
-# CPU
+## CPU
 
-## Type
+### Architecture du CPU
 
 ```txt
 8 bits
@@ -190,9 +190,9 @@ Registre d'état.
 
 ---
 
-# FLAGS
+## Indicateurs FLAGS
 
-## ZERO
+### ZERO
 
 ```txt
 Z
@@ -236,9 +236,9 @@ Activé lorsqu'un débordement signé est détecté.
 
 ---
 
-# Mémoire
+## Mémoire
 
-## Taille Totale
+### Taille Totale
 
 ```txt
 65536 octets
@@ -278,7 +278,7 @@ Write16()
 
 ---
 
-# Format Little Endian
+## Format Little Endian
 
 Azure‑8 utilise le format :
 
@@ -302,7 +302,7 @@ Mémoire :
 
 ---
 
-# Pile
+## Pile
 
 La pile est utilisée pour :
 
@@ -324,7 +324,7 @@ SP
 
 ---
 
-## Fonctions
+## Fonctions de pile
 
 ```txt
 Push8()
@@ -338,7 +338,7 @@ Pop16()
 
 ---
 
-# Cycle CPU
+## Cycle CPU
 
 Le processeur fonctionne selon le cycle :
 
@@ -378,9 +378,9 @@ Exécution de l'instruction.
 
 ---
 
-# Jeu d'Instructions
+## Jeu d'Instructions
 
-## Contrôle CPU
+### Contrôle CPU
 
 ```txt
 NOP
@@ -450,7 +450,7 @@ JNZ
 
 ---
 
-# Chargement d'une ROM
+## Chargement d'une ROM
 
 Le moteur Azure‑8 peut charger une ROM binaire.
 
@@ -474,7 +474,7 @@ Exécution
 
 ---
 
-# Gestion des Erreurs
+## Gestion des Erreurs
 
 Le moteur doit être capable de gérer :
 
@@ -494,9 +494,9 @@ sans provoquer de comportement imprévisible.
 
 ---
 
-# ROMs Officielles
+## ROMs Officielles
 
-## ROMs Fondamentales
+### ROMs Fondamentales
 
 ```txt
 nop.rom
@@ -556,9 +556,9 @@ stack16.rom
 
 ---
 
-# Tests
+## Tests
 
-## Infrastructure
+### Infrastructure
 
 ```txt
 TestCPU
@@ -608,7 +608,7 @@ TestJNZ
 
 ---
 
-# Performances
+## Performances
 
 Objectifs de conception :
 
@@ -628,7 +628,7 @@ La performance maximale n'est pas l'objectif principal du projet.
 
 ---
 
-# Limitations Actuelles
+## Limitations Actuelles
 
 Version v0.0.3 :
 
@@ -648,7 +648,7 @@ Pas de périphériques
 
 ---
 
-# Versions Futures
+## Versions Futures
 
 Fonctionnalités envisagées :
 
@@ -666,17 +666,9 @@ Intégration AzureEngine
 
 ---
 
-# État de la Version
+## État de la Version
 
-## CPU
-
-```txt
-✅ Stable
-```
-
----
-
-## Mémoire
+### État du CPU
 
 ```txt
 ✅ Stable
@@ -684,7 +676,7 @@ Intégration AzureEngine
 
 ---
 
-## Pile
+### État de la mémoire
 
 ```txt
 ✅ Stable
@@ -692,7 +684,7 @@ Intégration AzureEngine
 
 ---
 
-## Jeu d'Instructions
+### État de la pile
 
 ```txt
 ✅ Stable
@@ -700,7 +692,7 @@ Intégration AzureEngine
 
 ---
 
-## ROMs
+### État du jeu d'instructions
 
 ```txt
 ✅ Stable
@@ -708,7 +700,15 @@ Intégration AzureEngine
 
 ---
 
-## Tests
+### ROMs
+
+```txt
+✅ Stable
+```
+
+---
+
+## État des Tests
 
 ```txt
 ✅ Disponibles
@@ -716,7 +716,7 @@ Intégration AzureEngine
 
 ---
 
-# Conclusion
+## Conclusion
 
 Azure‑8 v0.0.3 constitue une machine virtuelle complète et fonctionnelle destinée à l'étude des architectures 8 bits et à la validation de l'écosystème AzureEngine.
 
@@ -732,10 +732,10 @@ La base de développement des futurs outils
 
 ---
 
-**Fin du document**
+Fin du document
 
-**Azure-8_Technical_Specification_v0.0.3.md**
+Azure-8_Technical_Specification_v0.0.3.md
 
-**Version : 0.0.3**
+Version : 0.0.3
 
-**Statut : Officiel**
+Statut : Officiel

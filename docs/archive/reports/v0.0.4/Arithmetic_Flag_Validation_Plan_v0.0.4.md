@@ -1,14 +1,20 @@
 # Arithmetic Flag Validation Plan v0.0.4
 
-Projet : Azure-8  
-Version : v0.0.4  
-Type : Plan de Validation des FLAGS  
-Statut : Terminé
+Projet : Azure-8
+
+Version : v0.0.4
+
+Statut : Historique
+
+Type : Plan de Validation des FLAGS
+
+Version suivante : v0.0.5
+
 Cycle : Consolidation du Cœur
 
 ---
 
-# Objectif
+## Objectif
 
 Le présent document définit la stratégie de validation des FLAGS arithmétiques du processeur Azure‑8.
 
@@ -26,12 +32,12 @@ Cette campagne est désormais terminée.
 
 ---
 
-# Périmètre
+## Périmètre
 
 Les FLAGS concernés sont :
 
 | Flag | Description |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | Résultat nul |
 | NEGATIVE | Bit de signe actif |
 | CARRY | Retenue ou emprunt |
@@ -39,7 +45,7 @@ Les FLAGS concernés sont :
 
 ---
 
-# Objectifs de Validation
+## Objectifs de Validation
 
 La validation doit démontrer :
 
@@ -51,7 +57,7 @@ La validation doit démontrer :
 
 ---
 
-# État Actuel
+## État Actuel
 
 ## Travaux Réalisés
 
@@ -84,7 +90,7 @@ Résultat :
 ## Couverture Confirmée
 
 | Instruction | Couverture Actuelle |
-|----------|----------|
+| ---------- | ---------- |
 | CMP | ✅ Bonne |
 | ADD | ✅ Complète |
 | SUB | ✅ Complète |
@@ -110,9 +116,9 @@ La campagne de validation des FLAGS est terminée.
 
 ---
 
-# Validation de ADD
+## Validation de ADD
 
-## Situation Actuelle
+## Situation Actuelle — ADD
 
 Validé :
 
@@ -122,7 +128,7 @@ Validé :
 
 ---
 
-## Tests Implémentés
+## Tests Implémentés — ADD
 
 ### ADD_Zero
 
@@ -185,9 +191,9 @@ Validation :
 
 ---
 
-# Validation de SUB
+## Validation de SUB
 
-## Situation Actuelle
+## Situation Actuelle — SUB
 
 Validé :
 
@@ -197,7 +203,7 @@ Validé :
 
 ---
 
-## Tests Implémentés
+## Tests Implémentés — SUB
 
 ### SUB_Zero
 
@@ -261,9 +267,9 @@ Validation :
 
 ---
 
-# Validation de INC
+## Validation de INC
 
-## Situation Actuelle
+## Situation Actuelle — INC
 
 Validé :
 
@@ -273,7 +279,7 @@ Validé :
 
 ---
 
-## Tests Implémentés
+## Tests Implémentés — INC
 
 ### INC_Zero
 
@@ -317,9 +323,9 @@ Validation :
 
 ---
 
-# Validation de DEC
+## Validation de DEC
 
-## Situation Actuelle
+## Situation Actuelle — DEC
 
 Validé :
 
@@ -329,7 +335,7 @@ Validé :
 
 ---
 
-## Tests Implémentés
+## Tests Implémentés — DEC
 
 ### DEC_Zero
 
@@ -373,7 +379,7 @@ Validation :
 
 ---
 
-# Validation de CMP
+## Validation de CMP
 
 ## Situation Actuelle
 
@@ -433,7 +439,7 @@ Justification :
 
 ---
 
-# Plan d'Implémentation
+## Plan d'Implémentation
 
 ## Phase 1
 
@@ -505,7 +511,7 @@ Technical_Debt_Report_v0.0.4.md
 
 ---
 
-# Critères de Validation
+## Critères de Validation
 
 La validation des FLAGS sera considérée comme terminée lorsque :
 
@@ -527,10 +533,10 @@ La validation des FLAGS sera considérée comme terminée lorsque :
 
 ---
 
-# Couverture Attendue
+## Couverture Attendue
 
 | Instruction | ZERO | NEGATIVE | CARRY | OVERFLOW |
-|------------|---------|---------|---------|---------|
+| ------------ | --------- | --------- | --------- | --------- |
 | ADD | ✅ | ✅ | ✅ | ✅ |
 | SUB | ✅ | ✅ | ✅ | ✅ |
 | INC | ✅ | ✅ | N/A | ✅ |
@@ -539,18 +545,9 @@ La validation des FLAGS sera considérée comme terminée lorsque :
 
 ---
 
-# Checklist
+## Checklist
 
-## ADD
-
-☒ Zero
-☒ Carry
-☒ Negative
-☒ Overflow
-
----
-
-## SUB
+### Checklist — ADD
 
 ☒ Zero
 ☒ Carry
@@ -559,7 +556,16 @@ La validation des FLAGS sera considérée comme terminée lorsque :
 
 ---
 
-## INC
+### Checklist — SUB
+
+☒ Zero
+☒ Carry
+☒ Negative
+☒ Overflow
+
+---
+
+### Checklist — INC
 
 ☒ Zero
 ☒ Negative
@@ -567,7 +573,7 @@ La validation des FLAGS sera considérée comme terminée lorsque :
 
 ---
 
-## DEC
+### Checklist — DEC
 
 ☒ Zero
 ☒ Negative
@@ -575,13 +581,15 @@ La validation des FLAGS sera considérée comme terminée lorsque :
 
 ---
 
-CMP
+### Checklist — CMP
+
 ☒ Comportement documenté
+
 ☒ OVERFLOW déclaré non applicable
 
 ---
 
-# Décision
+## Décision
 
 Résultat :
 
@@ -590,9 +598,14 @@ Résultat :
 ☒ Couverture consolidée
 ☒ Campagne clôturée
 
+Note historique :
+
+Ce document a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
+
 ---
 
 **Fin du document**  
 **Arithmetic_Flag_Validation_Plan_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Terminé**
+**Statut : Historique**

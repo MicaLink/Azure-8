@@ -12,7 +12,7 @@ Version suivante : v0.0.3
 
 ---
 
-# Présentation
+## Présentation
 
 Azure-8 est la première architecture officielle
 du projet AzureEngine.
@@ -32,9 +32,9 @@ La version v0.0.2 introduit :
 
 ---
 
-# Architecture CPU
+## Architecture CPU
 
-## Registres Utilisateur
+### Registres Utilisateur
 
 A       8 bits
 B       8 bits
@@ -43,14 +43,14 @@ D       8 bits
 
 FLAGS   8 bits
 
-## Registres Système
+### Registres Système
 
 PC      16 bits
 SP      16 bits
 
 ---
 
-# Mémoire
+## Mémoire
 
 RAM :
 
@@ -66,7 +66,7 @@ Taille totale :
 
 65536 octets
 
-## Lecture et Écriture Mémoire
+### Lecture et Écriture Mémoire
 
 Fonctions disponibles :
 
@@ -76,7 +76,7 @@ Write8()
 Read16()
 Write16()
 
-## Format 16 Bits
+### Format 16 Bits
 
 Azure-8 utilise :
 
@@ -93,7 +93,7 @@ Mémoire :
 
 ---
 
-# Pile
+## Pile
 
 Zone réservée :
 
@@ -110,7 +110,7 @@ Capacité :
 
 512 octets
 
-## Opérations de Pile
+### Opérations de Pile
 
 8 bits :
 
@@ -122,7 +122,7 @@ Pop8()
 Push16()
 Pop16()
 
-## Stack Pointer
+### Stack Pointer
 
 Registre :
 
@@ -150,7 +150,7 @@ SP++
 ↓
 Lecture
 
-## Protection de Pile
+### Protection de Pile
 
 Erreurs détectées :
 
@@ -163,7 +163,7 @@ Arrêt immédiat du CPU
 
 ---
 
-# FLAGS
+## FLAGS
 
 Taille :
 
@@ -178,7 +178,7 @@ Bit 3 : Overflow Flag
 
 Bits 4 à 7 réservés
 
-## Fonctions FLAGS
+### Fonctions FLAGS
 
 SetFlag()
 ClearFlag()
@@ -194,7 +194,7 @@ UpdateOverflowFlag()
 
 ---
 
-# Cycle CPU
+## Cycle CPU
 
 Cycle d'exécution :
 
@@ -214,7 +214,7 @@ switch(opcode)
 
 ---
 
-# Jeu d'Instructions
+## Jeu d'Instructions
 
 00h
 
@@ -222,7 +222,7 @@ NOP
 
 Aucune opération.
 
---------------------------------------------------
+---
 
 FFh
 
@@ -232,7 +232,7 @@ Arrêt du processeur.
 
 ---
 
-# ROM
+## ROM
 
 Chargement :
 
@@ -246,7 +246,7 @@ invalid.rom
 
 ---
 
-# Debug
+## Debug
 
 Affichages :
 
@@ -265,7 +265,7 @@ DumpMemory()
 
 ---
 
-# Exemple d'Exécution
+## Exemple d'Exécution
 
 ROM :
 
@@ -289,9 +289,9 @@ Execution Completed
 
 ---
 
-# Validation
+## Validation
 
-## Mémoire
+### Validation de la mémoire
 
 [x] Read8()
 [x] Write8()
@@ -299,7 +299,7 @@ Execution Completed
 [x] Read16()
 [x] Write16()
 
-## Pile
+### Validation de la pile
 
 [x] Push8()
 [x] Pop8()
@@ -307,25 +307,25 @@ Execution Completed
 [x] Push16()
 [x] Pop16()
 
-## Stack Pointer
+### Validation du pointeur de pile
 
 [x] Overflow
 [x] Underflow
 
-## FLAGS
+### Validation des FLAGS
 
 [x] Zero
 [x] Carry
 [x] Negative
 [x] Overflow
 
-## Debug
+### Validation du débogage
 
 [x] DumpStack()
 [x] DumpRegister()
 [x] DumpMemory()
 
-## ROMs
+### ROMs
 
 [x] nop.rom
 [x] halt.rom
@@ -333,7 +333,7 @@ Execution Completed
 
 ---
 
-# Objectif v0.0.3
+## Objectif v0.0.3
 
 Introduction des premières instructions
 de manipulation de données :
@@ -365,7 +365,7 @@ JNZ
 
 ---
 
-# Statut
+## Statut
 
 Architecture :
 

@@ -2,13 +2,14 @@
 
 Projet : Azure-8  
 Version : v0.0.4  
-Type : Rapport de Modularisation du CPU 
-Statut : Terminé  
+Type : Rapport de Modularisation du CPU
+Statut : Historique
+Version suivante : v0.0.5
 Cycle : Consolidation du Cœur
 
 ---
 
-# Objectif
+## Objectif
 
 Le présent document définit la stratégie de modularisation du composant CPU dans le cadre du cycle de consolidation v0.0.4.
 
@@ -25,9 +26,9 @@ L'objectif est de :
 
 ---
 
-# Principe Directeur
+## Principe Directeur
 
-## Stabiliser avant d'étendre
+### Stabiliser avant d'étendre
 
 La modularisation doit respecter une règle absolue :
 
@@ -43,9 +44,9 @@ Les opérations réalisées devront être uniquement :
 
 ---
 
-# État Initial
+## État Initial
 
-## Structure
+### Structure
 
 ```text
 src/Azure8/
@@ -88,9 +89,9 @@ Emulator.h
 
 ---
 
-# Structure Cible
+## Structure Cible
 
-## Organisation Générale
+### Organisation Générale
 
 ```text
 src/
@@ -117,15 +118,15 @@ src/Core/
 
 ---
 
-# Architecture Cible
+## Architecture Cible
 
-## CPU.cpp
+### CPU.cpp
 
 ### Rôle
 
 Le composant CPU principal reste le point d'entrée public du processeur.
 
-### Responsabilités
+### Responsabilités du CPU
 
 - cycle CPU ;
 - orchestration ;
@@ -166,14 +167,14 @@ CPUFlags.h
 
 ## CPUInstructions
 
-### Fichiers
+### Fichiers d'instructions
 
 ```text
 CPUInstructions.cpp
 CPUInstructions.h
 ```
 
-### Responsabilités
+### Responsabilités des instructions
 
 - MOV ;
 - LOAD ;
@@ -193,7 +194,7 @@ CPUInstructions.h
 - NOP ;
 - HLT.
 
-### Avantages
+### Avantages des instructions
 
 - ISA regroupée ;
 - maintenance simplifiée ;
@@ -201,9 +202,9 @@ CPUInstructions.h
 
 ---
 
-# Réduction du Switch d'Opcode
+## Réduction du Switch d'Opcode
 
-## État Actuel
+### État Actuel
 
 Architecture supposée :
 
@@ -267,22 +268,22 @@ Ces évolutions seront étudiées dans des versions ultérieures.
 
 ---
 
-# Plan de Migration
+## Plan de Migration
 
-## Phase 1 — Analyse
+### Phase 1 — Analyse
 
 Objectif :
 
 Documenter l'existant.
 
-### Travaux
+#### Travaux — Analyse
 
 - inventaire des responsabilités ;
 - inventaire des dépendances ;
 - cartographie CPU → FLAGS ;
 - cartographie CPU → Instructions.
 
-### Critères
+#### Critères — Analyse
 
 - ☒ Inventaire terminé
 - ☒ Dépendances identifiées
@@ -295,7 +296,7 @@ Objectif :
 
 Préparer l'arborescence cible.
 
-### Travaux
+### Travaux — Structure
 
 Création du dossier :
 
@@ -313,7 +314,7 @@ CPUInstructions.cpp
 CPUInstructions.h
 ```
 
-### Critères
+#### Critères — Structure
 
 - ☒ Structure créée
 - ☒ Compilation maintenue
@@ -326,7 +327,7 @@ Objectif :
 
 Isoler complètement la logique des FLAGS.
 
-### Travaux
+### Travaux — FLAGS
 
 Migration :
 
@@ -335,7 +336,7 @@ Migration :
 - CARRY ;
 - OVERFLOW.
 
-### Critères
+### Critères — FLAGS
 
 - ☒ CPU compile
 - ☒ Comportement identique
@@ -349,7 +350,7 @@ Objectif :
 
 Déplacer progressivement l'ISA.
 
-### Travaux
+### Travaux — Instructions
 
 Migration :
 
@@ -371,7 +372,7 @@ Migration :
 - NOP ;
 - HLT.
 
-### Critères
+### Critères — Instructions
 
 - ☒ Compilation réussie
 - ☒ ISA inchangée
@@ -385,7 +386,7 @@ Objectif :
 
 Réduire la complexité du switch principal.
 
-### Travaux
+### Travaux — Switch
 
 Remplacement progressif des blocs logiques par :
 
@@ -395,7 +396,7 @@ ExecuteLOAD();
 ExecuteSTORE();
 ```
 
-### Critères
+#### Critères — Switch
 
 - ☒ Switch simplifié
 - ☒ Lisibilité améliorée
@@ -409,7 +410,7 @@ Objectif :
 
 Valider la modularisation complète.
 
-### Vérifications
+### Vérifications — Validation finale
 
 - ☒ Build Debug
 - ☒ Build Release
@@ -419,63 +420,69 @@ Valider la modularisation complète.
 
 ---
 
-# Risques
+## Risques
 
-## R1 — Régression Fonctionnelle
+### R1 — Régression Fonctionnelle
 
 Impact :
 
 Élevé
 
-Mesure :
+#### Mesure — Régression fonctionnelle
 
 - aucune modification fonctionnelle ;
 - validation continue des tests.
 
 ---
 
-## R2 — Dépendances Cachées
+### R2 — Dépendances Cachées
 
 Impact :
 
 Moyen
 
-Mesure :
+#### Mesure — Dépendances cachées
 
 - cartographie préalable ;
 - migration progressive.
 
 ---
 
-## R3 — Fragmentation Excessive
+### R3 — Fragmentation Excessive
 
 Impact :
 
 Moyen
 
-Mesure :
+#### Mesure — Fragmentation excessive
 
 - limiter le découpage aux responsabilités clairement identifiées.
 
 ---
 
-# Critères de Validation
+## Critères de Validation
 
 La modularisation sera considérée comme terminée lorsque :
 
-Architecture CPU        ✅
-CPUFlags isolé          ✅
-CPUInstructions isolé   ✅
-Switch allégé           ✅
-Compatibilité préservée ✅
-Tests validés           ✅
-Documentation clôturée  ✅
+✅ Architecture CPU
+
+✅ CPUFlags isolé
+
+✅ CPUInstructions isolé
+
+✅ Switch allégé
+
+✅ Compatibilité préservée
+
+✅ Tests validés
+
+✅ Documentation clôturée
 
 ---
 
-# Checklist de Clôture
+## Checklist de Clôture
 
-## Structure
+### Structure de clôture
 
 - ☒ Dossier CPU créé
 - ☒ CPUFlags créé
@@ -500,23 +507,28 @@ Documentation clôturée  ✅
 
 ---
 
-# Décision
+## Décision
 
 Résultat :
 
-☐ Non commencé
+✅ Plan rédigé
 
-☒ Plan rédigé
+✅ Analyse terminée
 
-☒ Analyse terminée
+✅ Migration terminée
 
-☒ Migration terminée
+✅ Modularisation validée
 
-☒ Modularisation validée
+✅ Clôture validée
+
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
 
 ---
 
 **Fin du document**  
 **CPU_Modularization_Report_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Terminé**
+**Statut : Historique**

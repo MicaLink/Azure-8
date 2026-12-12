@@ -8,7 +8,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document définit l'architecture officielle de l'écosystème Azure.
 
@@ -24,7 +24,7 @@ Cette séparation garantit une architecture modulaire, maintenable et évolutive
 
 ---
 
-# Vision Générale
+## Vision Générale
 
 L'écosystème Azure est composé de deux plateformes distinctes :
 
@@ -44,7 +44,7 @@ AzureLauncher est destiné aux utilisateurs finaux.
 
 ---
 
-# Architecture Globale
+## Architecture Globale
 
 ```text
 Azure Ecosystem
@@ -56,9 +56,9 @@ Azure Ecosystem
 
 ---
 
-# AzureEngine
+## AzureEngine
 
-## Définition
+### Définition
 
 AzureEngine constitue la plateforme de développement de l'écosystème Azure.
 
@@ -66,7 +66,7 @@ Il fournit les outils, bibliothèques et services nécessaires à la création d
 
 ---
 
-## Responsabilités
+### Responsabilités
 
 ```text
 Runtime
@@ -88,7 +88,7 @@ Documentation
 
 ---
 
-## Objectifs
+### Objectifs d'AzureEngine
 
 AzureEngine doit permettre de :
 
@@ -110,7 +110,7 @@ des applications et modules compatibles avec l'écosystème Azure.
 
 ---
 
-## Sous-systèmes
+### Sous-systèmes
 
 ```text
 AzureEngine
@@ -127,9 +127,9 @@ AzureEngine
 
 ---
 
-# AzureLauncher
+## AzureLauncher
 
-## Définition
+### Définition du launcher
 
 AzureLauncher constitue la plateforme d'exécution de l'écosystème Azure.
 
@@ -137,7 +137,7 @@ Il est chargé du lancement et de la gestion des modules d'émulation.
 
 ---
 
-## Responsabilités
+### Responsabilités du launcher
 
 ```text
 Découverte des modules
@@ -157,7 +157,7 @@ Interface utilisateur
 
 ---
 
-## Objectifs
+### Objectifs du launcher
 
 AzureLauncher doit permettre de :
 
@@ -175,7 +175,7 @@ les émulateurs et leurs contenus associés.
 
 ---
 
-## Sous-systèmes
+### Sous-systèmes du launcher
 
 ```text
 AzureLauncher
@@ -190,9 +190,9 @@ AzureLauncher
 
 ---
 
-# Modules
+## Modules
 
-## Définition
+### Définition des modules
 
 Un module représente une machine virtuelle ou un système émulé.
 
@@ -200,7 +200,7 @@ Les modules sont développés avec AzureEngine et exécutés via AzureLauncher.
 
 ---
 
-## Exemples
+### Exemples
 
 ```text
 Azure-8
@@ -218,7 +218,7 @@ Master System
 
 ---
 
-## Architecture Générique
+### Architecture Générique
 
 ```text
 Module
@@ -233,9 +233,9 @@ Module
 
 ---
 
-# Azure-8
+## Azure-8
 
-## Rôle
+### Rôle
 
 Azure‑8 est le module officiel de référence de l'écosystème Azure.
 
@@ -255,7 +255,7 @@ Les outils AzureEngine
 
 ---
 
-## Statut
+### Statut
 
 ```text
 Module officiel de référence
@@ -263,9 +263,9 @@ Module officiel de référence
 
 ---
 
-# SDK
+## SDK
 
-## Définition
+### Définition du SDK
 
 Le SDK appartient à AzureEngine.
 
@@ -273,7 +273,7 @@ Le SDK ne fait pas partie d'AzureLauncher.
 
 ---
 
-## Objectifs
+### Objectifs
 
 ```text
 Créer des ROMs
@@ -287,9 +287,9 @@ Créer des projets Azure
 
 ---
 
-# IDE
+## IDE
 
-## Définition
+### Définition de l'IDE
 
 L'IDE appartient à AzureEngine.
 
@@ -297,7 +297,7 @@ L'IDE ne fait pas partie d'AzureLauncher.
 
 ---
 
-## Objectifs
+### Objectifs de l'IDE
 
 ```text
 Édition
@@ -313,9 +313,9 @@ Documentation
 
 ---
 
-# Plugins
+## Plugins
 
-## Définition
+### Définition des plugins
 
 Les plugins sont chargés et gérés par AzureLauncher.
 
@@ -323,7 +323,7 @@ Ils permettent d'étendre les fonctionnalités d'exécution.
 
 ---
 
-## Exemples
+### Exemples de plugins
 
 ```text
 Modules machine
@@ -339,7 +339,7 @@ Outils d'analyse
 
 ---
 
-# Relations entre les Composants
+## Relations entre les Composants
 
 ```text
 AzureEngine
@@ -360,7 +360,7 @@ AzureLauncher
 
 ---
 
-# Principe Fondamental
+## Principe Fondamental
 
 La règle architecturale fondamentale de l'écosystème Azure est :
 
@@ -386,7 +386,7 @@ Les modules peuvent être développés avec AzureEngine puis exécutés via Azur
 
 ---
 
-# Extensions Futures
+## Extensions Futures
 
 L'écosystème Azure est conçu pour accueillir :
 
@@ -408,7 +408,7 @@ sans remettre en cause l'architecture fondamentale.
 
 ---
 
-# Conclusion
+## Conclusion
 
 L'écosystème Azure repose sur une séparation stricte entre développement et exécution.
 

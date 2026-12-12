@@ -14,7 +14,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Introduction
+## Introduction
 
 Le présent document a pour objectif de vérifier la cohérence documentaire du projet Azure‑8.
 
@@ -39,9 +39,9 @@ Cet audit ne constitue pas :
 
 ---
 
-# Périmètre Audité
+## Périmètre Audité
 
-## Documentation Générale
+### Documentation Générale
 
 - README.md
 - CHANGELOG.md
@@ -124,7 +124,7 @@ Cet audit ne constitue pas :
 
 ---
 
-# Méthodologie
+## Méthodologie
 
 La cohérence documentaire a été évaluée selon les principes suivants :
 
@@ -138,9 +138,9 @@ La présence d'un fichier, d'un test ou d'une ROM n'a jamais été considérée 
 
 ---
 
-# D1 — Versions et Statuts
+## D1 — Versions et Statuts
 
-## Vérification
+## Vérification D1
 
 Les documents examinés utilisent de manière cohérente :
 
@@ -156,15 +156,15 @@ Les statuts observés sont cohérents avec les rôles des documents :
 - Draft ou En cours pour les audits non finalisés ;
 - Pré\-Release ou En préparation pour les documents de publication.
 
-## Résultat
+## Résultat D1
 
 ✅ Vérifié
 
 ---
 
-# D2 — Architecture CPU
+## D2 — Architecture CPU
 
-## Vérification
+## Vérification D2
 
 Les documents examinés décrivent de manière cohérente :
 
@@ -173,15 +173,15 @@ Les documents examinés décrivent de manière cohérente :
 - une architecture Little Endian ;
 - une architecture à registres.
 
-## Résultat
+## Résultat D2
 
 ✅ Vérifié
 
 ---
 
-# D3 — Jeu d'Instructions
+## D3 — Jeu d'Instructions
 
-## Vérification
+## Vérification D3
 
 Les documents examinés décrivent le même jeu d'instructions.
 
@@ -220,15 +220,15 @@ Les documents examinés décrivent le même jeu d'instructions.
 - JZ
 - JNZ
 
-## Résultat
+## Résultat D3
 
 ✅ Vérifié
 
 ---
 
-# D4 — ROMs
+## D4 — ROMs
 
-## Vérification
+## Vérification D4
 
 L'inventaire documentaire est cohérent avec l'arborescence observée.
 
@@ -262,19 +262,19 @@ L'inventaire documentaire est cohérent avec l'arborescence observée.
 - stack8.rom
 - stack16.rom
 
-## Limite
+## Limite D4
 
 La présence des ROMs ne constitue pas une preuve d'exécution ou de validation fonctionnelle.
 
-## Résultat
+## Résultat D4
 
 ✅ Inventaire cohérent observé
 
 ---
 
-# D5 — Tests
+## D5 — Tests
 
-## Vérification
+## Vérification D5
 
 L'arborescence contient les tests documentés.
 
@@ -303,7 +303,7 @@ L'arborescence contient les tests documentés.
 - TestInstructionJZ.cpp
 - TestInstructionJNZ.cpp
 
-## Limite
+## Limite D5
 
 La présence de ces fichiers ne constitue pas une preuve :
 
@@ -311,15 +311,15 @@ La présence de ces fichiers ne constitue pas une preuve :
 - de réussite ;
 - de couverture effective.
 
-## Résultat
+## Résultat D5
 
 ✅ Inventaire cohérent observé
 
 ---
 
-# D6 — Roadmaps
+## D6 — Roadmaps
 
-## Vérification
+## Vérification D6
 
 Les documents :
 
@@ -331,15 +331,15 @@ présentent une progression chronologique cohérente.
 
 Le document Azure\-8\_Development\_Roadmap\_v1.0.md introduit les orientations futures du projet au\-delà de la version v0.0.3.
 
-## Résultat
+## Résultat D6
 
 ✅ Vérifié
 
 ---
 
-# D7 — Manifest
+## D7 — Manifest
 
-## Vérification
+## Vérification D7
 
 Le manifeste du module déclare :
 
@@ -351,15 +351,15 @@ Le manifeste du module déclare :
 
 Ces informations sont cohérentes avec les documents examinés.
 
-## Résultat
+## Résultat D7
 
 ✅ Vérifié
 
 ---
 
-# D8 — Documentation de Release
+## D8 — Documentation de Release
 
-## Vérification
+## Vérification D8
 
 Les documents :
 
@@ -370,19 +370,19 @@ Les documents :
 
 emploient une terminologie cohérente et décrivent un processus de publication en préparation.
 
-## Limite
+## Limite D8
 
 Aucune preuve de publication effective n'a été observée dans le cadre du présent audit.
 
-## Résultat
+## Résultat D8
 
 ✅ Vérifié
 
 ---
 
-# D9 — Cohérence Globale
+## D9 — Cohérence Globale
 
-## Vérification
+## Vérification D9
 
 La documentation examinée décrit de manière globalement cohérente :
 
@@ -398,13 +398,13 @@ La documentation examinée décrit de manière globalement cohérente :
 - le manifeste AzureEngine ;
 - le processus documentaire de release.
 
-## Résultat
+## Résultat D9
 
 ✅ Vérifié sur le périmètre examiné
 
 ---
 
-# Incohérences Documentaires Détectées
+## Incohérences Documentaires Détectées
 
 Aucune incohérence documentaire majeure ou mineure n'a été démontrée dans le périmètre effectivement examiné.
 
@@ -414,7 +414,7 @@ Les éventuelles réserves restantes concernent uniquement des éléments qui n'
 
 ---
 
-# Éléments Non Vérifiés
+## Éléments Non Vérifiés
 
 Les éléments suivants n'ont pas été revérifiés
 dans le cadre du présent audit documentaire.
@@ -440,7 +440,7 @@ compilation ni à aucune exécution.
 
 ---
 
-# Limites de l'Audit
+## Limites de l'Audit
 
 Le présent audit repose exclusivement sur :
 
@@ -468,7 +468,7 @@ Les éléments non consultés, inaccessibles ou seulement inventoriés ne sont p
 
 ---
 
-# Conclusion
+## Conclusion
 
 La documentation examinée présente un niveau élevé de cohérence interne.
 
@@ -482,7 +482,7 @@ Les conclusions de ce rapport portent exclusivement sur la cohérence documentai
 
 ---
 
-# Décision
+## Décision
 
 ✅ AUDIT DOCUMENTAIRE VALIDÉ SUR LE PÉRIMÈTRE EXAMINÉ
 
@@ -500,7 +500,7 @@ Ces sujets relèvent respectivement des audits qualité, sécurité et des valid
 
 ---
 
-# Recommandations
+## Recommandations
 
 - Maintenir la cohérence documentaire observée entre les spécifications, les roadmaps et les documents de release.
 - Conserver la séparation entre validation documentaire, validation fonctionnelle et validation de release.
@@ -509,15 +509,15 @@ Ces sujets relèvent respectivement des audits qualité, sécurité et des valid
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Documentation\_Audit\_v0.0.3.md**
+Documentation\_Audit\_v0.0.3.md
 
-**Version : v0.0.3**
+Version : v0.0.3
 
-**Version du rapport : 2.3**
+Version du rapport : 2.3
 
-**Statut : Validé sur le périmètre examiné**
+Statut : Validé sur le périmètre examiné
 
 Note historique :
 

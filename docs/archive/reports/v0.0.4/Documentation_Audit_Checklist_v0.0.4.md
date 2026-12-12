@@ -7,7 +7,7 @@
 
 ---
 
-# Objectif
+## Objectif
 
 Cette checklist garantit la cohérence documentaire de la version v0.0.4 d'Azure‑8.
 
@@ -21,9 +21,9 @@ L'audit vérifie :
 
 ---
 
-# Niveau 0 — Architecture de l'Écosystème
+## Niveau 0 — Architecture de l'Écosystème
 
-## Azure Ecosystem
+### Azure Ecosystem
 
 Document :
 
@@ -57,7 +57,7 @@ Vérifications :
 
 ---
 
-# Niveau 1 — Spécification du Module
+## Niveau 1 — Spécification du Module
 
 Document :
 
@@ -85,9 +85,9 @@ Vérifications :
 
 ---
 
-# Niveau 2 — Architecture Azure-8
+## Niveau 2 — Architecture Azure-8
 
-## Architecture Guide
+### Architecture Guide
 
 ```text
 - [Azure-8 Architecture Guide](../../architecture/Azure-8_Architecture_Guide.md)
@@ -109,7 +109,7 @@ Vérifications :
 
 ---
 
-## Architecture Overview
+### Architecture Overview
 
 ```text
 - [Azure-8 Architecture Overview](../../architecture/Azure-8_Architecture_Overview_v1.0.md)
@@ -131,7 +131,7 @@ Vérifications :
 
 ---
 
-## CPU Architecture
+### CPU Architecture
 
 ```text
 - [Azure-8 CPU Architecture](../../architecture/Azure-8_CPU_Architecture_v1.0.md)
@@ -155,9 +155,9 @@ Vérifications :
 
 ---
 
-# Niveau 3 — Spécifications Fonctionnelles
+## Niveau 3 — Spécifications Fonctionnelles
 
-## Technical Specification
+### Technical Specification
 
 ```text
 - [Azure-8 Technical Specification](../../specifications/Azure-8_Technical_Specification_v0.0.3.md)
@@ -179,7 +179,7 @@ Vérifications :
 
 ---
 
-## Instruction Set
+### Instruction Set
 
 ```text
 - [Azure-8 Instruction Set](../../specifications/Azure-8_Instruction_Set_v0.0.3.md)
@@ -199,9 +199,9 @@ Vérifications :
 
 ---
 
-# Niveau 4 — Stratégie de Tests
+## Niveau 4 — Stratégie de Tests
 
-## Testing Strategy
+### Testing Strategy
 
 ```text
 - [Azure-8 Testing Strategy](../../architecture/Azure-8_Testing_Strategy_v1.0.md)
@@ -223,9 +223,9 @@ Vérifications :
 
 ---
 
-# Vérification des ROMs
+## Vérification des ROMs
 
-## ROMs Fondamentales
+### ROMs Fondamentales
 
 ```text
 ☒ nop.rom
@@ -237,7 +237,7 @@ Vérifications :
 
 ---
 
-## ROMs Instructions
+### ROMs Instructions
 
 ```text
 ☒ mov.rom
@@ -273,7 +273,7 @@ Vérifications :
 
 ---
 
-## ROMs Infrastructure
+### ROMs Infrastructure
 
 ```text
 ☒ memory16.rom
@@ -285,9 +285,9 @@ Vérifications :
 
 ---
 
-# Vérification des Tests
+## Vérification des Tests
 
-## Infrastructure
+### Infrastructure
 
 ```text
 ☒ TestCPU
@@ -301,7 +301,7 @@ Vérifications :
 
 ---
 
-## Robustesse
+### Robustesse
 
 ```text
 ☒ TestInvalidOpcode.cpp
@@ -321,7 +321,7 @@ Vérifications :
 
 ---
 
-## Instructions
+### Instructions
 
 ```text
 ☒ TestInstructionNOP.cpp
@@ -361,7 +361,7 @@ Vérifications :
 
 ---
 
-# Cohérence Générale
+## Cohérence Générale
 
 ```text
 ☒ README cohérent
@@ -383,15 +383,15 @@ Vérifications :
 
 ---
 
-# Résultat Final
+## Résultat Final
 
-## Architecture
+### Architecture
 
 ```text
 ☒ Validée
 ```
 
-## Séparation AzureEngine / AzureLauncher
+### Séparation AzureEngine / AzureLauncher
 
 ```text
 ☒ Respectée
@@ -399,7 +399,7 @@ Vérifications :
 
 ---
 
-## Spécifications
+### Spécifications
 
 ```text
 ☒ Validées
@@ -407,7 +407,7 @@ Vérifications :
 
 ---
 
-## Tests
+### Tests
 
 ```text
 ☒ Validés
@@ -415,7 +415,7 @@ Vérifications :
 
 ---
 
-## Documentation
+### Documentation
 
 ```text
 ☒ Validée
@@ -423,7 +423,7 @@ Vérifications :
 
 ---
 
-# Clôture
+## Clôture
 
 ```text
 ☒ Audit complet
@@ -437,6 +437,6 @@ Résultat :
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Documentation_Audit_Checklist_v0.0.4.md**
+Documentation_Audit_Checklist_v0.0.4.md

@@ -12,7 +12,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Objet
+## Objet
 
 Ce rapport vérifie la cohérence entre :
 
@@ -23,7 +23,7 @@ Ce rapport vérifie la cohérence entre :
 
 ---
 
-# Contrôles Réalisés
+## Contrôles Réalisés
 
 ## CPU
 
@@ -77,13 +77,13 @@ Ce rapport vérifie la cohérence entre :
 
 ---
 
-# Résultat
+## Résultat
 
 Aucune incohérence architecturale critique n'a été démontrée dans le périmètre examiné.
 
 ---
 
-# Références
+## Références
 
 - Documentation\_Audit\_v0.0.3.md
 - Quality\_Audit\_v0.0.3.md

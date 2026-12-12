@@ -10,7 +10,7 @@ Type : Fondation
 
 Version suivante : v0.0.2
 
-# Objectif
+## Objectif
 
 Valider le noyau de Azure-8.
 
@@ -157,7 +157,7 @@ Statut :
 
 TERMINÉ
 
-# Historique des tâches pré-release
+## Historique des tâches pré-release
 
 [x] README.md
 
@@ -175,7 +175,7 @@ TERMINÉ
 
 [x] Vérification warnings MSVC
 
-# Validation
+## Validation
 
 Tests validés :
 
@@ -191,7 +191,7 @@ Tests validés :
 
 [✓] Gestion opcode inconnu
 
-# Exemple Fonctionnel
+## Exemple Fonctionnel
 
 ROM :
 
@@ -213,7 +213,7 @@ CPU HALTED
 
 Execution Completed
 
-# État Historique Avant Publication
+## État Historique Avant Publication
 
 Le projet est prêt pour un premier push GitHub
 après ajout :
@@ -227,7 +227,7 @@ Une fois ces trois fichiers ajoutés :
 TAG :
 v0.0.1-alpha
 
-# Objectif de la Version Suivante
+## Objectif de la Version Suivante
 
 v0.0.2
 

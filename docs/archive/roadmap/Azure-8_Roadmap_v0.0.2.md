@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD025 MD024 -->
+
 # Azure-8 Roadmap v0.0.2
 
 Projet : Azure-8
@@ -651,4 +653,4 @@ de la séparation AzureEngine / AzureLauncher.
 
 ---
 
-**Fin de roadmap v0.0.2-alpha - Statut : Publiée ✅**
+## Fin de roadmap v0.0.2-alpha - Statut : Publiée ✅

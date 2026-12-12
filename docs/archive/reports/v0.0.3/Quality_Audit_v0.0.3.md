@@ -14,7 +14,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Résumé Exécutif
+## Résumé Exécutif
 
 Le présent audit évalue la qualité observable du projet Azure‑8 à partir :
 
@@ -50,9 +50,9 @@ Aucun défaut critique de qualité n'a été démontré dans le périmètre exam
 
 ---
 
-# Périmètre et Méthode
+## Périmètre et Méthode
 
-## Fichiers Examinés
+### Fichiers Examinés
 
 ### Code Source
 
@@ -101,7 +101,7 @@ Aucune exécution n'a été réalisée.
 
 ---
 
-# QA‑001 — Architecture Générale
+## QA‑001 — Architecture Générale
 
 ## Statut
 
@@ -140,17 +140,17 @@ P3.
 
 ---
 
-# QA‑002 — Séparation des Responsabilités
+## QA‑002 — Séparation des Responsabilités
 
-## Statut
+## Statut — QA‑002
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑002
 
 Maintenabilité
 
-## Constat
+## Constat — QA‑002
 
 Les responsabilités observées sont cohérentes :
 
@@ -173,27 +173,27 @@ Les responsabilités observées sont cohérentes :
 - orchestration CPU/Mémoire ;
 - exécution.
 
-## Impact
+## Impact — QA‑002
 
 Réduction du couplage et amélioration de la maintenabilité.
 
-## Confiance
+## Confiance — QA‑002
 
 Élevée.
 
 ---
 
-# QA‑003 — Lisibilité du Code
+## QA‑003 — Lisibilité du Code
 
-## Statut
+## Statut — QA‑003
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑003
 
 Lisibilité
 
-## Constat
+## Constat — QA‑003
 
 Les fichiers examinés présentent :
 
@@ -202,53 +202,53 @@ Les fichiers examinés présentent :
 - découpage logique ;
 - commentaires structurants homogènes.
 
-## Impact
+## Impact — QA‑003
 
 Lecture et débogage facilités.
 
-## Confiance
+## Confiance — QA‑003
 
 Élevée.
 
 ---
 
-# QA‑004 — Cohérence des Interfaces
+## QA‑004 — Cohérence des Interfaces
 
-## Statut
+## Statut — QA‑004
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑004
 
 Conception
 
-## Constat
+## Constat — QA‑004
 
 Les interfaces CPU, Memory et Emulator apparaissent cohérentes.
 
 Les responsabilités exposées dans les fichiers d'en\-tête correspondent aux implémentations observées.
 
-## Impact
+## Impact — QA‑004
 
 Faible risque d'ambiguïté fonctionnelle.
 
-## Confiance
+## Confiance — QA‑004
 
 Élevée.
 
 ---
 
-# QA‑005 — Gestion des Erreurs
+## QA‑005 — Gestion des Erreurs
 
-## Statut
+## Statut — QA‑005
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑005
 
 Robustesse
 
-## Constat
+## Constat — QA‑005
 
 Les erreurs observées produisent des comportements explicites :
 
@@ -257,27 +257,27 @@ Les erreurs observées produisent des comportements explicites :
 - registre invalide ;
 - chargement ROM invalide.
 
-## Impact
+## Impact — QA‑005
 
 Facilite le diagnostic et limite les comportements silencieux.
 
-## Confiance
+## Confiance — QA‑005
 
 Élevée.
 
 ---
 
-# QA‑006 — Point d'Entrée Principal
+## QA‑006 — Point d'Entrée Principal
 
-## Statut
+## Statut — QA‑006
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑006
 
 Maintenabilité
 
-## Constat
+## Constat — QA‑006
 
 Le point d'entrée principal reste simple et facilement compréhensible.
 
@@ -291,51 +291,51 @@ Le flux :
 
 est clairement visible.
 
-## Impact
+## Impact — QA‑006
 
 Bonne maintenabilité.
 
-## Confiance
+## Confiance — QA‑006
 
 Élevée.
 
 ---
 
-# QA‑007 — Gestion des Échecs de Chargement
+## QA‑007 — Gestion des Échecs de Chargement
 
-## Statut
+## Statut — QA‑007
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑007
 
 Robustesse
 
-## Constat
+## Constat — QA‑007
 
 Le chargement ROM vérifie explicitement les erreurs et interrompt proprement le programme.
 
-## Impact
+## Impact — QA‑007
 
 Réduction du risque de comportement imprévisible.
 
-## Confiance
+## Confiance — QA‑007
 
 Élevée.
 
 ---
 
-# QA‑008 — Configuration de Build
+## QA‑008 — Configuration de Build
 
-## Statut
+## Statut — QA‑008
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑008
 
 Build
 
-## Constat
+## Constat — QA‑008
 
 Les configurations observées utilisent :
 
@@ -351,51 +351,51 @@ Le niveau :
 
 active un ensemble d'avertissements élevé.
 
-## Impact
+## Impact — QA‑008
 
 Bon niveau de contrôle qualité à la compilation.
 
-## Confiance
+## Confiance — QA‑008
 
 Élevée.
 
 ---
 
-# QA‑009 — Configuration de Débogage
+## QA‑009 — Configuration de Débogage
 
-## Statut
+## Statut — QA‑009
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑009
 
 Développement
 
-## Constat
+## Constat — QA‑009
 
 Une configuration VS Code de débogage cohérente est présente.
 
-## Impact
+## Impact — QA‑009
 
 Facilite l'analyse des problèmes.
 
-## Confiance
+## Confiance — QA‑009
 
 Élevée.
 
 ---
 
-# QA‑010 — Harnais de Tests
+## QA‑010 — Harnais de Tests
 
-## Statut
+## Statut — QA‑010
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑010
 
 Tests
 
-## Constat
+## Constat — QA‑010
 
 Un harnais centralisé exécute les familles de tests :
 
@@ -405,45 +405,45 @@ Un harnais centralisé exécute les familles de tests :
 - instructions ;
 - CPU.
 
-## Impact
+## Impact — QA‑010
 
 Organisation simple et compréhensible.
 
-## Confiance
+## Confiance — QA‑010
 
 Élevée.
 
 ---
 
-# QA‑011 — Cohérence de l'Inventaire des Tests
+## QA‑011 — Cohérence de l'Inventaire des Tests
 
-## Statut
+## Statut — QA‑011
 
 ✅ Vérifié
 
-## Catégorie
+## Catégorie — QA‑011
 
 Tests
 
-## Constat
+## Constat — QA‑011
 
 Les tests observés correspondent aux modules documentés.
 
 Les principales instructions disposent d'un test dédié.
 
-## Impact
+## Impact — QA‑011
 
 Bonne cohérence documentation / code.
 
-## Confiance
+## Confiance — QA‑011
 
 Élevée.
 
 ---
 
-# QA‑012 — Couverture Observée
+## QA‑012 — Couverture Observée
 
-## Statut
+## Statut — QA‑012
 
 ✅ Inventaire des résultats observé
 
@@ -451,11 +451,11 @@ Bonne cohérence documentation / code.
 
 ✅ Aucun échec observé dans les éléments examinés
 
-## Catégorie
+## Catégorie — QA‑012
 
 Tests
 
-## Constat
+## Constat — QA‑012
 
 La présence de tests a été observée pour :
 
@@ -467,21 +467,21 @@ La présence de tests a été observée pour :
 - RET ;
 - principales instructions documentées.
 
-## Limite
+## Limite — QA‑012
 
 Aucun taux de couverture mesuré n'a été observé.
 
 La réussite effective des tests n'a pas été vérifiée.
 
-## Confiance
+## Confiance — QA‑012
 
 Moyenne.
 
 ---
 
-# QA‑013 — Reproductibilité
+## QA‑013 — Reproductibilité
 
-## Statut
+## Statut — QA‑013
 
 ✅ Journaux de Build Debug examinés
 
@@ -491,45 +491,45 @@ Moyenne.
 
 ✅ Résultats de tests observés
 
-## Catégorie
+## Catégorie — QA‑013
 
 Build et Livraison
 
-## Constat
+## Constat — QA‑013
 
 Des procédures de build sont documentées.
 
 Les configurations nécessaires sont présentes.
 
-## Limite
+## Limite — QA‑013
 
 Aucun build n'a été exécuté dans le cadre du présent audit.
 
-## Confiance
+## Confiance — QA‑013
 
 Moyenne.
 
-## Priorité
+## Priorité — QA‑013
 
 P2.
 
 ---
 
-# QA‑014 — Intégration Continue
+## QA‑014 — Intégration Continue
 
-## Statut
+## Statut — QA‑014
 
 À vérifier
 
-## Catégorie
+## Catégorie — QA‑014
 
 Industrialisation
 
-## Constat
+## Constat — QA‑014
 
 Aucun workflow CI/CD n'a été examiné dans le périmètre audité.
 
-## Impact
+## Impact — QA‑014
 
 Impossible de confirmer :
 
@@ -537,17 +537,17 @@ Impossible de confirmer :
 - la reproductibilité ;
 - la validation continue.
 
-## Confiance
+## Confiance — QA‑014
 
 Faible.
 
-## Priorité
+## Priorité — QA‑014
 
 P2.
 
 ---
 
-# Points Positifs Observés
+## Points Positifs Observés
 
 ✅ Architecture simple et cohérente
 
@@ -569,7 +569,7 @@ P2.
 
 ---
 
-# Recommandations
+## Recommandations
 
 ## P1
 
@@ -594,7 +594,7 @@ Aucune action prioritaire critique observée.
 
 ---
 
-# Couverture et Limites
+## Couverture et Limites
 
 Le présent audit couvre uniquement les fichiers effectivement examinés.
 
@@ -614,7 +614,7 @@ L'absence de constat ne constitue pas une preuve d'absence de défaut dans les c
 
 ---
 
-# Conclusion
+## Conclusion
 
 Le projet Azure‑8 présente un niveau globalement satisfaisant de qualité logicielle dans le périmètre examiné.
 
@@ -634,7 +634,7 @@ exécutions reproduites dans le cadre du présent audit.
 
 ---
 
-# Décision
+## Décision
 
 ✅ AUDIT QUALITÉ VALIDÉ SUR LE PÉRIMÈTRE EXAMINÉ
 
@@ -644,15 +644,12 @@ Cette décision porte exclusivement sur les éléments effectivement examinés e
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Quality\_Audit\_v0.0.3.md**
-
-**Version : v0.0.3**
-
-**Version du rapport : 1.0**
-
-**Statut : Validé sur le périmètre examiné**
+- Fichier : `Quality_Audit_v0.0.3.md`
+- Version : v0.0.3
+- Version du rapport : 1.0
+- Statut : Validé sur le périmètre examiné
 
 Note historique :
 

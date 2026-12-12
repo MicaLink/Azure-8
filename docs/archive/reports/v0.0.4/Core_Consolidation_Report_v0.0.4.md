@@ -3,11 +3,12 @@
 Projet : Azure-8  
 Version : v0.0.4  
 Type : Rapport de Consolidation du Cœur  
-Statut : Validation Finale
+Statut : Historique
+Version suivante : v0.0.5
 
 ---
 
-# Objectif
+## Objectif
 
 Le présent document suit l'avancement de la consolidation du cœur Azure‑8 durant tout le cycle v0.0.4.
 
@@ -17,7 +18,7 @@ Son objectif exclusif est de renforcer la stabilité, la maintenabilité, la rob
 
 ---
 
-# Principe Directeur
+## Principe Directeur
 
 > Stabiliser avant d'étendre.
 
@@ -34,10 +35,10 @@ Ce principe s'applique notamment à :
 
 ---
 
-# État Global
+## État Global
 
 | Domaine | Statut |
-|----------|----------|
+| ---------- | ---------- |
 | CPU | ✅ |
 | Mémoire | ✅ |
 | Pile | ✅ |
@@ -59,12 +60,12 @@ Légende :
 
 ---
 
-# CPU
+## CPU
 
-## ISA
+### ISA
 
 | Instruction | État |
-|------------|----------|
+| ------------ | ---------- |
 | NOP | ✅ |
 | HLT | ✅ |
 | MOV | ✅ |
@@ -85,17 +86,17 @@ Légende :
 
 ---
 
-## Gestion des Erreurs
+### Gestion des Erreurs
 
 | Élément | État |
-|----------|----------|
+| ---------- | ---------- |
 | Opcode invalide | ✅ |
 | Registre invalide | ✅ |
 | MAX_CYCLES | ✅ |
 
 ---
 
-## Validation CPU
+### Validation CPU
 
 ☒ Revue complète réalisée
 
@@ -109,12 +110,12 @@ Légende :
 
 ---
 
-# Mémoire
+## Mémoire
 
-## Fonctions
+### Fonctions
 
 | Fonction | État |
-|----------|----------|
+| ---------- | ---------- |
 | Read8 | ✅ |
 | Write8 | ✅ |
 | Read16 | ✅ |
@@ -122,17 +123,17 @@ Légende :
 
 ---
 
-## Frontières Mémoire
+### Frontières Mémoire
 
 | Cas | État |
-|----------|----------|
+| ---------- | ---------- |
 | Adresse 0x0000 | ✅ |
 | Adresse 0xFFFF | ✅ |
 | Wrap-around | ✅ |
 
 ---
 
-## Validation Mémoire
+### Validation Mémoire
 
 ☒ Revue mémoire réalisée
 
@@ -146,12 +147,12 @@ Légende :
 
 ---
 
-# Pile
+## Pile
 
-## Fonctions
+### Fonctions de pile
 
 | Fonction | État |
-|----------|----------|
+| ---------- | ---------- |
 | Push8 | ✅ |
 | Pop8 | ✅ |
 | Push16 | ✅ |
@@ -161,16 +162,16 @@ Légende :
 
 ---
 
-## Protections
+### Protections
 
 | Protection | État |
-|----------|----------|
+| ---------- | ---------- |
 | Stack Overflow | ✅ |
 | Stack Underflow | ✅ |
 
 ---
 
-## Validation Pile
+### Validation Pile
 
 ☒ Revue pile réalisée
 
@@ -184,15 +185,15 @@ Légende :
 
 ---
 
-# Refactorisation
+## Refactorisation
 
-## Objectif
+### Objectif de la refactorisation
 
 Améliorer la qualité interne sans modifier le comportement fonctionnel.
 
 ---
 
-## CPU
+### Refactorisation CPU
 
 ☒ Duplication réduite
 
@@ -202,7 +203,7 @@ Améliorer la qualité interne sans modifier le comportement fonctionnel.
 
 ---
 
-## Mémoire
+### Refactorisation mémoire
 
 ☒ Implémentation revue
 
@@ -212,7 +213,7 @@ Améliorer la qualité interne sans modifier le comportement fonctionnel.
 
 ---
 
-## Pile
+### Refactorisation pile
 
 ☒ Implémentation revue
 
@@ -222,7 +223,7 @@ Améliorer la qualité interne sans modifier le comportement fonctionnel.
 
 ---
 
-## Validation
+### Validation de la refactorisation
 
 ☒ Aucun changement fonctionnel introduit
 
@@ -232,9 +233,9 @@ Améliorer la qualité interne sans modifier le comportement fonctionnel.
 
 ---
 
-# Optimisation Raisonnée
+## Optimisation Raisonnée
 
-## Objectif
+### Objectif de l'optimisation
 
 Supprimer uniquement les complexités inutiles.
 
@@ -250,12 +251,12 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-# Couverture des FLAGS
+## Couverture des FLAGS
 
-## FLAGS
+### FLAGS
 
 | Flag | État |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | ✅ |
@@ -263,10 +264,10 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-## Instructions à Vérifier
+### Instructions à Vérifier
 
 | Instruction | ZERO | NEGATIVE | CARRY | OVERFLOW |
-|------------|-------|-----------|---------|----------|
+| ---------- | ------- | --------- | ------- | -------- |
 | INC | ✅ | ✅ | N/A | ✅ |
 | DEC | ✅ | ✅ | N/A | ✅ |
 | ADD | ✅ | ✅ | ✅ | ✅ |
@@ -275,7 +276,7 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-## Validation
+### Validation
 
 ☒ Tous les FLAGS disposent de scénarios de test
 
@@ -285,12 +286,12 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-# Tests de Robustesse
+## Tests de Robustesse
 
-## Nouveaux Tests
+### Nouveaux Tests
 
 | Test | État |
-|----------|----------|
+| ---------- | ---------- |
 | TestStackOverflow.cpp | ✅ |
 | TestStackUnderflow.cpp | ✅ |
 | TestMaxCycles.cpp | ✅ |
@@ -299,7 +300,7 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-## Intégration
+### Intégration
 
 ☒ Intégrés au harnais principal
 
@@ -311,9 +312,9 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-# Documentation
+## Documentation
 
-## Harmonisation
+### Harmonisation
 
 ☒ Rapports harmonisés
 
@@ -325,57 +326,57 @@ Supprimer uniquement les complexités inutiles.
 
 ---
 
-## Nettoyage
+### Nettoyage
 
-☐ Doublons supprimés
+☒ Doublons supprimés
 
-☐ Archives organisées
+☒ Archives organisées
 
-☐ Liens vérifiés
+☒ Liens vérifiés
 
-☐ Versions cohérentes
+☒ Versions cohérentes
 
 ---
 
-# Audits
+## Audits
 
-## Audit Documentaire
+### Audit Documentaire
 
-☐ Aucun point ouvert
+☒ Aucun point ouvert
 
-☐ Rapport cohérent
+☒ Rapport cohérent
 
 Statut :
 
-🟡
+✅
 
 ---
 
-## Audit Qualité
+### Audit Qualité
 
-☐ Aucun point ouvert
+☒ Aucun point ouvert
 
-☐ Rapport cohérent
+☒ Rapport cohérent
 
 Statut :
 
-🟡
+✅
 
 ---
 
-## Audit Sécurité
+### Audit Sécurité
 
-☐ Aucun point ouvert
+☒ Aucun point ouvert
 
-☐ Rapport cohérent
+☒ Rapport cohérent
 
 Statut :
 
-🟡
+✅
 
 ---
 
-# Critères de Consolidation
+## Critères de Consolidation
 
 Le cœur Azure‑8 est considéré comme consolidé lorsque :
 
@@ -401,7 +402,7 @@ Le cœur Azure‑8 est considéré comme consolidé lorsque :
 
 ---
 
-# Décision
+## Décision
 
 Résultat :
 
@@ -416,9 +417,9 @@ Audits de clôture
 
 ---
 
-# Journal de Suivi
+## Journal de Suivi
 
-## Session 1
+### Session 1
 
 Actions réalisées :
 
@@ -427,16 +428,14 @@ Identification de la dette technique
 Cartographie FLAGS
 
 Blocages :
-
--
+Aucun
 
 Décisions :
-
--
+Aucune
 
 ---
 
-## Session 2
+### Session 2
 
 Actions réalisées :
 
@@ -445,16 +444,14 @@ Extraction CPUFlags
 Extraction CPUInstructions
 
 Blocages :
-
--
+Aucun
 
 Décisions :
-
--
+Aucune
 
 ---
 
-## Session 3
+### Session 3
 
 Actions réalisées :
 
@@ -464,16 +461,14 @@ MAX_CYCLES
 Large ROM
 
 Blocages :
-
--
+Aucun
 
 Décisions :
-
--
+Aucune
 
 ---
 
-## Session 4
+### Session 4
 
 Actions réalisées :
 
@@ -484,16 +479,14 @@ Gestion opcode inconnu extraite
 Harmonisation documentaire
 
 Blocages :
-
--
+Aucun
 
 Décisions :
-
--
+Aucune
 
 ---
 
 **Fin du document**  
 **Core_Consolidation_Report_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Validation Finale**
+**Statut : Historique**

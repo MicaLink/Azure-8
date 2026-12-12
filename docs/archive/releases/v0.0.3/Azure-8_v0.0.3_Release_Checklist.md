@@ -12,7 +12,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Documentation
+## Documentation
 
 ✅ README.md
 
@@ -30,7 +30,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Architecture
+## Architecture
 
 ✅ CPU
 
@@ -44,7 +44,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Qualité
+## Qualité
 
 ✅ Audit qualité validé
 
@@ -58,7 +58,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Sécurité
+## Sécurité
 
 ✅ Audit sécurité validé
 
@@ -72,7 +72,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Release
+## Release
 
 ✅ Manifest présent
 
@@ -86,7 +86,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Résultat
+## Résultat
 
 ✅ Release publiée
 
@@ -98,4 +98,3 @@ Note historique :
 
 Cette checklist a été rédigée avant la formalisation
 de la séparation AzureEngine / AzureLauncher.
-

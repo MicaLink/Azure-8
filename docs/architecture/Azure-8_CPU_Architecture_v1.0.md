@@ -14,7 +14,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document décrit l'architecture interne du processeur Azure‑8.
 
@@ -36,7 +36,7 @@ Il s'agit d'une architecture propriétaire conçue spécifiquement pour le proje
 
 ---
 
-# Vue Générale
+## Vue Générale
 
 Le processeur Azure‑8 est un CPU :
 
@@ -52,7 +52,7 @@ Architecture à registres
 
 ---
 
-# Caractéristiques
+## Caractéristiques
 
 ## Taille des données
 
@@ -98,7 +98,7 @@ Mémoire :
 
 ---
 
-# Registres
+## Registres
 
 Le processeur dispose de sept registres.
 
@@ -194,7 +194,7 @@ Conserver les indicateurs du processeur.
 
 ---
 
-# Registre FLAGS
+## Registre FLAGS
 
 Les indicateurs actuellement définis sont :
 
@@ -244,7 +244,7 @@ Positionné lorsqu'un dépassement signé est détecté.
 
 ---
 
-# Mémoire
+## Mémoire
 
 Le CPU possède un espace mémoire unique.
 
@@ -274,7 +274,7 @@ Le CPU possède un espace mémoire unique.
 
 ---
 
-# Organisation de la Mémoire
+## Organisation de la Mémoire
 
 Architecture actuelle :
 
@@ -288,7 +288,7 @@ La mémoire est entièrement adressable.
 
 ---
 
-# Gestion de Pile
+## Gestion de Pile
 
 Le processeur utilise une pile logicielle.
 
@@ -332,7 +332,7 @@ RET
 
 ---
 
-# Cycle CPU
+## Cycle CPU
 
 Le processeur fonctionne selon le cycle classique :
 
@@ -388,7 +388,7 @@ si nécessaire.
 
 ---
 
-# Jeu d'Instructions
+## Jeu d'Instructions
 
 Version :
 
@@ -420,7 +420,7 @@ STORE
 
 ---
 
-## Gestion de Pile
+## Instructions de Gestion de Pile
 
 ```txt
 PUSH
@@ -468,7 +468,7 @@ JNZ
 
 ---
 
-# Interactions CPU
+## Interactions CPU
 
 Le CPU interagit uniquement avec :
 
@@ -494,7 +494,7 @@ Aucun périphérique
 
 ---
 
-# Gestion des Erreurs
+## Gestion des Erreurs
 
 Le processeur doit être capable de gérer :
 
@@ -512,7 +512,7 @@ sans provoquer de comportement imprévisible.
 
 ---
 
-# Limitations Actuelles
+## Limitations Actuelles
 
 Version v0.0.4 :
 
@@ -532,7 +532,7 @@ Ces fonctionnalités pourront être étudiées dans des versions futures.
 
 ---
 
-# Objectifs de Conception
+## Objectifs de Conception
 
 Le CPU Azure‑8 doit rester :
 
@@ -552,7 +552,7 @@ afin de servir de plateforme pédagogique et technique.
 
 ---
 
-# Conclusion
+## Conclusion
 
 Le processeur Azure‑8 constitue le cœur de la machine virtuelle Azure‑8.
 
@@ -577,10 +577,10 @@ tout en servant de base technique pour l'évolution future du projet.
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_CPU_Architecture_v1.0.md**
+### Azure-8_CPU_Architecture_v1.0.md
 
-**Version : 1.0**
+Version : 1.0
 
-**Statut : Officiel**
+Statut : Officiel

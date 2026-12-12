@@ -1,12 +1,14 @@
 # Azure-8 Instruction Set Specification v0.0.3
 
+<!-- markdownlint-disable MD024 -->
+
 Version : v0.0.3
 
 Statut : Officiel
 
 ---
 
-# Présentation
+## Présentation
 
 Ce document définit la première version du jeu d'instructions programmable d'Azure-8.
 
@@ -28,9 +30,9 @@ La v0.0.3 constitue la première étape vers un processeur capable d'exécuter d
 
 ---
 
-# Registres disponibles
+## Registres disponibles
 
-## Registres généraux
+### Registres généraux
 
 ```txt
 A
@@ -57,9 +59,9 @@ FLAGS
 
 ---
 
-# Conventions d'encodage
+## Conventions d'encodage
 
-## Registres
+### Registres
 
 ```txt
 00h = A
@@ -92,13 +94,13 @@ High Byte
 
 ---
 
-# Jeu d'instructions v0.0.3
+## Jeu d'instructions v0.0.3
 
 ---
 
-# Contrôle CPU
+### Contrôle CPU
 
-## NOP
+#### NOP
 
 Opcode :
 
@@ -142,7 +144,7 @@ Taille :
 
 ---
 
-# Instructions de données
+### Instructions de données
 
 ---
 
@@ -200,13 +202,13 @@ Byte 2 : Source
 
 ## LOAD
 
-### Description
+### Description de l'instruction
 
 Charge une valeur mémoire dans un registre.
 
 ---
 
-### Format
+### Format de LOAD
 
 ```asm
 LOAD Registre, Adresse
@@ -214,7 +216,7 @@ LOAD Registre, Adresse
 
 ---
 
-### Exemple
+### Exemple avec LOAD
 
 ```asm
 LOAD A, 1000h
@@ -228,7 +230,7 @@ A = mémoire[1000h]
 
 ---
 
-### Encodage
+### Encodage du LOAD
 
 ```txt
 11h
@@ -244,7 +246,7 @@ Byte 3 : Adresse High
 
 ---
 
-### Taille
+### Taille du LOAD
 
 ```txt
 4 octets
@@ -254,13 +256,13 @@ Byte 3 : Adresse High
 
 ## STORE
 
-### Description
+### Description du STORE
 
 Écrit un registre en mémoire.
 
 ---
 
-### Format
+### Format du STORE
 
 ```asm
 STORE Registre, Adresse
@@ -268,7 +270,7 @@ STORE Registre, Adresse
 
 ---
 
-### Exemple
+### Exemple du STORE
 
 ```asm
 STORE A, 1000h
@@ -282,7 +284,7 @@ mémoire[1000h] = A
 
 ---
 
-### Encodage
+### Encodage du STORE
 
 ```txt
 12h
@@ -298,7 +300,7 @@ Byte 3 : Adresse High
 
 ---
 
-### Taille
+### Taille du STORE
 
 ```txt
 4 octets
@@ -306,19 +308,19 @@ Byte 3 : Adresse High
 
 ---
 
-# Gestion de pile
+### Gestion de pile
 
 ---
 
 ## PUSH
 
-### Description
+### Description du PUSH
 
 Empile un registre.
 
 ---
 
-### Format
+### Format du PUSH
 
 ```asm
 PUSH A
@@ -326,7 +328,7 @@ PUSH A
 
 ---
 
-### Encodage
+### Encodage du PUSH
 
 ```txt
 20h
@@ -338,7 +340,7 @@ Byte 1 : Registre
 
 ---
 
-### Taille
+### Taille du PUSH
 
 ```txt
 2 octets
@@ -348,13 +350,13 @@ Byte 1 : Registre
 
 ## POP
 
-### Description
+### Description du POP
 
 Dépile dans un registre.
 
 ---
 
-### Format
+### Format du POP
 
 ```asm
 POP A
@@ -362,7 +364,7 @@ POP A
 
 ---
 
-### Encodage
+### Encodage du POP
 
 ```txt
 21h
@@ -374,7 +376,7 @@ Byte 1 : Registre
 
 ---
 
-### Taille
+### Taille du POP
 
 ```txt
 2 octets
@@ -384,13 +386,13 @@ Byte 1 : Registre
 
 ## CALL
 
-### Description
+### Description du CALL
 
 Appel de sous-routine.
 
 ---
 
-### Format
+### Format du CALL
 
 ```asm
 CALL Adresse
@@ -398,7 +400,7 @@ CALL Adresse
 
 ---
 
-### Encodage
+### Encodage du CALL
 
 ```txt
 22h
@@ -412,7 +414,7 @@ Byte 2 : Adresse High
 
 ---
 
-### Taille
+### Taille du CALL
 
 ```txt
 3 octets
@@ -422,13 +424,13 @@ Byte 2 : Adresse High
 
 ## RET
 
-### Description
+### Description du RET
 
 Retour de sous-routine.
 
 ---
 
-### Encodage
+### Encodage du RET
 
 ```txt
 23h
@@ -436,7 +438,7 @@ Retour de sous-routine.
 
 ---
 
-### Taille
+### Taille du RET
 
 ```txt
 1 octet
@@ -444,19 +446,19 @@ Retour de sous-routine.
 
 ---
 
-# Arithmétique
+### Arithmétique
 
 ---
 
 ## INC
 
-### Description
+### Description de l'instruction INC
 
 Incrémente un registre.
 
 ---
 
-### Format
+### Format de l'instruction INC
 
 ```asm
 INC A
@@ -464,7 +466,7 @@ INC A
 
 ---
 
-### Encodage
+### Encodage de l'instruction INC
 
 ```txt
 30h
@@ -476,7 +478,7 @@ Byte 1 : Registre
 
 ---
 
-### Taille
+### Taille de l'instruction INC
 
 ```txt
 2 octets
@@ -496,13 +498,13 @@ OVERFLOW
 
 ## DEC
 
-### Description
+### Description de l'instruction DEC
 
 Décrémente un registre.
 
 ---
 
-### Format
+### Format de l'instruction DEC
 
 ```asm
 DEC A
@@ -510,7 +512,7 @@ DEC A
 
 ---
 
-### Encodage
+### Encodage de l'instruction DEC
 
 ```txt
 31h
@@ -522,7 +524,7 @@ Byte 1 : Registre
 
 ---
 
-### Taille
+### Taille de l'instruction DEC
 
 ```txt
 2 octets
@@ -530,7 +532,7 @@ Byte 1 : Registre
 
 ---
 
-### FLAGS affectés
+### FLAGS affectés par DEC
 
 ```txt
 ZERO
@@ -644,7 +646,7 @@ OVERFLOW
 
 ---
 
-# Comparaisons et branchements
+### Comparaisons et branchements
 
 ---
 
@@ -812,10 +814,10 @@ Byte 2 : Adresse High
 
 ---
 
-# Tableau des opcodes
+## Tableau des opcodes
 
 | Opcode | Instruction |
-|----------|----------|
+| ---------- | ---------- |
 | 00h | NOP |
 | 10h | MOV |
 | 11h | LOAD |
@@ -836,7 +838,7 @@ Byte 2 : Adresse High
 
 ---
 
-# Priorité d'implémentation
+## Priorité d'implémentation
 
 Ordre recommandé :
 
@@ -867,7 +869,7 @@ Ordre recommandé :
 
 ---
 
-# Objectif de la v0.0.3
+## Objectif de la v0.0.3
 
 À la fin de la v0.0.3, Azure-8 devra être capable d'exécuter :
 

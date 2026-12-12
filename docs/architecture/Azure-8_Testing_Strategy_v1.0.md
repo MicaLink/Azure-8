@@ -14,7 +14,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document décrit la stratégie officielle de validation du projet Azure‑8.
 
@@ -32,7 +32,7 @@ Toute régression doit être détectable.
 
 ---
 
-# Objectifs
+## Objectifs
 
 La stratégie de test Azure‑8 vise à garantir :
 
@@ -52,9 +52,9 @@ La non-régression entre versions
 
 ---
 
-# Principes Fondamentaux
+## Principes Fondamentaux
 
-## Automatisation
+### Automatisation
 
 Les tests doivent pouvoir être exécutés automatiquement.
 
@@ -74,7 +74,7 @@ Même validation
 
 ---
 
-## Isolation
+### Isolation
 
 Chaque test doit vérifier une seule fonctionnalité.
 
@@ -90,7 +90,7 @@ Validation de MOV uniquement
 
 ---
 
-## Reproductibilité
+### Reproductibilité
 
 Tous les tests doivent produire :
 
@@ -102,7 +102,7 @@ sur la même version du code.
 
 ---
 
-## Simplicité
+### Simplicité
 
 La logique de test doit rester :
 
@@ -116,7 +116,7 @@ Maintenable
 
 ---
 
-# Architecture de Validation
+## Architecture de Validation
 
 Azure‑8 repose sur trois niveaux complémentaires :
 
@@ -134,8 +134,9 @@ Audits de Release
 
 ---
 
-# Niveau 1
-## Tests Unitaires
+## Niveau 1
+
+### Tests Unitaires
 
 Les tests unitaires valident chaque composant individuellement.
 
@@ -199,8 +200,9 @@ Validation des indicateurs CPU.
 
 ---
 
-# Niveau 2
-## Validation des Instructions
+## Niveau 2
+
+### Validation des Instructions
 
 Chaque instruction dispose de son propre test.
 
@@ -326,7 +328,7 @@ TestInstructionJNZ.cpp
 
 ---
 
-# Couverture Fonctionnelle
+## Couverture Fonctionnelle
 
 Objectif :
 
@@ -340,14 +342,15 @@ Un test dédié
 
 ---
 
-# Niveau 2
-## ROMs de Validation
+## Niveau 2 — ROMs de Validation
+
+### Validation des ROMs
 
 Les ROMs servent à vérifier le fonctionnement du moteur dans des conditions réelles.
 
 ---
 
-# ROMs Fondamentales
+## ROMs Fondamentales
 
 Validation du moteur.
 
@@ -361,7 +364,7 @@ invalid.rom
 
 ---
 
-# ROMs d'Instructions
+## ROMs d'Instructions
 
 Validation du comportement des instructions.
 
@@ -399,7 +402,7 @@ jnz.rom
 
 ---
 
-# ROMs Infrastructure
+## ROMs Infrastructure
 
 Validation mémoire et pile.
 
@@ -413,7 +416,7 @@ stack16.rom
 
 ---
 
-# Objectif
+## Objectif
 
 Les ROMs doivent permettre :
 
@@ -427,8 +430,9 @@ Validation régression
 
 ---
 
-# Niveau 3
-## Audits de Release
+## Niveau 3
+
+### Audits de Release
 
 Avant toute publication officielle :
 
@@ -446,7 +450,7 @@ doivent être réalisés.
 
 ---
 
-# Critères de Validation
+## Critères de Validation
 
 Une release n'est validée que si :
 
@@ -456,7 +460,7 @@ Tous les audits sont validés.
 
 ---
 
-# Stratégie de Non-Régression
+## Stratégie de Non-Régression
 
 Toute régression détectée doit :
 
@@ -472,7 +476,7 @@ Faire l'objet d'un test permanent
 
 ---
 
-# Processus de Correction
+## Processus de Correction
 
 Cycle recommandé :
 
@@ -502,7 +506,7 @@ Intégration
 
 ---
 
-# Tests de Sécurité
+## Tests de Sécurité
 
 Les tests de sécurité couvrent :
 
@@ -538,7 +542,7 @@ Lecture mémoire invalide
 
 ---
 
-# Couverture Minimale
+## Couverture Minimale
 
 Une version Azure‑8 ne peut être publiée que si :
 
@@ -562,7 +566,7 @@ Une version Azure‑8 ne peut être publiée que si :
 
 ---
 
-# Validation Build
+## Validation Build
 
 Les tests doivent être exécutés sur :
 
@@ -574,7 +578,7 @@ Build Release
 
 ---
 
-# Validation Avant Release
+## Validation Avant Release
 
 Checklist minimale :
 
@@ -604,7 +608,7 @@ Release autorisée
 
 ---
 
-# Extensions Futures
+## Extensions Futures
 
 Les futures versions pourront introduire :
 
@@ -622,7 +626,7 @@ Validation multiplateforme
 
 ---
 
-# Exemple de Pipeline
+## Exemple de Pipeline
 
 ```txt
 Commit
@@ -650,7 +654,7 @@ Release
 
 ---
 
-# État Actuel
+## État Actuel
 
 Version :
 
@@ -680,7 +684,7 @@ Stable
 
 ---
 
-# Conclusion
+## Conclusion
 
 La stratégie de test Azure‑8 repose sur plusieurs niveaux complémentaires :
 
@@ -698,10 +702,10 @@ Elle constitue la référence qualité officielle du projet Azure‑8.
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Testing_Strategy_v1.0.md**
+Azure-8_Testing_Strategy_v1.0.md
 
-**Version : 1.0**
+Version : 1.0
 
-**Statut : Officiel**
+Statut : Officiel

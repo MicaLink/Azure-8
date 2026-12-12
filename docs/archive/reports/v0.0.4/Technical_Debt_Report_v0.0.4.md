@@ -1,14 +1,17 @@
+<!-- markdownlint-disable MD024 MD025 -->
+
 # Technical Debt Report v0.0.4
 
 Projet : Azure-8  
 Version : v0.0.4  
 Type : Rapport de Dette Technique  
-Statut : Terminé
+Statut : Historique
+Version suivante : v0.0.5
 Cycle : Consolidation du Cœur
 
 ---
 
-# Résumé Exécutif
+## Résumé Exécutif
 
 Le présent document recense les dettes techniques identifiées lors de la clôture de la v0.0.3 et durant la préparation du cycle v0.0.4.
 
@@ -35,10 +38,10 @@ Ces éléments ont été traités et consolidés durant le cycle.
 
 ---
 
-# État Global de la Dette
+## État Global de la Dette
 
 | Domaine | Niveau |
-|----------|----------|
+| ---------- | ---------- |
 | CPU | 🟢 |
 | Architecture interne | 🟢 |
 | Couverture FLAGS | 🟢 |
@@ -56,9 +59,9 @@ Ces éléments ont été traités et consolidés durant le cycle.
 
 ---
 
-# Politique de Priorisation
+## Politique de Priorisation
 
-## P1 — Critique
+### P1 — Critique
 
 Doit être traité durant le cycle v0.0.4.
 
@@ -85,7 +88,7 @@ Peut être traité ultérieurement.
 
 ---
 
-# Dette d'Architecture
+## Dette d'Architecture
 
 ---
 
@@ -140,7 +143,7 @@ CPU_Modularization_Report_v0.0.4.md
 
 ## TD-ARCH-002
 
-### Titre
+### Titre — Gestion des FLAGS non isolée
 
 Gestion des FLAGS non isolée
 
@@ -166,12 +169,10 @@ La logique des FLAGS est couplée à la logique générale du CPU.
 
 Créer :
 
-```text
 src/Azure8/CPU/
 
 CPUFlags.cpp
 CPUFlags.h
-```
 
 ### Statut
 
@@ -254,11 +255,11 @@ ExecuteCALL();
 
 ---
 
-# Dette de Tests
+## Dette de Tests
 
 ---
 
-## TD-TEST-001
+### TD-TEST-001
 
 ### Titre
 
@@ -495,7 +496,7 @@ Test_Matrix_v0.0.4.md
 
 ---
 
-# Dette de Maintenabilité
+## Dette de Maintenabilité
 
 ---
 
@@ -649,11 +650,11 @@ Core_Review_Report_v0.0.4.md
 
 ---
 
-# Dette Documentaire
+## Dette Documentaire
 
 ---
 
-## TD-DOC-001
+### TD-DOC-001
 
 ### Titre
 
@@ -727,15 +728,11 @@ Les artefacts historiques de la v0.0.3 étaient mélangés aux documents actifs 
 
 Séparation :
 
-```text
 docs/archive/
-```
 
 et
 
-```text
 docs/reports/
-```
 
 ### Résultat
 
@@ -760,7 +757,7 @@ Aucune dette critique ouverte.
 # Plan de Traitement
 
 | Phase | Objectif | État |
-|---------|-----------|---------|
+| --------- | --------- | --------- |
 | 1 | Réorganisation documentaire | ✅ |
 | 2 | Analyse du CPU | ✅ |
 | 3 | Modularisation CPU | ✅ |
@@ -791,7 +788,7 @@ La dette technique sera considérée comme suffisamment réduite lorsque :
 # Évaluation Finale
 
 | Domaine | Niveau |
-|----------|----------|
+| ---------- | ---------- |
 | CPU | ✅ |
 | Architecture CPU | ✅ |
 | FLAGS | ✅ |
@@ -824,9 +821,14 @@ Résultat :
 Aucune action corrective immédiate identifiée.
 Préparer la phase suivante du projet.
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
+
 ---
 
 **Fin du document**  
 **Technical_Debt_Report_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Terminé**
+**Statut : Historique**

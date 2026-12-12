@@ -23,7 +23,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document décrit la procédure officielle de compilation, d'exécution et de validation du projet Azure‑8.
 
@@ -43,9 +43,9 @@ dans un environnement reproductible.
 
 ---
 
-# Prérequis
+## Prérequis
 
-## Langage
+### Langage
 
 Azure‑8 est développé en :
 
@@ -55,7 +55,7 @@ C++17
 
 ---
 
-## Système d'Exploitation
+### Système d'Exploitation
 
 Plateformes supportées :
 
@@ -67,9 +67,9 @@ Linux
 
 ---
 
-## Outils Recommandés
+### Outils Recommandés
 
-### Windows
+#### Windows
 
 ```txt
 Visual Studio 2022
@@ -81,7 +81,7 @@ VS Code
 
 ---
 
-### Linux
+#### Linux
 
 ```txt
 GCC
@@ -95,7 +95,7 @@ VS Code
 
 ---
 
-# Structure du Projet
+## Structure du Projet
 
 ```txt
 Azure-8/
@@ -125,9 +125,9 @@ Azure-8/
 
 ---
 
-# Compilation
+## Compilation
 
-## Sources Principales
+### Sources Principales
 
 Le programme principal est situé dans :
 
@@ -137,7 +137,7 @@ src/main.cpp
 
 ---
 
-## Composants
+### Composants
 
 ```txt
 src/Azure8/CPU.cpp
@@ -149,9 +149,9 @@ src/Azure8/Emulator.cpp
 
 ---
 
-# Compilation Windows
+## Compilation Windows
 
-## Avec Visual Studio
+### Avec Visual Studio
 
 Ouvrir :
 
@@ -172,7 +172,7 @@ src/Azure8/Emulator.cpp ^
 
 ---
 
-## Avec VS Code
+### Avec VS Code
 
 Le projet peut être compilé via :
 
@@ -192,7 +192,7 @@ Ctrl + Shift + B
 
 ---
 
-# Compilation Linux
+## Compilation Linux
 
 Depuis la racine du projet :
 
@@ -207,9 +207,9 @@ src/Azure8/Emulator.cpp \
 
 ---
 
-# Exécution
+## Exécution
 
-## Windows
+### Exécution sous Windows
 
 ```bash
 Azure8.exe
@@ -217,7 +217,7 @@ Azure8.exe
 
 ---
 
-## Linux
+### Exécution sous Linux
 
 ```bash
 ./Azure8
@@ -225,7 +225,7 @@ Azure8.exe
 
 ---
 
-# Chargement d'une ROM
+## Chargement d'une ROM
 
 Exemple :
 
@@ -239,7 +239,7 @@ emulator.Run();
 
 ---
 
-# Exécution des Tests
+## Exécution des Tests
 
 Les tests sont situés dans :
 
@@ -249,9 +249,9 @@ tests/
 
 ---
 
-## Couverture
+### Couverture
 
-### Infrastructure
+#### Infrastructure
 
 ```txt
 TestCPU
@@ -265,7 +265,7 @@ TestFlags
 
 ---
 
-### Instructions
+#### Instructions
 
 ```txt
 TestInstructionMOV.cpp
@@ -301,9 +301,9 @@ TestInstructionJNZ.cpp
 
 ---
 
-# Construction des Tests
+## Construction des Tests
 
-## Windows
+### Tests sous Windows
 
 Exemple :
 
@@ -316,7 +316,8 @@ src/Azure8/Memory.cpp ^
 src/Azure8/Emulator.cpp ^
 /Fe:Azure8Tests.exe
 ```
-## Linux
+
+### Tests sous Linux
 
 Exemple :
 
@@ -331,9 +332,9 @@ src/Azure8/Emulator.cpp \
 
 ---
 
-# Exécution des Tests
+## Exécution des Binaires de Tests
 
-## Windows
+### Exécution du binaire sous Windows
 
 ```bash
 Azure8Tests.exe
@@ -341,7 +342,7 @@ Azure8Tests.exe
 
 ---
 
-## Linux
+### Exécution du binaire sous Linux
 
 ```bash
 ./Azure8Tests
@@ -349,7 +350,7 @@ Azure8Tests.exe
 
 ---
 
-# ROMs de Validation
+## ROMs de Validation
 
 Les ROMs officielles sont stockées dans :
 
@@ -359,7 +360,7 @@ roms/
 
 ---
 
-## ROMs Fondamentales
+### ROMs Fondamentales
 
 ```txt
 nop.rom
@@ -371,7 +372,7 @@ invalid.rom
 
 ---
 
-## ROMs Instructions
+### ROMs Instructions
 
 ```txt
 mov.rom
@@ -407,7 +408,7 @@ jnz.rom
 
 ---
 
-## ROMs Infrastructure
+### ROMs Infrastructure
 
 ```txt
 memory16.rom
@@ -419,7 +420,7 @@ stack16.rom
 
 ---
 
-# Vérification Avant Release
+## Vérification Avant Release
 
 Avant toute publication :
 
@@ -429,7 +430,7 @@ Toutes les ROMs doivent être validées.
 
 ---
 
-# Build Debug
+## Build Debug
 
 Checklist :
 
@@ -445,7 +446,7 @@ Checklist :
 
 ---
 
-# Build Release
+## Build Release
 
 Checklist :
 
@@ -459,7 +460,7 @@ Checklist :
 
 ---
 
-# Qualité du Build
+## Qualité du Build
 
 Objectifs :
 
@@ -475,9 +476,9 @@ Objectifs :
 
 ---
 
-# Dépannage
+## Dépannage
 
-## Erreur de compilation
+### Erreur de compilation
 
 Vérifier :
 
@@ -491,7 +492,7 @@ Chemins de compilation
 
 ---
 
-## Les tests échouent
+### Les tests échouent
 
 Vérifier :
 
@@ -505,7 +506,7 @@ Dernières modifications
 
 ---
 
-## Une ROM ne démarre pas
+### Une ROM ne démarre pas
 
 Vérifier :
 
@@ -519,7 +520,7 @@ Chemin correct
 
 ---
 
-# Procédure de Release
+## Procédure de Release
 
 Ordre recommandé :
 
@@ -561,7 +562,7 @@ Ordre recommandé :
 
 ---
 
-# Tag de Release
+## Tag de Release
 
 Version actuelle :
 
@@ -579,7 +580,7 @@ git push origin azure8-v0.0.3
 
 ---
 
-# Références
+## Références
 
 Documents associés :
 
@@ -603,7 +604,7 @@ Documentation_Audit_v0.0.3.md
 
 ---
 
-# Conclusion
+## Conclusion
 
 Ce document définit la procédure officielle de compilation et de validation du projet Azure‑8.
 
@@ -623,10 +624,10 @@ du projet.
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Build_Guide.md**
+Azure-8_Build_Guide.md
 
-**Version : 1.0**
+### Version : 1.0
 
-**Statut : Officiel**
+### Statut : Officiel

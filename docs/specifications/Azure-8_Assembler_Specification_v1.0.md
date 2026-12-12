@@ -9,7 +9,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document définit la spécification officielle du premier assembleur Azure‑8.
 
@@ -31,7 +31,7 @@ programme.rom
 
 ---
 
-# Objectifs
+## Objectifs
 
 L'assembleur doit permettre :
 
@@ -43,7 +43,7 @@ L'assembleur doit permettre :
 
 ---
 
-# Philosophie
+## Philosophie
 
 L'assembleur Azure‑8 repose sur les principes suivants :
 
@@ -61,7 +61,7 @@ Correspondance directe avec l'ISA
 
 ---
 
-# Structure Générale
+## Structure Générale
 
 Un programme source est constitué d'instructions Azure‑8.
 
@@ -80,9 +80,9 @@ HLT
 
 ---
 
-# Format de Fichier
+## Format de Fichier
 
-## Extension
+### Extension
 
 ```text
 .asm
@@ -90,7 +90,7 @@ HLT
 
 ---
 
-## Encodage
+### Encodage
 
 ```text
 UTF-8
@@ -98,7 +98,7 @@ UTF-8
 
 ---
 
-## Fin de ligne
+### Fin de ligne
 
 Formats acceptés :
 
@@ -109,7 +109,7 @@ CRLF
 
 ---
 
-# Registres
+## Registres
 
 Registres autorisés :
 
@@ -122,9 +122,9 @@ D
 
 ---
 
-# Représentation des Valeurs
+## Représentation des Valeurs
 
-## Hexadécimal
+### Hexadécimal
 
 Format :
 
@@ -136,7 +136,7 @@ FFFFh
 
 ---
 
-## Décimal
+### Décimal
 
 Format :
 
@@ -148,9 +148,9 @@ Format :
 
 ---
 
-# Instructions Supportées
+## Instructions Supportées
 
-## Contrôle CPU
+### Contrôle CPU
 
 ```asm
 NOP
@@ -159,7 +159,7 @@ HLT
 
 ---
 
-## Manipulation de Données
+### Manipulation de Données
 
 ```asm
 MOV destination, source
@@ -181,7 +181,7 @@ STORE A, 2000h
 
 ---
 
-## Gestion de Pile
+### Gestion de Pile
 
 ```asm
 PUSH A
@@ -195,7 +195,7 @@ RET
 
 ---
 
-## Arithmétique
+### Arithmétique
 
 ```asm
 INC A
@@ -209,7 +209,7 @@ SUB A, B
 
 ---
 
-## Comparaison
+### Comparaison
 
 ```asm
 CMP A, B
@@ -217,7 +217,7 @@ CMP A, B
 
 ---
 
-## Branchements
+### Branchements
 
 ```asm
 JMP 1000h
@@ -229,9 +229,9 @@ JNZ 1000h
 
 ---
 
-# Commentaires
+## Commentaires
 
-## Commentaire de ligne
+### Commentaire de ligne
 
 Syntaxe :
 
@@ -247,7 +247,7 @@ LOAD A, 1000h ; lecture mémoire
 
 ---
 
-# Gestion des Espaces
+## Gestion des Espaces
 
 L'assembleur doit ignorer :
 
@@ -271,15 +271,15 @@ LOAD    A,     1000h
 
 ---
 
-# Structure d'Assemblage
+## Structure d'Assemblage
 
-## Étape 1 — Lecture
+### Étape 1 — Lecture
 
 Lecture du fichier source.
 
 ---
 
-## Étape 2 — Analyse Lexicale
+### Étape 2 — Analyse Lexicale
 
 Responsable :
 
@@ -289,7 +289,7 @@ Lexer
 
 ---
 
-## Étape 3 — Analyse Syntaxique
+### Étape 3 — Analyse Syntaxique
 
 Responsable :
 
@@ -299,7 +299,7 @@ Parser
 
 ---
 
-## Étape 4 — Encodage
+### Étape 4 — Encodage
 
 Responsable :
 
@@ -309,7 +309,7 @@ Encoder
 
 ---
 
-## Étape 5 — Génération ROM
+### Étape 5 — Génération ROM
 
 Responsable :
 
@@ -319,7 +319,7 @@ Assembler
 
 ---
 
-# Architecture Logicielle
+## Architecture Logicielle
 
 ```text
 Assembler
@@ -332,9 +332,9 @@ Assembler
 
 ---
 
-# Gestion des Erreurs
+## Gestion des Erreurs
 
-## Instruction inconnue
+### Instruction inconnue
 
 Source :
 
@@ -350,7 +350,7 @@ Unknown instruction
 
 ---
 
-## Registre invalide
+### Registre invalide
 
 Source :
 
@@ -366,7 +366,7 @@ Invalid register
 
 ---
 
-## Adresse invalide
+### Adresse invalide
 
 Source :
 
@@ -382,7 +382,7 @@ Address out of range
 
 ---
 
-## Paramètres invalides
+### Paramètres invalides
 
 Source :
 
@@ -398,7 +398,7 @@ Invalid operand count
 
 ---
 
-# ROM Générée
+## ROM Générée
 
 La sortie standard de l'assembleur est :
 
@@ -416,7 +416,7 @@ AzureLauncher
 
 ---
 
-# Validation
+## Validation
 
 Chaque instruction supportée doit disposer :
 
@@ -426,7 +426,7 @@ d'un test assembleur dédié
 
 ---
 
-## Tests Prévus
+### Tests Prévus
 
 ```text
 TestAssemblerNOP
@@ -455,7 +455,7 @@ TestAssemblerJNZ
 
 ---
 
-# Fonctionnalités Hors Périmètre
+## Fonctionnalités Hors Périmètre
 
 Version 1.0 :
 
@@ -475,7 +475,7 @@ Ces fonctionnalités pourront être étudiées ultérieurement.
 
 ---
 
-# Objectif de la v0.0.5
+## Objectif de la v0.0.5
 
 À la fin de la version v0.0.5 :
 
@@ -497,7 +497,7 @@ Exécutable par Azure‑8
 
 ---
 
-# Livrables
+## Livrables
 
 ```text
 tools/assembler/
@@ -510,7 +510,7 @@ tools/assembler/
 
 ---
 
-# Conclusion
+## Conclusion
 
 L'assembleur Azure‑8 constitue le premier outil de développement officiel de l'écosystème Azure.
 
@@ -525,10 +525,10 @@ Cette première version privilégie :
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Assembler_Specification_v1.0.md**
+Azure-8_Assembler_Specification_v1.0.md
 
-**Version : 1.0**
+Version : 1.0
 
-**Statut : Draft**
+Statut : Draft

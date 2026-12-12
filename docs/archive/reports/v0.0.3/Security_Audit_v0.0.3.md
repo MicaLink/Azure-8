@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD024 MD025 -->
+
 # Security Audit v0.0.3
 
 Projet : Azure-8
@@ -14,7 +16,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Résumé Exécutif
+## Résumé Exécutif
 
 Le présent audit a été réalisé sur les composants cœur de la machine virtuelle Azure‑8.
 
@@ -78,9 +80,9 @@ Cette conclusion est limitée aux composants effectivement analysés et ne const
 
 ---
 
-# Périmètre et Méthode
+## Périmètre et Méthode
 
-## Sources Auditées
+### Sources Auditées
 
 ### Machine Virtuelle
 
@@ -121,9 +123,9 @@ Aucune exécution n'a été réalisée.
 
 ---
 
-# Architecture et Frontières de Confiance
+## Architecture et Frontières de Confiance
 
-## Entrée Non Fiable
+### Entrée Non Fiable
 
 La principale entrée non fiable est :
 
@@ -163,13 +165,11 @@ Aucune capacité observée ne permet à une ROM d'exécuter directement du code 
 
 ---
 
-# Constats
+## Constats
 
 ## SEC‑001 — Contrôle de Taille des ROMs
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Gravité
 
@@ -199,9 +199,7 @@ Faible.
 
 ## SEC‑002 — Limitation du Nombre de Cycles
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Gravité
 
@@ -229,9 +227,7 @@ Faible.
 
 ## SEC‑003 — Gestion des Registres Invalides
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Gravité
 
@@ -257,9 +253,7 @@ Les erreurs de décodage des registres ne sont plus acceptées silencieusement.
 
 ## SEC‑004 — Wrap‑Around Mémoire 16 Bits
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Gravité
 
@@ -295,9 +289,7 @@ Aucun comportement inattendu observé dans le périmètre examiné.
 
 ## SEC‑005 — Protection Stack Overflow
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Description
 
@@ -312,9 +304,7 @@ Le CPU détecte les dépassements de pile.
 
 ## SEC‑006 — Protection Stack Underflow
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Description
 
@@ -329,9 +319,7 @@ Le CPU détecte les sous‑débordements de pile.
 
 ## SEC‑007 — Gestion des Opcodes Inconnus
 
-### Statut
-
-✅ Vérifié
+**Statut :** ✅ Vérifié
 
 ### Description
 
@@ -344,9 +332,7 @@ Tout opcode non reconnu provoque :
 
 ## SEC‑008 — Réinitialisation du CPU Testée
 
-### Statut
-
-✅ Test observé
+**Statut :** ✅ Test observé
 
 ### Couverture
 
@@ -360,9 +346,7 @@ Tout opcode non reconnu provoque :
 
 ## SEC‑009 — Gestion des FLAGS Testée
 
-### Statut
-
-✅ Test observé
+**Statut :** ✅ Test observé
 
 ### Couverture
 
@@ -375,9 +359,7 @@ Tout opcode non reconnu provoque :
 
 ## SEC‑010 — Lecture et Écriture Mémoire Testées
 
-### Statut
-
-✅ Test observé
+**Statut :** ✅ Test observé
 
 ### Couverture
 
@@ -390,9 +372,7 @@ Tout opcode non reconnu provoque :
 
 ## SEC‑011 — Fonctionnement de la Pile Testé
 
-### Statut
-
-✅ Test observé
+**Statut :** ✅ Test observé
 
 ### Couverture
 
@@ -405,9 +385,7 @@ Tout opcode non reconnu provoque :
 
 ## SEC‑012 — CALL et RET Testés
 
-### Statut
-
-✅ Test observé
+**Statut :** ✅ Test observé
 
 ### Couverture
 
@@ -575,15 +553,15 @@ Elle concerne exclusivement les éléments effectivement examinés dans le cadre
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Security\_Audit\_v0.0.3.md**
+Security\_Audit\_v0.0.3.md
 
-**Version : v0.0.3**
+Version : v0.0.3
 
-**Version du rapport : 1.2**
+Version du rapport : 1.2
 
-**Statut : Validé sur le périmètre examiné**
+Statut : Validé sur le périmètre examiné
 
 Note historique :
 

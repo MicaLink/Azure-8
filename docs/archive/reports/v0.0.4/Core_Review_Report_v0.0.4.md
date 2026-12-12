@@ -3,12 +3,13 @@
 Projet : Azure-8  
 Version : v0.0.4  
 Type : Revue Technique du Cœur Azure‑8  
-Statut : Validation Finale
+Statut : Historique
+Version suivante : v0.0.5
 Cycle : Consolidation du Cœur
 
 ---
 
-# Résumé Exécutif
+## Résumé Exécutif
 
 Le présent document pilote l'ensemble des travaux de revue technique du cœur Azure‑8 dans le cadre du cycle de consolidation v0.0.4.
 
@@ -28,9 +29,9 @@ L'ensemble du cycle est consacré à la stabilisation et à la consolidation de 
 
 ---
 
-# Principe Directeur
+## Principe Directeur
 
-## Stabiliser avant d'étendre
+### Stabiliser avant d'étendre
 
 La philosophie de la v0.0.4 est la suivante :
 
@@ -50,7 +51,7 @@ Le cycle v0.0.4 est exclusivement dédié à la qualité interne du moteur.
 
 ---
 
-# Objectifs
+## Objectifs
 
 La revue doit permettre de répondre aux questions suivantes.
 
@@ -81,9 +82,9 @@ La revue doit permettre de répondre aux questions suivantes.
 
 ---
 
-# Périmètre
+## Périmètre
 
-## Sources
+### Sources
 
 ```text
 src/
@@ -109,7 +110,7 @@ src/
 
 ---
 
-## Tests
+### Tests
 
 ```text
 tests/
@@ -141,10 +142,10 @@ TestInstructionJNZ.cpp
 
 ---
 
-# État Global
+## État Global
 
 | Domaine | État |
-|----------|----------|
+| ---------- | ---------- |
 | CPU | ✅ |
 | Mémoire | ✅ |
 | Pile | ✅ |
@@ -152,7 +153,7 @@ TestInstructionJNZ.cpp
 | FLAGS | ✅ |
 | Tests | ✅ |
 | Refactorisation | ✅ |
-| Optimisation | 🟡 |
+| Optimisation | ✅ |
 
 ### Légende
 
@@ -163,9 +164,9 @@ TestInstructionJNZ.cpp
 
 ---
 
-# Axe 1 — Revue CPU
+## Axe 1 — Revue CPU
 
-## Fichiers
+### Fichiers
 
 ```text
 CPU.h
@@ -174,38 +175,38 @@ CPU.cpp
 
 ---
 
-## Objectifs
+## Objectifs — Axe 1 — Revue CPU
 
-### Architecture
+### Architecture du CPU
 
-- [ ] Vérifier les responsabilités
-- [ ] Vérifier le découpage actuel
-- [ ] Vérifier la cohérence générale
+- [x] Vérifier les responsabilités
+- [x] Vérifier le découpage actuel
+- [x] Vérifier la cohérence générale
 
-### Lisibilité
+#### Lisibilité
 
-- [ ] Vérifier le nommage
-- [ ] Vérifier les commentaires
-- [ ] Vérifier la taille des fonctions
+- [x] Vérifier le nommage
+- [x] Vérifier les commentaires
+- [x] Vérifier la taille des fonctions
 
-### Robustesse
+#### Robustesse du CPU
 
-- [ ] Vérifier la gestion des FLAGS
-- [ ] Vérifier la gestion des erreurs
-- [ ] Vérifier les cas limites
+- [x] Vérifier la gestion des FLAGS
+- [x] Vérifier la gestion des erreurs
+- [x] Vérifier les cas limites
 
-### Maintenabilité
+### Maintenabilité du CPU
 
-- [ ] Identifier les duplications
-- [ ] Identifier les simplifications
-- [ ] Identifier les zones sensibles
+- [x] Identifier les duplications
+- [x] Identifier les simplifications
+- [x] Identifier les zones sensibles
 
 ---
 
 ## Revue ISA
 
 | Instruction | État |
-|------------|----------|
+| ------------ | ---------- |
 | NOP | ✅ |
 | HLT | ✅ |
 | MOV | ✅ |
@@ -228,27 +229,27 @@ CPU.cpp
 
 ## Observations CPU
 
-### Forces
+### Forces — CPU
 
 -
 
-### Faiblesses
+### Faiblesses — CPU
 
 -
 
-### Risques
+### Risques — CPU
 
 -
 
-### Refactorisations Recommandées
+### Refactorisations Recommandées — CPU
 
 -
 
 ---
 
-# Axe 2 — Revue Mémoire
+## Axe 2 — Revue Mémoire
 
-## Fichiers
+### Fichiers mémoire
 
 ```text
 Memory.h
@@ -257,56 +258,56 @@ Memory.cpp
 
 ---
 
-## Objectifs
+## Objectifs Mémoire
 
-### Architecture
+### Architecture mémoire
 
-- [ ] Interface cohérente
-- [ ] Responsabilités limitées
+- [x] Interface cohérente
+- [x] Responsabilités limitées
 
-### Robustesse
+### Robustesse mémoire
 
-- [ ] Vérifier Read8
-- [ ] Vérifier Write8
-- [ ] Vérifier Read16
-- [ ] Vérifier Write16
+- [x] Vérifier Read8
+- [x] Vérifier Write8
+- [x] Vérifier Read16
+- [x] Vérifier Write16
 
 ### Cas Limites
 
-- [ ] Vérifier l'adresse 0x0000
-- [ ] Vérifier l'adresse 0xFFFF
-- [ ] Vérifier le wrap-around
+- [x] Vérifier l'adresse 0x0000
+- [x] Vérifier l'adresse 0xFFFF
+- [x] Vérifier le wrap-around
 
-### Maintenabilité
+### Maintenabilité mémoire
 
-- [ ] Identifier les simplifications
-- [ ] Identifier les duplications
+- [x] Identifier les simplifications
+- [x] Identifier les duplications
 
 ---
 
 ## Observations Mémoire
 
-### Forces
+### Forces — Mémoire
 
 -
 
-### Faiblesses
+### Faiblesses — Mémoire
 
 -
 
-### Risques
+### Risques — Mémoire
 
 -
 
-### Refactorisations Recommandées
+### Refactorisations Recommandées — Mémoire
 
 -
 
 ---
 
-# Axe 3 — Revue Pile
+## Axe 3 — Revue Pile
 
-## Objectifs
+### Objectifs — Revue Pile
 
 Valider complètement le comportement du système de pile.
 
@@ -314,27 +315,27 @@ Valider complètement le comportement du système de pile.
 
 ## Fonctions
 
-- [ ] Push8
-- [ ] Pop8
-- [ ] Push16
-- [ ] Pop16
-- [ ] CALL
-- [ ] RET
+- [x] Push8
+- [x] Pop8
+- [x] Push16
+- [x] Pop16
+- [x] CALL
+- [x] RET
 
 ---
 
 ## Protections
 
-- [ ] Stack Overflow
-- [ ] Stack Underflow
+- [x] Stack Overflow
+- [x] Stack Underflow
 
 ---
 
 ## Couverture
 
-- [ ] Cas normaux
-- [ ] Cas limites
-- [ ] Gestion des erreurs
+- [x] Cas normaux
+- [x] Cas limites
+- [x] Gestion des erreurs
 
 ---
 
@@ -354,9 +355,9 @@ Valider complètement le comportement du système de pile.
 
 ---
 
-# Axe 4 — Revue Emulator
+## Axe 4 — Revue Emulator
 
-## Fichiers
+### Fichiers examinés
 
 ```text
 Emulator.h
@@ -365,50 +366,50 @@ Emulator.cpp
 
 ---
 
-## Objectifs
+## Objectifs — Axe 4 — Revue Emulator
 
 ### Chargement ROM
 
-- [ ] Vérifier les contrôles
-- [ ] Vérifier les limites mémoire
-- [ ] Vérifier les erreurs
+- [x] Vérifier les contrôles
+- [x] Vérifier les limites mémoire
+- [x] Vérifier les erreurs
 
 ### Exécution
 
-- [ ] Vérifier Run()
-- [ ] Vérifier MAX_CYCLES
-- [ ] Vérifier les arrêts contrôlés
+- [x] Vérifier Run()
+- [x] Vérifier MAX_CYCLES
+- [x] Vérifier les arrêts contrôlés
 
-### Robustesse
+### Robustesse — Emulator
 
-- [ ] Vérifier les protections
-- [ ] Vérifier les dépendances
+- [x] Vérifier les protections
+- [x] Vérifier les dépendances
 
 ---
 
 ## Observations Emulator
 
-### Forces
+### Forces — Emulator
 
 -
 
-### Faiblesses
+### Faiblesses — Emulator
 
 -
 
-### Risques
+### Risques — Emulator
 
 -
 
-### Refactorisations Recommandées
+### Refactorisations Recommandées — Emulator
 
 -
 
 ---
 
-# Axe 5 — Revue des Types Fondamentaux
+## Axe 5 — Revue des Types Fondamentaux
 
-## Fichier
+### Fichier
 
 ```text
 Type.h
@@ -418,36 +419,36 @@ Type.h
 
 ## Vérifications
 
-- [ ] Cohérence des types
-- [ ] Compatibilité
-- [ ] Utilisation homogène
-- [ ] Documentation suffisante
-- [ ] Absence de types inutiles
+- [x] Cohérence des types
+- [x] Compatibilité
+- [x] Utilisation homogène
+- [x] Documentation suffisante
+- [x] Absence de types inutiles
 
 ---
 
-## Observations
+## Observations — Types Fondamentaux
 
-### Forces
-
--
-
-### Faiblesses
+### Forces — Types Fondamentaux
 
 -
 
-### Risques
+### Faiblesses — Types Fondamentaux
+
+-
+
+### Risques — Types Fondamentaux
 
 -
 
 ---
 
-# Axe 6 — Revue des FLAGS
+## Axe 6 — Revue des FLAGS
 
-## État Actuel
+### État Actuel
 
 | Flag | État |
-|----------|----------|
+| ---------- | ---------- |
 | ZERO | ✅ |
 | NEGATIVE | ✅ |
 | CARRY | ✅ |
@@ -498,9 +499,9 @@ Les principaux travaux restant ouverts concernent :
 
 ---
 
-# Axe 7 — Modularisation du CPU
+## Axe 7 — Modularisation du CPU
 
-## Contexte
+### Contexte
 
 Le fichier :
 
@@ -602,9 +603,9 @@ Responsabilités :
 
 ---
 
-# Axe 8 — Réduction du Switch d'Opcode
+## Axe 8 — Réduction du Switch d'Opcode
 
-## Contexte
+### Contexte du mécanisme d'exécution
 
 L'exécution des instructions repose actuellement sur un mécanisme centralisé basé sur les opcodes.
 
@@ -664,7 +665,7 @@ InstructionTable
 
 ---
 
-## Validation
+## Validation de la réduction du switch
 
 ✅ Instructions extraites
 ✅ Handlers créés
@@ -677,12 +678,12 @@ InstructionTable
 
 ---
 
-# Axe 9 — Revue des Tests
+## Axe 9 — Revue des Tests
 
-## Couverture Existante
+### Couverture Existante
 
 | Domaine | État |
-|----------|----------|
+| ---------- | ---------- |
 | CPU | ☒ |
 | Mémoire | ☒ |
 | Pile | ☒ |
@@ -694,7 +695,7 @@ InstructionTable
 ## Tests de Consolidation Ajoutés
 
 | Test | Statut |
-|----------|----------|
+| ---------- | ---------- |
 | TestStackOverflow.cpp | ✅ |
 | TestStackUnderflow.cpp | ✅ |
 | TestMaxCycles.cpp | ✅ |
@@ -712,20 +713,20 @@ InstructionTable
 
 ---
 
-# Plan de Consolidation
+## Plan de Consolidation
 
 | Phase | Objectif | État |
-|---------|-----------|---------|
+| --------- | ----------- | --------- |
 | 1 | Analyse du cœur | ✅ |
 | 2 | Cartographie des risques | ✅ |
 | 3 | Modularisation CPU | ✅ |
 | 4 | Réduction du switch | ✅ |
 | 5 | Renforcement des tests | ✅ |
-| 6 | Validation finale | 🟡 |
+| 6 | Validation finale | ✅ |
 
 ---
 
-# Critères de Sortie
+## Critères de Sortie
 
 La revue est terminée lorsque :
 
@@ -742,10 +743,10 @@ La revue est terminée lorsque :
 
 ---
 
-# Évaluation Finale
+## Évaluation Finale
 
 | Domaine | État |
-|----------|----------|
+| ---------- | ---------- |
 | CPU | ✅ |
 | Mémoire | ✅ |
 | Pile | ✅ |
@@ -757,18 +758,21 @@ La revue est terminée lorsque :
 
 ---
 
-# Décision
+## Décision
 
-- [ ] Non commencé
-- [x] Préparation terminée
-- [x] Analyse terminée
-- [x] Consolidation validée
+✅ Préparation terminée
+
+✅ Analyse terminée
+
+✅ Consolidation validée
+
+✅ Clôture du cycle validée
 
 ---
 
-# Journal de Suivi
+## Journal de Suivi
 
-## Session 1
+### Session 1
 
 ### Actions réalisées
 
@@ -779,7 +783,7 @@ La revue est terminée lorsque :
 - Ajout du chantier de modularisation CPU.
 - Ajout du chantier de réduction du switch d'opcodes.
 
-### Observations
+### Observations de session
 
 - La couverture fonctionnelle actuelle est déjà importante.
 - La validation complète des FLAGS a été réalisée.
@@ -799,9 +803,14 @@ La revue est terminée lorsque :
   - CPUInstructions.cpp.
 - Préparer la réduction progressive du switch monolithique.
 
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
+
 ---
 
 **Fin du document**  
 **Core_Review_Report_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Validation Finale**
+**Statut : Historique**

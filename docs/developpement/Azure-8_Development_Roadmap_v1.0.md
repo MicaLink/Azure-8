@@ -12,7 +12,7 @@ Dernière mise à jour : Novembre 2026
 
 ---
 
-# Objectif
+## Objectif
 
 Cette roadmap définit les travaux de développement nécessaires pour faire évoluer Azure‑8 depuis la release candidate v0.0.3 vers une version majeure v1.0 fonctionnelle, documentée et démontrable.
 
@@ -20,7 +20,7 @@ La version v1.0 doit démontrer la capacité de la plateforme à exécuter des a
 
 ---
 
-# État de Référence
+## État de Référence
 
 La version v0.0.3 fournit :
 
@@ -96,7 +96,7 @@ La version v0.0.3 fournit :
 
 ---
 
-# Objectifs Majeurs de la Version 1.0
+## Objectifs Majeurs de la Version 1.0
 
 ## O1 — Plateforme Démontrable
 
@@ -134,7 +134,7 @@ Livrables :
 
 ---
 
-# Phase 1 — Infrastructure d'Exécution
+## Phase 1 — Infrastructure d'Exécution
 
 ## F1.1 — Sous\-système Vidéo
 
@@ -217,7 +217,7 @@ P1
 
 ---
 
-# Phase 2 — ROMs de Démonstration
+## Phase 2 — ROMs de Démonstration
 
 ## F2.1 — Snake
 
@@ -275,7 +275,7 @@ P1
 
 ---
 
-# Phase 3 — Tests et Validation
+## Phase 3 — Tests et Validation
 
 ## F3.1 — Renforcement des Tests
 
@@ -325,7 +325,7 @@ P2
 
 ---
 
-# Phase 4 — Industrialisation
+## Phase 4 — Industrialisation
 
 ## F4.1 — Pipeline CI/CD
 
@@ -368,7 +368,7 @@ P2
 
 ---
 
-# Documentation
+## Documentation
 
 ## D1 — Guides Développeur
 
@@ -400,7 +400,7 @@ Statut :
 
 ---
 
-# Critères de Validation de la Version 1.0
+## Critères de Validation de la Version 1.0
 
 ## Plateforme
 
@@ -446,7 +446,7 @@ Statut :
 
 ---
 
-# Risques
+## Risques
 
 ## R1 — Affichage
 
@@ -488,7 +488,7 @@ P2
 
 ---
 
-# Décision
+## Décision
 
 La priorité absolue de la version 1.0 est la livraison des ROMs de démonstration :
 
@@ -501,11 +501,10 @@ L'affichage, les entrées utilisateur, la gestion du temps, la couverture des te
 
 ---
 
-**Fin du document**
+## Fin du document
 
 **Azure\-8\_Development\_Roadmap\_v1.0.md**
 
-**Version cible : 1.0**
+### Version cible : 1.0
 
-**Statut : Planification**
-
+### Statut : Planification

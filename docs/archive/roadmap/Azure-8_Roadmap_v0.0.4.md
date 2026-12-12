@@ -2,13 +2,14 @@
 
 Projet : Azure-8  
 Version : v0.0.4  
-Statut : Validation Finale  
+Statut : Historique
 Type : Version de Consolidation  
 Version Précédente : v0.0.3
+Version suivante : v0.0.5
 
 ---
 
-# Vision
+## Vision
 
 La version v0.0.4 constitue un cycle complet de consolidation du cœur Azure‑8.
 
@@ -26,7 +27,7 @@ L'ensemble des efforts est consacré à :
 
 ---
 
-# Objectif Principal
+## Objectif Principal
 
 Finaliser le cœur Azure‑8 avant tout développement :
 
@@ -45,9 +46,9 @@ Le cœur doit devenir :
 
 ---
 
-# État du Projet
+## État du Projet
 
-## Documentation
+### Documentation
 
 ✅ Réorganisée
 
@@ -99,17 +100,17 @@ Le cœur doit devenir :
 
 ✅ Validation des FLAGS terminée.
 
-ADD ✅
-SUB ✅
-INC ✅
-DEC ✅
-CMP ✅
+✅ ADD
+✅ SUB
+✅ INC
+✅ DEC
+✅ CMP
 
 ---
 
-# Principe Directeur
+## Principe Directeur
 
-## Stabiliser avant d'étendre
+### Stabiliser avant d'étendre
 
 Aucune nouvelle fonctionnalité ne sera développée durant le cycle v0.0.4.
 
@@ -165,7 +166,7 @@ La priorité absolue est :
 
 ---
 
-# Priorité Stratégique
+## Priorité Stratégique
 
 La modularisation du CPU est terminée.
 
@@ -178,11 +179,11 @@ La priorité stratégique du cycle devient :
 
 ---
 
-# Travaux Planifiés
+## Travaux Planifiés
 
 ---
 
-# T1 — Clôture des Audits
+## T1 — Clôture des Audits
 
 ## Objectif
 
@@ -198,29 +199,29 @@ P1
 
 ---
 
-# T2 — Nettoyage Documentaire
+## T2 — Nettoyage Documentaire
 
-## Objectif
+## Objectif T2
 
 Harmoniser la documentation existante.
 
-### Statut
+### Statut T2
 
 ✅ Réalisé
 
-### Priorité
+### Priorité T2
 
 P1
 
 ---
 
-# T2.1 — Réorganisation Documentaire
+## T2.1 — Réorganisation Documentaire
 
-## Objectif
+## Objectif T2.1
 
 Séparer les documents actifs des archives.
 
-### Résultat Attendu
+### Résultat attendu
 
 ```text
 docs/archive/
@@ -232,23 +233,23 @@ contient exclusivement :
 - rapports historiques ;
 - roadmaps historiques.
 
-### Statut
+### Statut T2.1
 
 ✅ Réalisé
 
-### Priorité
+### Priorité T2.1
 
 P1
 
 ---
 
-# T3 — Validation Fonctionnelle des FLAGS
+## T3 — Validation Fonctionnelle des FLAGS
 
-## Objectif
+### Objectif T3
 
 Valider explicitement les comportements des FLAGS au travers des instructions CPU.
 
-### Statut
+### Statut T3
 
 ✅ Réalisé
 
@@ -262,6 +263,7 @@ Les tests actuels démontrent principalement :
 Contexte historique :
 
 Les tests ne démontraient pas suffisamment :
+
 - ZERO ;
 - NEGATIVE ;
 - CARRY ;
@@ -275,18 +277,16 @@ Cette limitation a été traitée durant la v0.0.4.
 
 Implémenté :
 
-```text
-TestADD_Zero
-TestADD_Carry
-TestADD_Negative
-TestADD_Overflow
-```
+- TestADD_Zero
+- TestADD_Carry
+- TestADD_Negative
+- TestADD_Overflow
 
-### Priorité
+### Priorité T3.1
 
 P1
 
-### Statut
+### Statut T3.1
 
 ✅ Réalisé
 
@@ -296,18 +296,16 @@ P1
 
 Implémenté :
 
-```text
-TestSUB_Zero
-TestSUB_Carry
-TestSUB_Negative
-TestSUB_Overflow
-```
+- TestSUB_Zero
+- TestSUB_Carry
+- TestSUB_Negative
+- TestSUB_Overflow
 
-### Priorité
+### Priorité T3.2
 
 P1
 
-### Statut
+### Statut T3.2
 
 ✅ Réalisé
 
@@ -317,17 +315,15 @@ P1
 
 Implémenté :
 
-```text
-TestINC_Zero
-TestINC_Negative
-TestINC_Overflow
-```
+- TestINC_Zero
+- TestINC_Negative
+- TestINC_Overflow
 
-### Priorité
+### Priorité T3.3
 
 P1
 
-### Statut
+### Statut T3.3
 
 ✅ Réalisé
 
@@ -337,17 +333,15 @@ P1
 
 Implémenté :
 
-```text
-TestDEC_Zero
-TestDEC_Negative
-TestDEC_Overflow
-```
+- TestDEC_Zero
+- TestDEC_Negative
+- TestDEC_Overflow
 
-### Priorité
+### Priorité T3.4
 
 P1
 
-### Statut
+### Statut T3.4
 
 ✅ Réalisé
 
@@ -358,37 +352,39 @@ P1
 Décision prise :
 
 CMP met à jour :
+
 - ZERO ;
 - NEGATIVE ;
 - CARRY.
 
 CMP ne met pas à jour :
+
 - OVERFLOW.
 
 Statut :
 ✅ Réalisé
 
-### Priorité
+### Priorité T3.5
 
 P1
 
-### Statut
+### Statut T3.5
 
 ✅ Réalisé
 
 ---
 
-# T4 — Consolidation du Cœur
+## T4 — Consolidation du Cœur
 
-## Objectif
+### Objectif de consolidation
 
 Réduire la dette technique du moteur.
 
-### Priorité
+### Priorité T4
 
 P1
 
-### Statut
+### Statut T4
 
 ✅ Réalisé
 
@@ -396,7 +392,7 @@ P1
 
 ## T4.1 — Refactorisation Contrôlée
 
-### Objectif
+### Objectif de la refactorisation
 
 Améliorer la maintenabilité sans modifier le comportement.
 
@@ -404,11 +400,15 @@ Améliorer la maintenabilité sans modifier le comportement.
 
 Aucune modification fonctionnelle.
 
+### Statut de la refactorisation
+
+✅ Réalisé
+
 ---
 
 ## T4.2 — Modularisation du CPU
 
-### Objectif
+### Objectif de la modularisation
 
 Isoler les responsabilités du processeur.
 
@@ -427,11 +427,11 @@ CPU/
 └─ CPUInstructions.h
 ```
 
-### Priorité
+### Priorité T4.2
 
 P1
 
-### Statut
+### Statut T4.2
 
 ✅ Réalisée
 
@@ -439,7 +439,7 @@ P1
 
 ## T4.3 — Réduction du Switch d'Opcode
 
-### Objectif
+### Objectif T4.3
 
 Réduire la complexité du switch principal.
 
@@ -460,27 +460,25 @@ ExecuteCALL();
 ExecuteRET();
 ```
 
-### Priorité
+### Priorité T4.3
 
 P1
 
-### Statut
+### Statut T4.3
 
 ✅ Réalisé
 
 ---
 
-# T5 — Tests de Robustesse
+## T5 — Tests de Robustesse
 
 ## T5.1 — Stack Overflow
 
 Livrable :
 
-```text
-TestStackOverflow.cpp
-```
+- TestStackOverflow.cpp
 
-### Statut
+### Statut T5.1
 
 ✅ Réalisé
 
@@ -490,11 +488,9 @@ TestStackOverflow.cpp
 
 Livrable :
 
-```text
-TestStackUnderflow.cpp
-```
+- TestStackUnderflow.cpp
 
-### Statut
+### Statut T5.2
 
 ✅ Réalisé
 
@@ -504,11 +500,9 @@ TestStackUnderflow.cpp
 
 Livrable :
 
-```text
-TestMaxCycles.cpp
-```
+- TestMaxCycles.cpp
 
-### Statut
+### Statut T5.3
 
 ✅ Réalisé
 
@@ -518,11 +512,9 @@ TestMaxCycles.cpp
 
 Livrable :
 
-```text
-TestLargeROM.cpp
-```
+- TestLargeROM.cpp
 
-### Statut
+### Statut T5.4
 
 ✅ Réalisé
 
@@ -532,51 +524,45 @@ TestLargeROM.cpp
 
 Livrable :
 
-```text
-TestMemoryBoundary.cpp
-```
+- TestMemoryBoundary.cpp
 
-### Statut
+### Statut T5.5
 
 ✅ Réalisé
 
 ---
 
-# Livrables
+## Livrables
 
 ## Rapports
 
-```text
-Core_Consolidation_Report_v0.0.4.md
+- Core_Consolidation_Report_v0.0.4.md
 
-Core_Review_Report_v0.0.4.md
+- Core_Review_Report_v0.0.4.md
 
-CPU_Modularization_Plan_v0.0.4.md
+- CPU_Modularization_Plan_v0.0.4.md
 
-CPU_Refactoring_Checklist_v0.0.4.md
+- CPU_Refactoring_Checklist_v0.0.4.md
 
-Flag_Coverage_Report_v0.0.4.md
+- Flag_Coverage_Report_v0.0.4.md
 
-Technical_Debt_Report_v0.0.4.md
+- Technical_Debt_Report_v0.0.4.md
 
-Test_Matrix_v0.0.4.md
-```
+- Test_Matrix_v0.0.4.md
 
 ---
 
 ## Nouveaux Tests Attendus
 
-```text
-TestStackOverflow.cpp
-TestStackUnderflow.cpp
-TestMaxCycles.cpp
-TestLargeROM.cpp
-TestMemoryBoundary.cpp
-```
+- TestStackOverflow.cpp
+- TestStackUnderflow.cpp
+- TestMaxCycles.cpp
+- TestLargeROM.cpp
+- TestMemoryBoundary.cpp
 
 ---
 
-# Ordre Recommandé d'Exécution
+## Ordre Recommandé d'Exécution
 
 ## Phase 1
 
@@ -593,7 +579,7 @@ TestMemoryBoundary.cpp
 
 ---
 
-# Critères de Sortie
+## Critères de Sortie
 
 La v0.0.4 sera considérée comme terminée lorsque :
 
@@ -627,7 +613,7 @@ La v0.0.4 sera considérée comme terminée lorsque :
 
 ---
 
-# Décision
+## Décision
 
 État actuel :
 
@@ -645,9 +631,13 @@ La v0.0.4 sera considérée comme terminée lorsque :
 
 ☒ Consolidation validée
 
+☒ Clôture du cycle validée
+
+☒ Release publiée
+
 ---
 
-# Préparation de la Suite
+## Préparation de la Suite
 
 La version suivante ne pourra commencer qu'après :
 
@@ -655,6 +645,13 @@ La version suivante ne pourra commencer qu'après :
 - modularisation du CPU ;
 - validation des protections critiques ;
 - clôture de la dette technique principale.
+
+Historique :
+
+Les conditions de sortie ont été satisfaites.
+
+La version v0.0.5 a été ouverte après validation
+de la documentation, des tests et de la consolidation.
 
 Les sujets suivants restent hors périmètre jusqu'à la fin de la v0.0.4 :
 
@@ -670,4 +667,4 @@ Les sujets suivants restent hors périmètre jusqu'à la fin de la v0.0.4 :
 **Fin du document**  
 **Azure-8_Roadmap_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Validation Finale**
+**Statut : Historique**

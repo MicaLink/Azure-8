@@ -1,13 +1,18 @@
 # Test Matrix v0.0.4
 
-Projet : Azure-8  
-Version : v0.0.4  
-Type : Matrice de Couverture des Tests  
-Statut : Terminé
+Projet : Azure-8
+
+Version : v0.0.4
+
+Type : Matrice de Couverture des Tests
+
+Statut : Historique
+
+Version suivante : v0.0.5
 
 ---
 
-# Objectif
+## Objectif
 
 Le présent document fournit une vue consolidée de la couverture de test du projet Azure‑8.
 
@@ -25,7 +30,7 @@ Il identifie uniquement la présence ou l'absence de scénarios de test observé
 
 ---
 
-# Périmètre
+## Périmètre
 
 Le rapport couvre :
 
@@ -38,12 +43,12 @@ Le rapport couvre :
 
 ---
 
-# Matrice Composants → Tests
+## Matrice Composants → Tests
 
-## CPU
+### CPU
 
 | Fonctionnalité | Test |
-|----------|----------|
+| ---------- | ---------- |
 | Reset CPU | TestCPU.cpp |
 | Registres | TestCPU.cpp |
 | FLAGS | TestFlags.cpp |
@@ -55,10 +60,10 @@ Statut :
 
 ---
 
-## Mémoire
+### Mémoire
 
 | Fonctionnalité | Test |
-|----------|----------|
+| ---------- | ---------- |
 | Read8 | TestMemory.cpp |
 | Write8 | TestMemory.cpp |
 | Read16 | TestMemory.cpp |
@@ -73,10 +78,10 @@ TestMemoryBoundary.cpp
 
 ---
 
-## Pile
+### Pile
 
 | Fonctionnalité | Test |
-|----------|----------|
+| ---------- | ---------- |
 | Push8 | TestStack.cpp |
 | Pop8 | TestStack.cpp |
 | Push16 | TestStack.cpp |
@@ -94,12 +99,12 @@ TestStackUnderflow.cpp
 
 ---
 
-# Matrice ISA → Tests
+## Matrice ISA → Tests
 
-## Contrôle CPU
+### Contrôle CPU
 
 | Instruction | Test |
-|----------|----------|
+| ---------- | ---------- |
 | NOP | TestInstructionNOP.cpp |
 | HLT | TestInstructionHLT.cpp |
 
@@ -109,10 +114,10 @@ Statut :
 
 ---
 
-## Manipulation de Données
+### Manipulation de Données
 
 | Instruction | Test |
-|----------|----------|
+| ---------- | ---------- |
 | MOV | TestInstructionMOV.cpp |
 | LOAD | TestInstructionLOAD.cpp |
 | STORE | TestInstructionSTORE.cpp |
@@ -123,10 +128,10 @@ Statut :
 
 ---
 
-## Gestion de Pile
+### Gestion de Pile
 
 | Instruction | Test |
-|----------|----------|
+| ---------- | ---------- |
 | PUSH | TestInstructionPUSH.cpp |
 | POP | TestInstructionPOP.cpp |
 | CALL | TestInstructionCALL.cpp |
@@ -138,10 +143,10 @@ Statut :
 
 ---
 
-## Arithmétique
+### Arithmétique
 
 | Instruction | Test |
-|----------|----------|
+| ---------- | ---------- |
 | INC | TestInstructionINC.cpp |
 | DEC | TestInstructionDEC.cpp |
 | ADD | TestInstructionADD.cpp |
@@ -153,10 +158,10 @@ Statut :
 
 ---
 
-## Comparaison
+### Comparaison
 
 | Instruction | Test |
-|----------|----------|
+| ---------- | ---------- |
 | CMP | TestInstructionCMP.cpp |
 
 Statut :
@@ -165,10 +170,10 @@ Statut :
 
 ---
 
-## Branchements
+### Branchements
 
 | Instruction | Test |
-|----------|----------|
+| ---------- | ---------- |
 | JMP | TestInstructionJMP.cpp |
 | JZ | TestInstructionJZ.cpp |
 | JNZ | TestInstructionJNZ.cpp |
@@ -179,12 +184,12 @@ Statut :
 
 ---
 
-# Matrice FLAGS → Tests
+## Matrice FLAGS → Tests
 
-## ZERO
+### ZERO
 
 | Instruction | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | INC | ✅ |
 | DEC | ✅ |
 | ADD | ✅ |
@@ -193,10 +198,10 @@ Statut :
 
 ---
 
-## NEGATIVE
+### NEGATIVE
 
 | Instruction | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | INC | ✅ |
 | DEC | ✅ |
 | ADD | ✅ |
@@ -205,20 +210,20 @@ Statut :
 
 ---
 
-## CARRY
+### CARRY
 
 | Instruction | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | ADD | ✅ |
 | SUB | ✅ |
 | CMP | ✅ |
 
 ---
 
-## OVERFLOW
+### OVERFLOW
 
 | Instruction | Couverture |
-|----------|----------|
+| ---------- | ---------- |
 | INC | ✅ |
 | DEC | ✅ |
 | ADD | ✅ |
@@ -231,13 +236,12 @@ et validés pour les instructions concernées.
 
 La couverture OVERFLOW est désormais démontrée.
 
-
 ---
 
-# Matrice Protections → Tests
+## Matrice Protections → Tests
 
 | Protection | Test Existant |
-|----------|----------|
+| ---------- | ---------- |
 | Opcode invalide | ✅ TestInvalidOpcode.cpp |
 | Registre invalide | ✅ TestInvalidRegister.cpp |
 | Stack Overflow | ✅ TestStackOverflow.cpp |
@@ -247,29 +251,29 @@ La couverture OVERFLOW est désormais démontrée.
 
 ---
 
-# Tests de Consolidation Planifiés
+## Tests de Consolidation Planifiés
 
-## Tests de Consolidation Réalisés
+### Tests de Consolidation Réalisés
 
 | Test | Objectif |
-|----------|----------|
+| ---------- | ---------- |
 | TestStackOverflow.cpp | Validation Stack Overflow |
-| TestStackUnderflow.cpp | Validation Stack Underflow|
-| TestMaxCycles.cpp |  Validation MAX_CYCLES |
+| TestStackUnderflow.cpp | Validation Stack Underflow |
+| TestMaxCycles.cpp | Validation MAX_CYCLES |
 | TestLargeROM.cpp | Validation ROM surdimensionnée |
 | TestMemoryBoundary.cpp | Validation frontières mémoire |
 
 ---
 
-# Zones Prioritaires
+## Zones Prioritaires
 
 Aucune zone prioritaire ouverte.
 
 ---
 
-# Synthèse
+## Synthèse
 
-## Couverture Observée
+### Couverture Observée
 
 ✅ CPU
 
@@ -283,7 +287,7 @@ Aucune zone prioritaire ouverte.
 
 ---
 
-# Critères de Validation
+## Critères de Validation
 
 La matrice sera considérée comme satisfaisante lorsque :
 
@@ -305,7 +309,7 @@ La matrice sera considérée comme satisfaisante lorsque :
 
 ---
 
-# Décision
+## Décision
 
 Résultat :
 
@@ -313,10 +317,16 @@ Résultat :
 ☒ Couverture validée
 ☒ Couverture consolidée
 ☒ Matrice complète
+☒ Clôture validée
+
+Note historique :
+
+Ce rapport a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
 
 ---
 
 **Fin du document**  
 **Test_Matrix_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Terminé**
+**Statut : Historique**

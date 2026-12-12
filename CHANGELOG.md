@@ -6,7 +6,7 @@ Le format adopté s'inspire de **Keep a Changelog** tout en restant adapté à l
 
 ---
 
-# [0.0.4] - Stable
+## [0.0.4] - Stable
 
 ## Vue d'ensemble
 
@@ -53,7 +53,7 @@ Les objectifs sont :
 
 ## Analysé
 
-#### CPU
+### CPU
 
 Première revue complète de :
 
@@ -105,7 +105,7 @@ Constats :
 
 ## Réorganisé
 
-#### Documentation
+### Documentation
 
 Séparation complète de :
 
@@ -197,7 +197,7 @@ Identification :
 
 ## Prévu
 
-#### Validation des FLAGS
+### Validation des FLAGS
 
 Ajout des scénarios :
 
@@ -287,9 +287,9 @@ Version validée
 
 ---
 
-# [0.0.3] - Première Release Officielle
+## [0.0.3] - Première Release Officielle
 
-## Vue d'ensemble
+## Vue d'ensemble de la première release
 
 Première version officiellement publiée d'Azure‑8.
 
@@ -304,7 +304,7 @@ Cette version marque :
 
 ---
 
-## Ajouté
+## Fonctionnalités ajoutées
 
 ### Architecture CPU
 
@@ -447,7 +447,7 @@ Cette version marque :
 
 ---
 
-### Documentation
+### Documentation de la release
 
 Création de :
 
@@ -460,9 +460,9 @@ Création de :
 
 ---
 
-## Réorganisé
+## Organisation de la release
 
-#### Dépôt
+### Dépôt
 
 Structure normalisée :
 
@@ -494,9 +494,9 @@ azure8.module.json
 
 ---
 
-# [0.0.2]
+## [0.0.2]
 
-## Réalisé
+## Modifications
 
 - amélioration du processeur Azure‑8 ;
 - extension du jeu d'instructions ;
@@ -506,9 +506,9 @@ azure8.module.json
 
 ---
 
-# [0.0.1]
+## [0.0.1]
 
-## Réalisé
+## Fonctionnalités initiales
 
 - création du projet Azure‑8 ;
 - implémentation initiale du CPU ;
@@ -522,7 +522,7 @@ azure8.module.json
 ### Historique des versions
 
 | Version | Statut |
-|----------|----------|
+| ---------- | ---------- |
 | 0.0.1 | Historique |
 | 0.0.2 | Historique |
 | 0.0.3 | Première release officielle |

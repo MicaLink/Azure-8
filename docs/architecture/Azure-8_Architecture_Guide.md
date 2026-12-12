@@ -14,7 +14,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 Ce document décrit l'organisation interne du projet Azure‑8.
 
@@ -34,7 +34,7 @@ Contrairement aux spécifications techniques, ce document explique l'architectur
 
 ---
 
-# Principes d'Architecture
+## Principes d'Architecture
 
 Azure‑8 repose sur cinq principes fondamentaux :
 
@@ -52,10 +52,9 @@ Chaque évolution doit respecter ces principes.
 
 ---
 
-# Vue d'Ensemble
+## Vue d'Ensemble
 
 Architecture logique :
-
 
                      ROM
                       │
@@ -89,28 +88,26 @@ Pop8(), Push16(), Pop16() du CPU et l'espace mémoire associé.
 
 ---
 
-# Organisation du Dépôt
+## Organisation du Dépôt
 
-```text
-Azure-8/
+    Azure-8/
 
-├── assets/
-├── docs/
-├── roms/
-├── samples/
-├── src/
-├── tests/
-├── tools/
+    ├── assets/
+    ├── docs/
+    ├── roms/
+    ├── samples/
+    ├── src/
+    ├── tests/
+    ├── tools/
 
-├── README.md
-├── CHANGELOG.md
-├── LICENSE
-└── azure8.module.json
-```
+    ├── README.md
+    ├── CHANGELOG.md
+    ├── LICENSE
+    └── azure8.module.json
 
 ---
 
-# Source Code
+## Source Code
 
 L'intégralité du moteur est située dans :
 
@@ -120,32 +117,30 @@ src/
 
 ## Structure
 
-```text
-src/
+    src/
 
-├── Azure8/
-│   ├── CPU.cpp
-│   ├── CPU.h
-│   ├── Memory.cpp
-│   ├── Memory.h
-│   ├── Emulator.cpp
-│   ├── Emulator.h
-│   │
-│   └── CPU/
-│       ├── CPUFlags.cpp
-│       ├── CPUFlags.h
-│       ├── CPUInstructions.cpp
-│       └── CPUInstructions.h
-│
-└── Core/
-    └── Type.h
-```
+    ├── Azure8/
+    │   ├── CPU.cpp
+    │   ├── CPU.h
+    │   ├── Memory.cpp
+    │   ├── Memory.h
+    │   ├── Emulator.cpp
+    │   ├── Emulator.h
+    │   │
+    │   └── CPU/
+    │       ├── CPUFlags.cpp
+    │       ├── CPUFlags.h
+    │       ├── CPUInstructions.cpp
+    │       └── CPUInstructions.h
+    │
+    └── Core/
+        └── Type.h
 
 ---
 
-# Composant CPU
+## Composant CPU
 
-## Responsabilités
+## Responsabilités du CPU
 
 Le CPU est chargé de :
 
@@ -161,7 +156,7 @@ Mettre à jour les FLAGS
 
 ---
 
-## Fichiers
+## Fichiers du CPU
 
 CPU.cpp
 
@@ -209,9 +204,9 @@ EXECUTE
 
 ---
 
-# Composant Memory
+## Composant Memory
 
-## Responsabilités
+## Responsabilités de la mémoire
 
 Le composant mémoire fournit :
 
@@ -249,7 +244,7 @@ Memory.h
 
 ---
 
-# Gestion de la Pile
+## Gestion de la Pile
 
 La pile n'est pas implémentée dans une classe spécifique.
 
@@ -291,7 +286,7 @@ RET
 
 ---
 
-# Composant Emulator
+## Composant Emulator
 
 ## Responsabilités
 
@@ -299,7 +294,7 @@ L'émulateur orchestre l'ensemble du système.
 
 ---
 
-## Fichiers
+## Fichiers de l'émulateur
 
 Emulator.cpp
 
@@ -335,7 +330,7 @@ Run()
 
 ---
 
-# Chargement des ROMs
+## Chargement des ROMs
 
 Les ROMs sont stockées dans :
 
@@ -361,7 +356,7 @@ Exécution
 
 ---
 
-# Jeu d'Instructions
+## Jeu d'Instructions
 
 Version actuelle :
 
@@ -427,7 +422,7 @@ JNZ
 
 ---
 
-# Ajouter une Nouvelle Instruction
+## Ajouter une Nouvelle Instruction
 
 Toute nouvelle instruction doit suivre la procédure suivante.
 
@@ -479,7 +474,7 @@ Build Release
 
 ---
 
-# Architecture des Tests
+## Architecture des Tests
 
 Les tests sont séparés du moteur.
 
@@ -517,7 +512,7 @@ TestInstructionSUB.cpp
 
 ---
 
-# Architecture des ROMs
+## Architecture des ROMs
 
 Les ROMs sont organisées suivant leur objectif.
 
@@ -533,13 +528,13 @@ invalid.rom
 
 ---
 
-## Instructions
+## ROMs d'instructions
 
 Une ROM par instruction.
 
 ---
 
-## Infrastructure
+## ROMs d'infrastructure
 
 memory16.rom
 
@@ -549,7 +544,7 @@ stack16.rom
 
 ---
 
-# Règles de Développement
+## Règles de Développement
 
 Toute modification du moteur doit respecter :
 
@@ -571,7 +566,7 @@ Une fonctionnalité n'est considérée comme terminée que lorsque les quatre é
 
 ---
 
-# Critères de Qualité
+## Critères de Qualité
 
 Les nouvelles contributions doivent :
 
@@ -585,17 +580,17 @@ Préserver la documentation
 
 ---
 
-# Architecture Future
+## Architecture Future
 
 Azure‑8 est conçu pour s'intégrer à l'écosystème Azure.
 
 Les évolutions prévues concernent notamment :
 
-- AzureLauncher
-- Azure8-SDK
-- Azure8-IDE
-- Outils avancés
-- Intégration avec les futurs modules Azure
++ AzureLauncher
++ Azure8-SDK
++ Azure8-IDE
++ Outils avancés
++ Intégration avec les futurs modules Azure
 
 Ces évolutions sont décrites dans :
 
@@ -605,16 +600,16 @@ Elles ne doivent pas modifier l'architecture fondamentale du cœur Azure‑8.
 
 ---
 
-# Documents Associés
+## Documents Associés
 
-- Azure_Ecosystem_Architecture_v1.0.md
-- Azure-8_Module_Specification_v1.0.md
-- Azure-8_Architecture_Overview_v1.0.md
-- Azure-8_CPU_Architecture_v1.0.md
++ Azure_Ecosystem_Architecture_v1.0.md
++ Azure-8_Module_Specification_v1.0.md
++ Azure-8_Architecture_Overview_v1.0.md
++ Azure-8_CPU_Architecture_v1.0.md
 
 ---
 
-# Conclusion
+## Conclusion
 
 L'architecture Azure‑8 repose sur un ensemble réduit de composants clairement séparés :
 
@@ -636,10 +631,10 @@ Le présent document constitue la référence architecturale destinée aux déve
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Architecture_Guide.md**
+Azure-8_Architecture_Guide.md
 
-**Version : 1.0**
+Version : 1.0
 
-**Statut : Officiel**
+Statut : Officiel

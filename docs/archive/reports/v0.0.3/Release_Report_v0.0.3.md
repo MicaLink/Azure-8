@@ -12,7 +12,7 @@ Version suivante : v0.0.4
 
 ---
 
-# Résumé
+## Résumé
 
 La version v0.0.3 constitue une version de stabilisation du cœur Azure‑8.
 
@@ -25,27 +25,27 @@ Les audits du périmètre examiné ont été réalisés :
 
 ---
 
-# Résultats des Audits
+## Résultats des Audits
 
-## Documentation
-
-✅ Validée sur le périmètre examiné
-
-## Qualité
+### Documentation
 
 ✅ Validée sur le périmètre examiné
 
-## Sécurité
+### Qualité
 
 ✅ Validée sur le périmètre examiné
 
-## Architecture
+### Sécurité
+
+✅ Validée sur le périmètre examiné
+
+### Architecture
 
 ✅ Cohérence validée sur le périmètre examiné
 
 ---
 
-# Éléments Vérifiés
+## Éléments Vérifiés
 
 ✅ CPU
 
@@ -75,16 +75,15 @@ Les audits du périmètre examiné ont été réalisés :
 
 ---
 
-# Éléments Non Vérifiés
+## Éléments Non Vérifiés
 
 ⚪ Mesure de couverture
 
 ⚪ Pipeline CI/CD
 
-
 ---
 
-# Évaluation
+## Évaluation
 
 Le projet présente un niveau satisfaisant de maturité documentaire et technique pour le périmètre examiné.
 
@@ -94,7 +93,7 @@ La publication de la v0.0.3 a été réalisée avec succès.
 
 ---
 
-# Décision
+## Décision
 
 ✅ RELEASE PUBLIÉE
 
@@ -106,4 +105,3 @@ Note historique :
 
 Ce document a été rédigé avant la formalisation
 de la séparation AzureEngine / AzureLauncher.
-

@@ -12,7 +12,7 @@ Version suivante : v0.0.2
 
 ---
 
-# Présentation
+## Présentation
 
 La version v0.0.1-alpha représente le premier jalon public du projet AzureEngine.
 
@@ -22,7 +22,7 @@ Cette version marque officiellement la naissance de Azure-8.
 
 ---
 
-# Objectif de la version
+## Objectif de la version
 
 L'objectif était de démontrer qu'Azure-8 est capable de :
 
@@ -34,7 +34,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 
 ---
 
-# Fonctionnalités validées
+## Fonctionnalités validées
 
 ## Infrastructure
 
@@ -44,7 +44,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] Configuration MSVC
 - [x] Configuration Debug
 
-### Statut
+### Statut de l'infrastructure
 
 ✅ Terminé
 
@@ -58,7 +58,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] CodingStyle.md
 - [x] Contributing.md
 
-### Statut
+### Statut de la documentation
 
 ✅ Terminé
 
@@ -82,7 +82,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] Step()
 - [x] Run()
 
-### Statut
+### Statut du CPU
 
 ✅ Terminé
 
@@ -94,7 +94,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] Read8()
 - [x] Write8()
 
-### Statut
+### Statut de la mémoire
 
 ✅ Terminé
 
@@ -106,7 +106,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] Decode
 - [x] Execute
 
-### Statut
+### Statut du cycle CPU
 
 ✅ Terminé
 
@@ -115,11 +115,11 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 ## Jeu d'instructions
 
 | Opcode | Instruction |
-|----------|----------|
+| ---------- | ---------- |
 | 0x00 | NOP |
 | 0xFF | HLT |
 
-### Statut
+### Statut du jeu d'instructions
 
 ✅ Terminé
 
@@ -132,7 +132,7 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] Chargement mémoire
 - [x] Validation Hex Editor
 
-### Statut
+### Statut de la ROM
 
 ✅ Terminé
 
@@ -145,13 +145,13 @@ L'objectif était de démontrer qu'Azure-8 est capable de :
 - [x] Gestion opcode inconnu
 - [x] CPU HALTED
 
-### Statut
+### Statut du débogage
 
 ✅ Terminé
 
 ---
 
-# Validation officielle
+## Validation officielle
 
 ROM :
 
@@ -187,7 +187,7 @@ Execution Completed
 
 ---
 
-# État final de la release
+## État final de la release
 
 La version v0.0.1-alpha a été publiée avec succès.
 
@@ -203,7 +203,7 @@ Validation obtenue :
 
 ---
 
-# Jalon historique
+## Jalon historique
 
 La version v0.0.1-alpha représente :
 
@@ -221,7 +221,7 @@ de la séparation AzureEngine / AzureLauncher.
 
 ---
 
-# Statut
+## Statut
 
 ```txt
 Version : v0.0.1-alpha

@@ -1,14 +1,14 @@
-# Azure-8 Roadmap v0.0.4
+# CPU Refactoring Checklist v0.0.4
 
-Projet : Azure-8  
-Version : v0.0.4  
-Statut : Terminé
-Type : Version de Consolidation  
-Version Précédente : v0.0.3
+Projet : Azure-8
+Version : v0.0.4
+Type : Checklist de Refactorisation CPU
+Statut : Historique
+Version suivante : v0.0.5
 
 ---
 
-# Vision
+## Vision
 
 La version v0.0.4 constitue une phase de consolidation complète du cœur Azure‑8.
 
@@ -24,7 +24,7 @@ Cette version doit permettre :
 
 ---
 
-# Objectif Principal
+## Objectif Principal
 
 Finaliser proprement le cœur Azure‑8 avant toute évolution fonctionnelle.
 
@@ -41,9 +41,9 @@ Finaliser proprement le cœur Azure‑8 avant toute évolution fonctionnelle.
 
 ---
 
-# Principe Directeur
+## Principe Directeur
 
-## Stabiliser avant d'étendre
+### Stabiliser avant d'étendre
 
 La v0.0.4 applique une règle simple :
 
@@ -51,7 +51,7 @@ La v0.0.4 applique une règle simple :
 
 ---
 
-## Travaux Autorisés
+### Travaux Autorisés
 
 ✅ Refactorisation
 
@@ -73,7 +73,7 @@ La v0.0.4 applique une règle simple :
 
 ---
 
-## Travaux Interdits
+### Travaux Interdits
 
 ❌ Nouvelle instruction ASM
 
@@ -101,7 +101,7 @@ La v0.0.4 applique une règle simple :
 
 ---
 
-# Résultat Attendu
+## Résultat Attendu
 
 À la fin du cycle v0.0.4 :
 
@@ -127,17 +127,17 @@ La v0.0.4 applique une règle simple :
 
 ---
 
-# Travaux Planifiés
+## Travaux Planifiés
 
 ---
 
-# T1 — Clôture des Audits
+## T1 — Clôture des Audits
 
-## Objectif
+### Objectif
 
 Finaliser les observations issues de la v0.0.3.
 
-### Travaux
+#### Travaux
 
 - harmonisation des rapports ;
 - revue des conclusions ;
@@ -145,23 +145,23 @@ Finaliser les observations issues de la v0.0.3.
 - vérification des références croisées ;
 - suppression des ambiguïtés documentaires.
 
-### Priorité
+#### Priorité
 
 P1
 
-### Statut
+#### Statut
 
 ✅ Réalisé
 
 ---
 
-# T2 — Nettoyage Documentaire
+## T2 — Nettoyage Documentaire
 
-## Objectif
+### Objectif du nettoyage documentaire
 
 Stabiliser la documentation de la série v0.0.x.
 
-### Travaux
+#### Travaux associés
 
 - suppression des doublons ;
 - archivage des documents obsolètes ;
@@ -170,25 +170,29 @@ Stabiliser la documentation de la série v0.0.x.
 - revue des documents de release ;
 - validation des liens internes.
 
-### Priorité
+#### Niveau de priorité
 
 P1
 
-### Statut
+#### Statut du nettoyage documentaire
 
 ✅ Réalisé
 
 ---
 
-# T2.1 — Réorganisation Documentaire
+## T2.1 — Réorganisation Documentaire
 
-## Objectif
+### Objectif de la réorganisation
 
 Séparer clairement les documents actifs de la v0.0.4 des documents historiques de la v0.0.3.
 
+#### Statut de la réorganisation
+
+✅ Réalisé
+
 ---
 
-## Contexte
+### Contexte
 
 La documentation actuelle contient à la fois :
 
@@ -206,9 +210,9 @@ Cette organisation complique :
 
 ---
 
-## Travaux
+### Travaux de réorganisation
 
-### Rapports
+#### Rapports
 
 Créer la structure :
 
@@ -230,7 +234,7 @@ pour les documents historiques.
 
 ---
 
-### Releases
+#### Releases
 
 Créer :
 
@@ -243,7 +247,7 @@ afin de regrouper les livrables de release de la version clôturée.
 
 ---
 
-### Déplacement des Rapports Historiques
+#### Déplacement des Rapports Historiques
 
 Déplacer :
 
@@ -267,7 +271,7 @@ docs/archive/reports/v0.0.3/
 
 ---
 
-### Documents Actifs v0.0.4
+#### Documents Actifs v0.0.4
 
 Regrouper :
 
@@ -295,7 +299,7 @@ docs/reports/v0.0.4/
 
 ---
 
-## Critères
+### Critères
 
 ✅ Documents actifs séparés
 
@@ -307,27 +311,27 @@ docs/reports/v0.0.4/
 
 ✅ Documentation plus lisible
 
-### Priorité
+#### Priorité de la consolidation
 
 P1
 
-### Statut
+#### Statut de la consolidation
 
 ✅ Réalisé
 
 ---
 
-# T3 — Consolidation du Cœur
+## T3 — Consolidation du Cœur
 
-## Objectif
+### Objectif du cœur
 
 Réduire la dette technique du moteur.
 
-### Priorité
+#### Priorité du cœur
 
 P1
 
-### Statut
+#### Statut de la consolidation du cœur
 
 ✅ Réalisé
 
@@ -335,11 +339,19 @@ P1
 
 ## T3.1 — Refactorisation Contrôlée
 
-### Objectif
+### Objectif de la refactorisation
 
 Améliorer la maintenabilité sans modifier le comportement du moteur.
 
-### Travaux
+#### Priorité de la refactorisation
+
+P1
+
+#### Statut de la refactorisation
+
+✅ Réalisé
+
+### Mesures réalisées
 
 - réduction des duplications ;
 - harmonisation du style ;
@@ -354,17 +366,17 @@ Aucune modification fonctionnelle.
 
 ## T3.2 — Optimisation Raisonnée
 
-### Objectif
+### Objectif de l'optimisation
 
 Réduire la complexité inutile.
 
-### Travaux
+### Travaux réalisés
 
 - simplification des branches ;
 - suppression des redondances ;
 - amélioration de la cohérence interne.
 
-### Critère
+### Critère de validation
 
 Comportement strictement identique.
 
@@ -372,7 +384,7 @@ Comportement strictement identique.
 
 ## T3.3 — Analyse de Couverture
 
-### Objectif
+### Objectif de l'analyse
 
 Identifier précisément les zones insuffisamment couvertes.
 
@@ -388,7 +400,7 @@ Test_Matrix_v0.0.4.md
 
 ## T3.4 — Modularisation du CPU
 
-### Objectif
+### Objectif de la modularisation
 
 Préparer une architecture CPU durablement maintenable.
 
@@ -444,7 +456,7 @@ CPU/
 
 ---
 
-### Critères
+### Critères de la modularisation
 
 ✅ Structure définie
 
@@ -458,7 +470,7 @@ CPU/
 
 ## T3.5 — Réduction du Switch d'Opcode
 
-### Objectif
+### Objectif de la réduction du switch
 
 Réduire progressivement la complexité du switch principal.
 
@@ -485,91 +497,91 @@ Le switch demeure mais devient plus léger.
 
 ---
 
-### Critère
+### Critère comportemental
 
 Aucune modification comportementale.
 
 ---
 
-# T4 — Validation Stack Overflow
+## T4 — Validation Stack Overflow
 
-## Livrable
+### Livrable
 
 ```text
 TestStackOverflow.cpp
 ```
 
-## Priorité
+### Priorité T4
 
 P1
 
-## Statut
+### Statut T4
 
 ✅ Réalisé
 
 ---
 
-# T5 — Validation Stack Underflow
+## T5 — Validation Stack Underflow
 
-## Livrable
+### Livrable T5
 
 ```text
 TestStackUnderflow.cpp
 ```
 
-## Priorité
+### Priorité T5
 
 P1
 
-## Statut
+### Statut T5
 
 ✅ Réalisé
 
 ---
 
-# T6 — Validation MAX_CYCLES
+## T6 — Validation MAX_CYCLES
 
-## Livrable
+### Livrable T6
 
 ```text
 TestMaxCycles.cpp
 ```
 
-## Priorité
+### Priorité T6
 
 P1
 
-## Statut
+### Statut T6
 
 ✅ Réalisé
 
 ---
 
-# T7 — Validation ROM Surdimensionnée
+## T7 — Validation ROM Surdimensionnée
 
-## Livrable
+### Livrable T7
 
 ```text
 TestLargeROM.cpp
 ```
 
-## Priorité
+### Priorité T7
 
 P1
 
-## Statut
+### Statut T7
 
 ✅ Réalisé
 
 ---
 
-# T8 — Validation des Frontières Mémoire
+## T8 — Validation des Frontières Mémoire
 
-## Objectif
+### Objectif T8
 
 Valider les comportements mémoire aux limites.
 
-### Cas à Tester
+#### Cas à Tester T8
 
 - lecture 0x0000 ;
 - lecture 0xFFFF ;
@@ -577,30 +589,30 @@ Valider les comportements mémoire aux limites.
 - écriture 0xFFFF ;
 - wrap-around 16 bits.
 
-### Priorité
+#### Priorité T8
 
 P1
 
-### Statut
+#### Statut T8
 
 ✅ Réalisé
 
 ---
 
-# T9 — Couverture Complète des FLAGS
+## T9 — Couverture Complète des FLAGS
 
-## Objectif
+### Objectif T9
 
 Valider explicitement tous les FLAGS.
 
-### FLAGS
+#### FLAGS T9
 
 - ZERO ;
 - NEGATIVE ;
 - CARRY ;
 - OVERFLOW.
 
-### Instructions Prioritaires
+#### Instructions Prioritaires T9
 
 - ADD ;
 - SUB ;
@@ -608,25 +620,25 @@ Valider explicitement tous les FLAGS.
 - DEC ;
 - CMP.
 
-### Livrable
+#### Livrable T9
 
 ```text
 Flag_Coverage_Report_v0.0.4.md
 ```
 
-### Priorité
+#### Priorité T9
 
 P1
 
-### Statut
+#### Statut T9
 
 ✅ Réalisé
 
 ---
 
-# Livrables
+## Inventaire des Livrables
 
-## Rapports
+### Liste des rapports livrés
 
 ```text
 Core_Consolidation_Report_v0.0.4.md
@@ -646,7 +658,7 @@ Test_Matrix_v0.0.4.md
 
 ---
 
-## Tests
+### Liste des tests livrés
 
 ```text
 TestStackOverflow.cpp
@@ -662,9 +674,9 @@ TestMemoryBoundary.cpp
 
 ---
 
-# Ordre Recommandé d'Exécution
+## Ordre Recommandé d'Exécution
 
-## Phase 1
+### Phase 1
 
 Documentation
 
@@ -674,7 +686,7 @@ Documentation
 
 ---
 
-## Phase 2
+### Phase 2
 
 Analyse du cœur
 
@@ -684,7 +696,7 @@ Analyse du cœur
 
 ---
 
-## Phase 3
+### Phase 3
 
 Refactorisation
 
@@ -695,7 +707,7 @@ Refactorisation
 
 ---
 
-## Phase 4
+### Phase 4
 
 Tests
 
@@ -708,7 +720,7 @@ Tests
 
 ---
 
-# Critères de Sortie
+## Critères de Sortie
 
 La version v0.0.4 est terminée lorsque :
 
@@ -738,9 +750,9 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-# Checklist de Clôture
+## Checklist de Clôture
 
-## Documentation
+### Documentation
 
 - ☒ Doublons supprimés
 - ☒ Références vérifiées
@@ -748,7 +760,7 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-## Réorganisation Documentaire
+### Réorganisation Documentaire
 
 - ☒ Dossier reports/v0.0.4 créé
 - ☒ Dossier archive/reports/v0.0.3 créé
@@ -759,7 +771,7 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-## Modularisation CPU
+### Modularisation CPU
 
 - ☒ Dossier CPU créé
 - ☒ CPUFlags créé
@@ -769,7 +781,7 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-## Switch d'Opcode
+### Switch d'Opcode
 
 - ☒ Analyse terminée
 - ☒ Plan validé
@@ -778,7 +790,7 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-## Tests
+### Tests
 
 - ☒ Stack Overflow
 - ☒ Stack Underflow
@@ -788,7 +800,7 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-## FLAGS
+### FLAGS
 
 - ☒ ZERO
 - ☒ NEGATIVE
@@ -797,7 +809,7 @@ La version v0.0.4 est terminée lorsque :
 
 ---
 
-# Décision
+## Décision
 
 Résultat final :
 
@@ -807,7 +819,7 @@ Résultat final :
 
 ---
 
-# Préparation de la Suite
+## Préparation de la Suite
 
 Une fois la v0.0.4 validée, le projet pourra étudier progressivement :
 
@@ -819,9 +831,14 @@ Une fois la v0.0.4 validée, le projet pourra étudier progressivement :
 
 Aucune de ces évolutions ne devra être engagée avant validation complète de la présente roadmap.
 
+Note historique :
+
+Ce document a été rédigé avant la formalisation
+de la séparation AzureEngine / AzureLauncher.
+
 ---
 
 **Fin du document**  
-**Azure-8_Roadmap_v0.0.4.md**  
+**CPU_Refactoring_Checklist_v0.0.4.md**  
 **Version : v0.0.4**  
-**Statut : Terminé**
+**Statut : Historique**

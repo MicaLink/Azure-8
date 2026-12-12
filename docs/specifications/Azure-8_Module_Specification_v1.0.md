@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD025 -->
+
 # Azure-8 Module Specification v1.0
 
 > Projet : **Azure-8**
@@ -160,7 +162,7 @@ Azure-8
 
 # Architecture CPU
 
-## Type
+## Type de processeur
 
 ```txt
 CPU 8 bits
@@ -252,7 +254,7 @@ Write16()
 
 # Système de Pile
 
-## Fonctions
+## Fonctions de pile
 
 ```txt
 Push8()
@@ -784,12 +786,12 @@ Sa mission principale est de démontrer la viabilité technique et architectural
 
 ---
 
-**Fin du document**
+## Fin du document
 
-**Azure-8_Module_Specification_v1.0.md**
+Azure-8_Module_Specification_v1.0.md
 
-**Version : 1.0**
+Version : 1.0
 
-**Statut : Officiel**
+Statut : Officiel
 
-**Module ID : azure8**
+Module ID : azure8

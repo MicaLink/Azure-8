@@ -20,7 +20,7 @@
 
 ---
 
-# Introduction
+## Introduction
 
 La version v0.0.3 représente la première release officielle de la machine virtuelle Azure‑8.
 
@@ -42,9 +42,9 @@ Cette release sert de référence technique pour :
 
 ---
 
-# Résumé de la Release
+## Résumé de la Release
 
-## Objectifs Atteints
+### Objectifs Atteints
 
 ```txt
 ✅ CPU complet
@@ -69,7 +69,7 @@ Cette release sert de référence technique pour :
 ## État Général
 
 | Domaine | État |
-|----------|----------|
+| ---------- | ---------- |
 | Fonctionnalités | ✅ Terminées |
 | Tests | ✅ Terminés |
 | ROMs | ✅ Terminées |
@@ -78,9 +78,9 @@ Cette release sert de référence technique pour :
 
 ---
 
-# Fonctionnalités Principales
+## Fonctionnalités Principales
 
-## CPU Azure‑8
+### CPU Azure‑8
 
 ### Architecture
 
@@ -123,7 +123,7 @@ Cette release sert de référence technique pour :
 
 ## Pile
 
-### Capacités
+### Opérations
 
 - Push8()
 - Pop8()
@@ -141,9 +141,9 @@ Cette release sert de référence technique pour :
 
 ---
 
-# Jeu d'Instructions
+## Jeu d'Instructions
 
-## Contrôle CPU
+### Contrôle CPU
 
 - NOP
 - HLT
@@ -158,7 +158,7 @@ Cette release sert de référence technique pour :
 
 ---
 
-## Pile
+## Instructions de Pile
 
 - PUSH
 - POP
@@ -190,9 +190,9 @@ Cette release sert de référence technique pour :
 
 ---
 
-# Validation Fonctionnelle
+## Validation Fonctionnelle
 
-## ROMs Fondamentales
+### ROMs Fondamentales
 
 - nop.rom
 - halt.rom
@@ -234,9 +234,9 @@ Cette release sert de référence technique pour :
 
 ---
 
-# Tests
+## Tests
 
-## Tests Infrastructure
+### Tests Infrastructure
 
 - TestCPU
 - TestMemory
@@ -245,7 +245,7 @@ Cette release sert de référence technique pour :
 
 ---
 
-## Tests Instructions
+### Tests Instructions
 
 - TestInstructionMOV.cpp
 - TestInstructionLOAD.cpp
@@ -265,7 +265,7 @@ Cette release sert de référence technique pour :
 
 ---
 
-## Couverture
+### Couverture
 
 Cette version couvre :
 
@@ -277,7 +277,7 @@ Cette version couvre :
 
 ---
 
-# Architecture du Dépôt
+## Architecture du Dépôt
 
 La v0.0.3 introduit la structure définitive du module Azure‑8.
 
@@ -309,7 +309,7 @@ Azure-8/
 
 ---
 
-# Intégration AzureEngine
+## Intégration AzureEngine
 
 Azure‑8 devient officiellement :
 
@@ -323,9 +323,9 @@ Identifiant : azure8
 
 ---
 
-# Documentation Livrée
+## Documentation Livrée
 
-## Documentation Technique
+### Documentation Technique
 
 - Azure-8_CPU_Architecture_v1.0.md
 - Azure-8_Technical_Specification_v0.0.3.md
@@ -333,14 +333,14 @@ Identifiant : azure8
 
 ---
 
-## Documentation Développeur
+### Documentation Développeur
 
 - Azure-8_Architecture_Guide.md
 - Azure-8_Development_Roadmap_v1.0.md
 
 ---
 
-## Roadmaps
+### Roadmaps
 
 - Azure-8_Roadmap_v0.0.1.md
 - Azure-8_Roadmap_v0.0.2.md
@@ -348,7 +348,7 @@ Identifiant : azure8
 
 ---
 
-## Documentation de Release
+### Documentation de Release
 
 - Release Checklist
 - Release Report
@@ -356,7 +356,7 @@ Identifiant : azure8
 
 ---
 
-# Audits Associés
+## Audits Associés
 
 Avant publication définitive :
 
@@ -368,9 +368,9 @@ doivent être validés.
 
 ---
 
-# Changements Majeurs
+## Changements Majeurs
 
-## Architecture
+### Architecture Technique
 
 ```txt
 Stabilisation complète du CPU
@@ -378,7 +378,7 @@ Stabilisation complète du CPU
 
 ---
 
-## Documentation
+### Documentation
 
 ```txt
 Refonte complète de la documentation
@@ -386,7 +386,7 @@ Refonte complète de la documentation
 
 ---
 
-## Dépôt
+### Dépôt
 
 ```txt
 Réorganisation complète du projet
@@ -395,7 +395,7 @@ en module autonome AzureEngine
 
 ---
 
-## AzureEngine
+### AzureEngine
 
 ```txt
 Azure‑8 devient le premier module officiel.
@@ -403,7 +403,7 @@ Azure‑8 devient le premier module officiel.
 
 ---
 
-# Limitations Connues
+## Limitations Connues
 
 Les éléments suivants ne font pas partie de la v0.0.3 :
 
@@ -425,7 +425,7 @@ de consolidation du cœur Azure‑8.
 
 ---
 
-# Étapes Suivantes
+## Étapes Suivantes
 
 Après la publication du tag :
 
@@ -447,7 +447,7 @@ La v0.0.4 a finalement été réorientée vers un cycle de consolidation complè
 
 ---
 
-# Conclusion
+## Conclusion
 
 La release Azure‑8 v0.0.3 marque :
 
@@ -468,10 +468,8 @@ de la séparation AzureEngine / AzureLauncher.
 
 ---
 
-**Azure‑8 v0.0.3**
+### Azure‑8 v0.0.3
 
-**Première Release Officielle**
-
-**Premier Module AzureEngine**
-
-**Tag : azure8-v0.0.3**
+- Première Release Officielle
+- Premier Module AzureEngine
+- **Tag : azure8-v0.0.3**
