@@ -1,0 +1,54 @@
+#pragma once
+
+#include <cstdint>
+#include <string>
+
+enum class TokenType
+{
+    NOP,
+    HLT,
+
+    MOV,
+    LOAD,
+    STORE,
+
+    PUSH,
+    POP,
+    CALL,
+    RET,
+
+    INC,
+    DEC,
+    ADD,
+    SUB,
+
+    CMP,
+
+    JMP,
+    JZ,
+    JNZ,
+
+    REGISTER_A,
+    REGISTER_B,
+    REGISTER_C,
+    REGISTER_D,
+
+    NUMBER,
+
+    COMMA,
+    COLON,
+
+    EOL,
+    EOF_TOKEN,
+
+    UNKNOWN
+};
+
+struct Token
+{
+    TokenType type;
+
+    std::string lexeme;
+
+    uint16_t value = 0;
+};

@@ -93,6 +93,7 @@
                 "tests\\TestMaxCycles.cpp",
                 "tests\\TestInvalidOpcode.cpp",
                 "tests\\TestInvalidRegister.cpp",
+
                 "tests\\TestInstructionNOP.cpp",
                 "tests\\TestInstructionHLT.cpp",
 
@@ -115,12 +116,16 @@
                 "tests\\TestInstructionJZ.cpp",
                 "tests\\TestInstructionJNZ.cpp",
 
+                "tests\\TestLexer.cpp",
+
                 "src\\Azure8\\CPU.cpp",
                 "src\\Azure8\\Memory.cpp",
                 "src\\Azure8\\Emulator.cpp",
 
                 "src\\Azure8\\CPU\\CPUFlags.cpp",
-                "src\\Azure8\\CPU\\CPUInstructions.cpp"
+                "src\\Azure8\\CPU\\CPUInstructions.cpp",
+
+                "tools\\assembler\\Lexer\\Lexer.cpp"
             ],
             "problemMatcher": [
                 "$msCompile"
