@@ -106,6 +106,7 @@ void TestHLT();
 //-----------------------------------------------------
 
 void TestLexer();
+void TestParser();
 
 //-----------------------------------------------------
 // Main
@@ -269,8 +270,9 @@ int main()
     printf("Running Assembler Tests...\n");
 
     TestLexer();
+    TestParser();
 
-    printf("Stack Assembler Tests Passed\n\n");
+    printf("Assembler Tests Passed\n\n");
 
     //-------------------------------------------------
     // Success

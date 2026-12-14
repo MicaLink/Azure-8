@@ -117,6 +117,7 @@
                 "tests\\TestInstructionJNZ.cpp",
 
                 "tests\\TestLexer.cpp",
+                "tests\\TestParser.cpp",
 
                 "src\\Azure8\\CPU.cpp",
                 "src\\Azure8\\Memory.cpp",
@@ -125,7 +126,9 @@
                 "src\\Azure8\\CPU\\CPUFlags.cpp",
                 "src\\Azure8\\CPU\\CPUInstructions.cpp",
 
-                "tools\\assembler\\Lexer\\Lexer.cpp"
+                "tools\\assembler\\Lexer\\Lexer.cpp",
+                "tools\\assembler\\Parser\\Parser.cpp"
+
             ],
             "problemMatcher": [
                 "$msCompile"
