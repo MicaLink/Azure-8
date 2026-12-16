@@ -18,7 +18,7 @@ L'objectif est de permettre la transformation de fichiers source textuels en ROM
 Transformation générale :
 
 ```text
-programme.asm
+programme.a8s
 
 ↓
 
@@ -26,8 +26,17 @@ Azure8Assembler
 
 ↓
 
-programme.rom
+programme.az8
 ```
+
+## Extensions de fichiers
+
+| Type | Extension |
+| -------- | -------- |
+| Source assembleur Azure‑8 | .a8s |
+| ROM binaire Azure‑8 | .az8 |
+
+Les fichiers `.a8s` sont transformés par l'assembleur Azure‑8 en fichiers binaires `.az8`.
 
 ---
 

@@ -118,6 +118,8 @@
 
                 "tests\\TestLexer.cpp",
                 "tests\\TestParser.cpp",
+                "tests\\TestEncoder.cpp",
+                "tests\\TestAssembler.cpp",
 
                 "src\\Azure8\\CPU.cpp",
                 "src\\Azure8\\Memory.cpp",
@@ -127,8 +129,35 @@
                 "src\\Azure8\\CPU\\CPUInstructions.cpp",
 
                 "tools\\assembler\\Lexer\\Lexer.cpp",
-                "tools\\assembler\\Parser\\Parser.cpp"
+                "tools\\assembler\\Parser\\Parser.cpp",
+                "tools\\assembler\\Encoder\\Encoder.cpp",
+                "tools\\assembler\\Assembler\\Assembler.cpp"
+            ],
+            "problemMatcher": [
+                "$msCompile"
+            ]
+        },
+        {
+            "label": "Build AzureASM",
+            "type": "shell",
+            "command": "cl",
+            "args": [
+                "/EHsc",
+                "/std:c++17",
+                "/nologo",
+                "/W4",
+                "/Zi",
+                "/Od",
 
+                "/Fobuild\\obj\\",
+                "/Febuild\\azureasm.exe",
+
+                "tools\\assembler-cli\\main.cpp",
+
+                "tools\\assembler\\Lexer\\Lexer.cpp",
+                "tools\\assembler\\Parser\\Parser.cpp",
+                "tools\\assembler\\Encoder\\Encoder.cpp",
+                "tools\\assembler\\Assembler\\Assembler.cpp"
             ],
             "problemMatcher": [
                 "$msCompile"

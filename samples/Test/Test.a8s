@@ -1,0 +1,4 @@
+LOAD A, 1000h
+ADD A, B
+STORE A, 2000h
+HLT

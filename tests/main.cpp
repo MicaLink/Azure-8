@@ -107,6 +107,8 @@ void TestHLT();
 
 void TestLexer();
 void TestParser();
+void TestEncoder();
+void TestAssembler();
 
 //-----------------------------------------------------
 // Main
@@ -271,6 +273,8 @@ int main()
 
     TestLexer();
     TestParser();
+    TestEncoder();
+    TestAssembler();
 
     printf("Assembler Tests Passed\n\n");
 
