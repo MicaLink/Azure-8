@@ -8,25 +8,40 @@ std::vector<Token> Lexer::Tokenize(const std::string& source)
 {
     std::vector<Token> tokens;
 
+    std::stringstream input(source);
+    std::string line;
     std::string normalized;
 
-    std::string text = source;
+    // ========================================
+    // Prétraitement du code source
+    // ========================================
 
-    size_t commentPos = text.find(';');
-
-    if (commentPos != std::string::npos)
-        text = text.substr(0, commentPos);
-
-    for (char c : text)
+    while (std::getline(input, line))
     {
-        if (c == ',')
-            normalized += " , ";
-        else
-            normalized += c;
+        // Supprimer les commentaires de la ligne courante
+        size_t commentPos = line.find(';');
+
+        if (commentPos != std::string::npos)
+            line = line.substr(0, commentPos);
+
+        // Normaliser les virgules
+        for (char c : line)
+        {
+            if (c == ',')
+                normalized += " , ";
+            else
+                normalized += c;
+        }
+
+        // Preserve separation between lines
+        normalized += '\n';
     }
 
-    std::stringstream stream(normalized);
+    // ========================================
+    // Tokenization
+    // ========================================
 
+    std::stringstream stream(normalized);
     std::string word;
 
     while (stream >> word)
@@ -34,6 +49,10 @@ std::vector<Token> Lexer::Tokenize(const std::string& source)
         tokens.push_back(ParseWord(word));
     }
     
+    // ========================================
+    // End of file
+    // ========================================
+
     tokens.push_back({ TokenType::EOF_TOKEN, "EOF", 0 });
 
     return tokens;

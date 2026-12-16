@@ -1,7 +1,7 @@
 # Azure-8 — Guide utilisateur de l’assembleur
 
 | Métadonnée | Valeur |
-|---|---|
+| --- | --- |
 | Document | `Azure-8_Assembler_User_Guide_v1.0.md` |
 | Version du guide | 1.0 |
 | Projet | Azure-8 / AzureEngine |
@@ -97,7 +97,7 @@ Le fichier `HelloWorld.az8` contient alors les octets suivants :
 ### 5.1 Instructions prises en charge
 
 | Famille | Instructions | Forme illustrée |
-|---|---|---|
+| --- | --- | --- |
 | Sans opérande | `NOP`, `HLT`, `RET` | `NOP` |
 | Registre / registre | `MOV`, `ADD`, `SUB`, `CMP` | `ADD A, B` |
 | Registre seul | `PUSH`, `POP`, `INC`, `DEC` | `PUSH A` |
@@ -143,7 +143,7 @@ La première version ne prévoit pas les **labels**, les **macros**, les **direc
 ## 6. Exemples d’encodage
 
 | Ligne source | Octets produits |
-|---|---|
+| --- | --- |
 | `NOP` | `00` |
 | `HLT` | `FF` |
 | `RET` | `23` |

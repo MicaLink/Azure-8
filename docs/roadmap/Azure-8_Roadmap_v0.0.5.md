@@ -4,7 +4,7 @@ Projet : Azure-8
 
 Version : v0.0.5
 
-Statut : Planification
+Statut : En cours
 
 Type : Outillage et Harmonisation
 
@@ -392,22 +392,22 @@ P1
 
 ### Statut du T2
 
-🟡 Initialisée
+🔄 En cours : chaîne nominale réalisée et testée, consolidation restante
 
 ---
 
 ## Fonction
 
 ```text
-programme.asm
+programme.a8s
 
 ↓
 
-Azure8Assembler
+AzureASM (Lexer → Parser → Encoder)
 
 ↓
 
-programme.rom
+programme.az8
 ```
 
 ---
@@ -448,6 +448,66 @@ tools/
 
 └── assembler/
 ```
+
+---
+
+## Avancement détaillé du T2
+
+### T2.1 à T2.6 — Composants réalisés
+
+- ✅ **T2.1 Lexer :** instructions, registres, nombres décimaux et hexadécimaux, virgules et commentaires ; traitement des commentaires ligne par ligne corrigé et testé.
+- ✅ **T2.2 Parser :** familles d'instructions de l'ISA existante prises en charge sur les scénarios nominaux testés.
+- ✅ **T2.3 Encoder :** opcodes et encodage little-endian testés.
+- ✅ **T2.4 Façade Assembler :** chaîne Lexer → Parser → Encoder testée.
+- ✅ **T2.5 Lecture `.a8s` :** test d'intégration réussi.
+- ✅ **T2.6 Écriture `.az8` et CLI `azureasm.exe` :** tests de fichier et essai manuel réussis.
+
+Ces validations portent sur les scénarios déjà exécutés ; elles ne certifient pas toutes les entrées invalides.
+
+### T2.7 — Consolidation fonctionnelle d'AzureASM
+
+**Priorité :** P1  
+**Statut :** 🔄 En cours
+
+- ✅ **T2.7.1 :** correction des commentaires au fil des lignes et test multiligne validé.
+- ⬜ **T2.7.2 :** validation stricte du Parser : opérandes manquants, séparateurs incorrects, registres et adresses non valides.
+- ⬜ **T2.7.3 :** vérification des bornes numériques, tailles d'opérandes et accès de l'Encoder.
+- ⬜ **T2.7.4 :** erreurs d'entrée/sortie, fichiers vides ou trop grands, chemins et diagnostics du CLI.
+- ⬜ **T2.7.5 :** tests négatifs et validation complète de non-régression.
+
+### T2.8 — Audit global des tests, erreurs et sécurité
+
+**Priorité :** P1  
+**Statut :** ⬜ À réaliser
+
+- **T2.8.1 :** inventorier l'intégralité de `tests/`, les fonctions exécutées et la tâche `Build Tests`.
+- **T2.8.2 :** établir une matrice des cas normaux, limites, erreurs et protections déjà couverts ou manquants pour CPU, mémoire, pile, FLAGS, instructions, émulateur, Lexer, Parser, Encoder, façade et CLI.
+- **T2.8.3 :** rechercher accès hors limites, conversions tronquées, erreurs silencieuses, allocations excessives et anomalies d'état ; distinguer risque suspecté et faille démontrée.
+- **T2.8.4 :** ajouter des tests ciblés, corriger les problèmes confirmés et conserver les preuves d'exécution.
+- **T2.8.5 :** produire un audit documentant mesures, anomalies, correctifs, risques résiduels et points non résolus.
+
+### T2.9 — Refactorisation globale d'Azure-8
+
+**Priorité :** P1  
+**Statut :** ⬜ À réaliser
+
+- **T2.9.1 :** harmoniser le style C++, les commentaires en français, les noms et l'organisation des fichiers.
+- **T2.9.2 :** **refactoriser tout le framework de tests**, jamais refactorisé globalement : `tests/main.cpp`, CPU, mémoire, pile, FLAGS, protections, instructions, exécution et assembleur ; examiner assertions, diagnostics, indépendance et nettoyage des fichiers temporaires.
+- **T2.9.3 :** revoir l'organisation interne du cœur Azure-8, sans refondre son architecture ni étendre l'ISA.
+- **T2.9.4 :** factoriser Lexer, Parser, Encoder, façade et CLI sans changement fonctionnel involontaire.
+- **T2.9.5 :** comparer avant/après les résultats des tests et les ROM `.az8`.
+
+### T2.10 — Mesures et optimisation
+
+**Priorité :** P2  
+**Statut :** ⬜ À réaliser
+
+- **T2.10.1 :** établir des mesures reproductibles de temps, mémoire, débit de cycles, taille des exécutables et temps d'assemblage.
+- **T2.10.2 :** optimiser les points coûteux mesurés du CPU et de l'émulateur, sans modifier le comportement de l'ISA.
+- **T2.10.3 :** examiner mémoire, pile, allocations et copies.
+- **T2.10.4 :** examiner les allocations et parcours du Lexer, Parser, Encoder, façade et CLI.
+- **T2.10.5 :** réduire les coûts évitables des tests sans dégrader leur fiabilité.
+- **T2.10.6 :** comparer les performances avant/après et conserver uniquement les améliorations mesurées, sans régression.
 
 ---
 
@@ -511,19 +571,42 @@ P2
 
 ### Statut de la documentation développeur
 
-⬜ À réaliser
+🔄 En cours : guide utilisateur AzureASM rédigé ; autres guides à produire et vérifier
 
 ---
 
 ## Documents Cibles
 
 ```text
-Azure-8_Assembler_Guide_v1.0.md
+Azure-8_Assembler_User_Guide_v1.0.md (rédigé)
 
 Azure-8_Programming_Guide_v1.0.md
 
 Azure-8_ROM_Format_v1.0.md
 ```
+
+---
+
+### T4.1 — Audit et harmonisation de toute la documentation
+
+**Priorité :** P1  
+**Statut :** ⬜ À réaliser
+
+- Inventorier les documents actifs et les archives : architecture, spécifications, guides, rapports, roadmaps et releases.
+- Examiner **un document à la fois** : version, statut, objectifs, chemins, liens, références croisées, terminologie, encodage et cohérence de format Markdown.
+- Comparer les affirmations techniques à la spécification ISA, aux sources et aux **résultats de tests réellement disponibles**.
+- Rechercher les éléments obsolètes, les points marqués non résolus, les formats `.rom` ou `.asm` encore cités pour les nouveaux outils et les mentions incompatibles avec `.a8s` / `.az8`.
+- Conserver explicitement le contexte historique des versions archivées : ne pas transformer rétroactivement des faits historiques en fonctionnalités qui n'existaient pas alors.
+- Ajuster les guides et rapports au bon niveau de validation : *implémenté*, *testé*, *à confirmer*, *prévu*.
+- Consigner chaque revue et n'archiver qu'après décision documentée ; les archives v0.0.4 déjà certifiées restent certifiées selon T1.4, toute nouvelle divergence devant faire l'objet d'une note de correction plutôt qu'une annulation implicite.
+
+### T4.2 — Guides restant à finaliser
+
+**Priorité :** P2  
+**Statut :** ⬜ À réaliser
+
+- Finaliser les guides de programmation et de format ROM prévus dans le document original.
+- Mettre à jour le guide utilisateur AzureASM selon les anomalies et corrections réellement validées.
 
 ---
 
@@ -555,7 +638,7 @@ P1
 
 ### Statut de la validation
 
-⬜ À réaliser
+🔄 En cours : tests nominaux et intégration `.az8` réussis ; validation d’erreurs, audit et conformité ROM → CPU à finaliser
 
 ---
 
@@ -646,21 +729,31 @@ CallDemo
 
 La v0.0.5 est terminée lorsque :
 
-☐ Documentation historique harmonisée
+☑ Documentation historique harmonisée et certification v0.0.4 rapportées dans T1
 
-☐ Assembleur fonctionnel
+☑ Assembleur fonctionnel sur les cas validés
 
-☐ Génération de ROMs validée
+☑ Génération `.az8` validée par tests et essai manuel
 
 ☐ ROMs de démonstration créées
 
 ☐ Documentation développeur rédigée
 
-☐ Tests assembleur validés
+☑ Tests assembleur nominaux validés
 
-☐ Aucune régression observée
+☐ Aucune régression observée à la validation finale
 
-☐ ISA inchangée
+☑ ISA inchangée au cours des travaux présentés
+
+---
+
+☐ Consolidation fonctionnelle et audit de sécurité terminés
+
+☐ Audit et harmonisation de la documentation actuelle terminés
+
+☐ Refactorisation globale et validation finale réalisées
+
+☐ Optimisations examinées et documentées sur la base de mesures
 
 ---
 
@@ -704,4 +797,4 @@ Nom du document : Azure-8_Roadmap_v0.0.5.md
 
 Version : v0.0.5
 
-Statut : Planification
+Statut : En cours
