@@ -1,800 +1,459 @@
-# Azure-8 Roadmap v0.0.5
+# Azure-8 — Roadmap v0.0.5
+
+> **Document de suivi détaillé** — Les cases cochées correspondent aux validations explicitement rapportées ou aux clôtures documentaires historiques. Une compilation réussie ne vaut pas validation fonctionnelle de tous les scénarios.
+
+| Métadonnée | Valeur |
+| --- | --- |
+| Projet | Azure-8 (module de l'écosystème Azure) |
+| Version cible | v0.0.5 |
+| Version précédente | v0.0.4, stable et archivée |
+| Statut | **En cours — non publiée** |
+| Nature | Outillage, harmonisation, consolidation et validation |
+| Chemin | `docs/roadmap/Azure-8_Roadmap_v0.0.5.md` |
+| Priorité actuelle | **T2.7.2 — diagnostics syntaxiques et usage manuel du CLI** |
+
+## 1. Vision de la version
+
+La v0.0.5 doit permettre de programmer Azure-8 à partir de sources assembleur sans composer les ROM manuellement. Azure-8 reste une machine virtuelle propriétaire 8 bits, distincte des machines historiques. AzureEngine porte le moteur et les outils ; AzureLauncher regroupera les émulateurs et leurs plugins.
+
+### 1.1. Principes directeurs
+
+- [x] Exploiter l'ISA existante avant de l'étendre : décision architecturale.
+- [x] Maintenir la séparation AzureEngine / AzureLauncher / Azure-8 : décision architecturale.
+- [x] Adopter `.a8s` pour les sources et `.az8` pour les ROM : décision actée.
+- [x] Conserver les commentaires du code en français : convention actée.
+- [ ] Vérifier, à la clôture, que toutes les modifications respectent ces décisions.
+
+### 1.2. Hors périmètre de v0.0.5
+
+- [x] Pas de nouvelles instructions, registres ou FLAGS : restriction décidée.
+- [x] Pas de DMA, MMU, interruptions, audio, système graphique ou nouveaux périphériques : restriction décidée.
+- [x] Pas de refonte du CPU pendant ce cycle : restriction décidée.
+- [x] Pas de labels dans la première version d'AzureASM : restriction décidée.
+- [x] SDK et IDE complets reportés après stabilisation du cœur et des outils : décision actée.
+
+## 2. Tableau de bord de progression
+
+**Légende :** `[x]` réalisé ou validé avec preuve ; `[ ]` non réalisé, non vérifié ou non confirmé. Les mentions *partiel* ne constituent pas une clôture.
+
+| Lot | Priorité | Statut observé | Prochaine condition de passage |
+| --- | --- | --- | --- |
+| T1 — Harmonisation historique | P1 | Réalisé selon les archives | Préserver les références |
+| T2.1–T2.6 — Socle assembleur | P1 | Implémenté, tests nominaux réussis | Compléter les cas négatifs |
+| **T2.7.2 — Syntaxe et CLI** | **P1** | **En cours** | Familles syntaxiques, bornes et CLI manuel |
+| T2.7.3 — Publication des ROM | P1 | Scénarios courants testés ; audit incomplet | Reporter risques avancés à T2.8 |
+| T2.7.4 — Renommage Azure8ASM | P1 | Planifié | Renommer et rejouer les tests |
+| T2.8 — Audit sécurité | P1 | Préparation partielle | Audit systématique ultérieur |
+| T2.9 — Refactorisation des tests | P1 | À réaliser | Préserver tous les tests existants |
+| T2.10 — Optimisation | P2 | À réaliser | Mesures avant/après |
+| T3 — ROM de démonstration | P2 | À réaliser | ROM exécutées et validées |
+| T4 — Documentation développeur | P2 | À réaliser | Guides cohérents avec le code |
+| T5 — Validation de bout en bout | P1 | Partielle | Source → ROM → CPU pour chaque instruction |
+
+## 3. T1 — Harmonisation documentaire historique
+
+**Priorité P1 — Statut : clôturé selon les documents historiques.**
+
+### T1.1 — v0.0.1
+
+- [x] Harmonisation de la présentation et des métadonnées.
+- [x] Mise à jour des références.
+- [x] Harmonisation de la roadmap v0.0.1.
+- [x] Harmonisation de la spécification technique v0.0.1.
+- [x] Ajout du contexte AzureEngine / AzureLauncher.
+
+### T1.2 — v0.0.2
+
+- [x] Harmonisation de la présentation et des métadonnées.
+- [x] Mise à jour des références.
+- [x] Harmonisation de la roadmap v0.0.2.
+- [x] Harmonisation de la spécification technique v0.0.2.
+- [x] Ajout du contexte AzureEngine / AzureLauncher.
+
+### T1.3 — v0.0.3
+
+- [x] Roadmap : `Azure-8_Roadmap_v0.0.3.md`.
+- [x] Critères : `Release_Criteria_v0.0.3.md`.
+- [x] Checklist : `Azure-8_v0.0.3_Release_Checklist.md`.
+- [x] Notes : `Azure-8_v0.0.3_Release_Notes.md`.
+- [x] Rapport : `Release_Report_v0.0.3.md`.
+- [x] Cohérence : `Architecture_Consistency_Report_v0.0.3.md`.
+- [x] Audit documentaire : `Documentation_Audit_v0.0.3.md`.
+- [x] Audit qualité : `Quality_Audit_v0.0.3.md`.
+- [x] Audit sécurité : `Security_Audit_v0.0.3.md`.
+- [x] Métadonnées, références, terminologie et archivage déclarés harmonisés.
+
+### T1.4 — Certification des archives v0.0.4
+
+- [x] `Azure-8_Roadmap_v0.0.4.md`.
+- [x] `Arithmetic_Flag_Validation_Plan_v0.0.4.md`.
+- [x] `Core_Consolidation_Report_v0.0.4.md`.
+- [x] `Core_Review_Report_v0.0.4.md`.
+- [x] `CPU_Modularization_Report_v0.0.4.md`.
+- [x] `CPU_Refactoring_Checklist_v0.0.4.md`.
+- [x] `Documentation_Audit_Checklist_v0.0.4.md`.
+- [x] `Flag_Coverage_Report_v0.0.4.md`.
+- [x] `Technical_Debt_Report_v0.0.4.md`.
+- [x] `Test_Matrix_v0.0.4.md`.
+- [x] Archives v0.0.4 déclarées certifiées et cycle précédent clôturé.
+
+## 4. T2 — Assembleur officiel Azure-8
+
+**Priorité P1 — Statut : en cours.**
 
-Projet : Azure-8
-
-Version : v0.0.5
-
-Statut : En cours
-
-Type : Outillage et Harmonisation
-
-Version Précédente : v0.0.4 Stable
-
----
-
-## Vision
-
-La version v0.0.5 marque la transition entre la consolidation du cœur Azure‑8 et la construction de l'écosystème de développement Azure.
-
-Contrairement à la v0.0.4, cette version introduit les premiers outils destinés aux développeurs.
-
-Le cœur Azure‑8 étant désormais considéré comme stable, les efforts se concentrent sur :
-
-- l'exploitation complète de l'ISA existante ;
-- l'harmonisation documentaire historique ;
-- la création d'un assembleur Azure‑8 ;
-- la création de ROMs de démonstration ;
-- la préparation du futur SDK Azure‑8 ;
-- la préparation du futur IDE Azure‑8.
-
----
-
-## Objectif Principal
-
-Permettre la création de programmes Azure‑8 sans manipulation manuelle des ROMs.
-
-La priorité devient :
-
-```text
-Programmation
-```
-
-et non plus :
-
-```text
-Consolidation
-```
-
----
-
-## État Initial
-
-La version v0.0.4 a validé :
-
-✅ CPU
-
-✅ Mémoire
-
-✅ Pile
-
-✅ Jeu d'instructions
-
-✅ FLAGS
-
-✅ Documentation
-
-✅ Architecture
-
-✅ Tests
-
-✅ Robustesse
-
-✅ Audit documentaire
-
----
-
-## Principe Directeur
-
-### Exploiter avant d'étendre
-
-Avant toute évolution du processeur :
-
-- aucune nouvelle instruction ;
-- aucun nouveau registre ;
-- aucun nouveau flag ;
-
-l'architecture actuelle doit être pleinement exploitée.
-
----
-
-## Autorisé
-
-✅ Harmonisation documentaire
-
-✅ Développement d'outils
-
-✅ Création d'un assembleur
-
-✅ Documentation développeur
-
-✅ ROMs de démonstration
-
-✅ Renforcement de l'écosystème Azure
-
----
-
-## Interdit
-
-❌ Extension ISA
-
-❌ Nouveaux FLAGS
-
-❌ Nouveaux registres
-
-❌ DMA
-
-❌ MMU
-
-❌ Interruptions
-
-❌ Audio
-
-❌ Système graphique
-
-❌ Nouveaux périphériques
-
-❌ Refonte du CPU
-
----
-
-## Priorité Stratégique
-
-La priorité du cycle v0.0.5 devient :
-
-```text
-Créer l'outillage officiel Azure‑8
-```
-
----
-
-## T1 — Harmonisation Documentaire Historique
-
-### Objectif
-
-Uniformiser les documents historiques du projet.
-
----
-
-## T1.1 — Harmonisation v0.0.1
-
-### Travaux
-
-harmonisation de présentation ;
-
-harmonisation des métadonnées ;
-
-mise à jour des références ;
-
-harmonisation de la roadmap v0.0.1 ;
-
-harmonisation de la spécification technique v0.0.1 ;
-
-ajout du contexte historique AzureEngine / AzureLauncher.
-
-### Priorité
-
-P1
-
-### Statut
-
-✅ Réalisée
-
----
-
-## T1.2 — Harmonisation v0.0.2
-
-### Objectif de l'harmonisation v0.0.2
-
-Uniformiser les documents de la version v0.0.2.
-
-### Travaux de l'harmonisation v0.0.2
-
-harmonisation de présentation ;
-
-harmonisation des métadonnées ;
-
-mise à jour des références ;
-
-harmonisation de la roadmap v0.0.2 ;
-
-harmonisation de la spécification technique v0.0.2 ;
-
-ajout du contexte historique AzureEngine / AzureLauncher.
-
-### Priorité de l'harmonisation v0.0.2
-
-P1
-
-### Statut de l'harmonisation v0.0.2
-
-✅ Réalisée
-
----
-
-## Clôture Officielle — T1.3 Harmonisation v0.0.3
-
-### Résultat
-
-L'ensemble des documents historiques de la version v0.0.3 a été harmonisé avec les standards documentaires introduits lors du cycle de consolidation v0.0.4.
-
-Les travaux ont porté sur :
-
-- la roadmap v0.0.3 ;
-- les critères de release ;
-- la checklist de release ;
-- les notes de release ;
-- le rapport de release ;
-- le rapport de cohérence architecturale ;
-- l'audit documentaire ;
-- l'audit qualité ;
-- l'audit sécurité.
-
-### Validations réalisées
-
-✅ Harmonisation des métadonnées
-
-✅ Harmonisation des statuts
-
-✅ Harmonisation des références documentaires
-
-✅ Harmonisation de la terminologie
-
-✅ Ajout du contexte historique AzureEngine / AzureLauncher
-
-✅ Vérification de la cohérence documentaire
-
-✅ Vérification de la cohérence technique
-
-✅ Vérification de l'archivage
-
-### Documents validés
-
-```text
-Azure-8_Roadmap_v0.0.3.md
-
-Release_Criteria_v0.0.3.md
-
-Azure-8_v0.0.3_Release_Checklist.md
-
-Azure-8_v0.0.3_Release_Notes.md
-
-Release_Report_v0.0.3.md
-
-Architecture_Consistency_Report_v0.0.3.md
-
-Documentation_Audit_v0.0.3.md
-
-Quality_Audit_v0.0.3.md
-
-Security_Audit_v0.0.3.md
-```
-
-### Résultat obtenu
-
-```text
-Documentation harmonisée
-
-Historique préservé
-
-Références cohérentes
-
-Archivage validé
-
-Aucun point critique ouvert
-```
-
-### Décision
-
-✅ T1.3 — Harmonisation v0.0.3 terminée
-
-La documentation historique de la version v0.0.3 est désormais considérée comme harmonisée, validée et archivable.
-
-### État
-
-✅ Réalisée
-
----
-
-## T1.4 — Certification des Archives v0.0.4
-
-### Objectif de la certification
-
-Valider définitivement les documents produits durant le cycle de consolidation v0.0.4 avant leur archivage de référence.
-
-Cette étape garantit :
-
-- la cohérence documentaire ;
-- la cohérence des statuts ;
-- la cohérence des références croisées ;
-- la cohérence avec l'architecture Azure ;
-- la cohérence avec la séparation AzureEngine / AzureLauncher ;
-- l'absence de point critique ouvert.
-
-### Travaux de certification
-
-✅ Certification de la roadmap v0.0.4
-
-✅ Certification du plan de validation des FLAGS
-
-✅ Certification du rapport de consolidation du cœur
-
-✅ Certification du rapport de revue du cœur
-
-✅ Certification du rapport de modularisation CPU
-
-✅ Certification de la checklist de refactorisation CPU
-
-✅ Certification de la checklist d'audit documentaire
-
-✅ Certification du rapport de couverture des FLAGS
-
-✅ Certification du rapport de dette technique
-
-✅ Certification de la matrice de couverture des tests
-
-### Documents certifiés
-
-```text
-Azure-8_Roadmap_v0.0.4.md
-
-Arithmetic_Flag_Validation_Plan_v0.0.4.md
-
-Core_Consolidation_Report_v0.0.4.md
-
-Core_Review_Report_v0.0.4.md
-
-CPU_Modularization_Report_v0.0.4.md
-
-CPU_Refactoring_Checklist_v0.0.4.md
-
-Documentation_Audit_Checklist_v0.0.4.md
-
-Flag_Coverage_Report_v0.0.4.md
-
-Technical_Debt_Report_v0.0.4.md
-
-Test_Matrix_v0.0.4.md
-```
-
-### Résultats de la certification
-
-```text
-Documentation harmonisée
-
-Archives cohérentes
-
-Références cohérentes
-
-Dette documentaire résorbée
-
-Aucun point critique ouvert
-
-Archivage validé
-```
-
-### Décision de certification
-
-✅ Archives v0.0.4 certifiées
-
-✅ Cycle v0.0.4 définitivement clôturé
-
-✅ Transition vers la phase d'outillage validée
-
-### Priorité de la certification
-
-P1
-
-### Statut de la certification
-
-✅ Réalisée
-
----
-
-## T2 — Assembleur Azure‑8
-
-### Objectif du T2
-
-Créer le premier assembleur officiel Azure‑8.
-
-### Priorité du T2
-
-P1
-
-### Statut du T2
-
-🔄 En cours : chaîne nominale réalisée et testée, consolidation restante
-
----
-
-## Fonction
+### 4.1. Architecture et conventions
 
 ```text
 programme.a8s
-
-↓
-
-AzureASM (Lexer → Parser → Encoder)
-
-↓
-
-programme.az8
+    |
+    v
+Lexer -> Parser -> Encoder -> Assembler -> CLI
+                                      |
+                                      v
+                                programme.az8
 ```
 
----
-
-## Instructions Supportées
-
-```text
-NOP
-HLT
-
-MOV
-LOAD
-STORE
-
-PUSH
-POP
-CALL
-RET
-
-INC
-DEC
-ADD
-SUB
-
-CMP
-
-JMP
-JZ
-JNZ
-```
-
----
-
-## Livrables
-
-```text
-tools/
-
-└── assembler/
-```
-
----
-
-## Avancement détaillé du T2
-
-### T2.1 à T2.6 — Composants réalisés
-
-- ✅ **T2.1 Lexer :** instructions, registres, nombres décimaux et hexadécimaux, virgules et commentaires ; traitement des commentaires ligne par ligne corrigé et testé.
-- ✅ **T2.2 Parser :** familles d'instructions de l'ISA existante prises en charge sur les scénarios nominaux testés.
-- ✅ **T2.3 Encoder :** opcodes et encodage little-endian testés.
-- ✅ **T2.4 Façade Assembler :** chaîne Lexer → Parser → Encoder testée.
-- ✅ **T2.5 Lecture `.a8s` :** test d'intégration réussi.
-- ✅ **T2.6 Écriture `.az8` et CLI `azureasm.exe` :** tests de fichier et essai manuel réussis.
-
-Ces validations portent sur les scénarios déjà exécutés ; elles ne certifient pas toutes les entrées invalides.
-
-### T2.7 — Consolidation fonctionnelle d'AzureASM
-
-**Priorité :** P1  
-**Statut :** 🔄 En cours
-
-- ✅ **T2.7.1 :** correction des commentaires au fil des lignes et test multiligne validé.
-- ⬜ **T2.7.2 :** validation stricte du Parser : opérandes manquants, séparateurs incorrects, registres et adresses non valides.
-- ⬜ **T2.7.3 :** vérification des bornes numériques, tailles d'opérandes et accès de l'Encoder.
-- ⬜ **T2.7.4 :** erreurs d'entrée/sortie, fichiers vides ou trop grands, chemins et diagnostics du CLI.
-- ⬜ **T2.7.5 :** tests négatifs et validation complète de non-régression.
-
-### T2.8 — Audit global des tests, erreurs et sécurité
-
-**Priorité :** P1  
-**Statut :** ⬜ À réaliser
-
-- **T2.8.1 :** inventorier l'intégralité de `tests/`, les fonctions exécutées et la tâche `Build Tests`.
-- **T2.8.2 :** établir une matrice des cas normaux, limites, erreurs et protections déjà couverts ou manquants pour CPU, mémoire, pile, FLAGS, instructions, émulateur, Lexer, Parser, Encoder, façade et CLI.
-- **T2.8.3 :** rechercher accès hors limites, conversions tronquées, erreurs silencieuses, allocations excessives et anomalies d'état ; distinguer risque suspecté et faille démontrée.
-- **T2.8.4 :** ajouter des tests ciblés, corriger les problèmes confirmés et conserver les preuves d'exécution.
-- **T2.8.5 :** produire un audit documentant mesures, anomalies, correctifs, risques résiduels et points non résolus.
-
-### T2.9 — Refactorisation globale d'Azure-8
-
-**Priorité :** P1  
-**Statut :** ⬜ À réaliser
-
-- **T2.9.1 :** harmoniser le style C++, les commentaires en français, les noms et l'organisation des fichiers.
-- **T2.9.2 :** **refactoriser tout le framework de tests**, jamais refactorisé globalement : `tests/main.cpp`, CPU, mémoire, pile, FLAGS, protections, instructions, exécution et assembleur ; examiner assertions, diagnostics, indépendance et nettoyage des fichiers temporaires.
-- **T2.9.3 :** revoir l'organisation interne du cœur Azure-8, sans refondre son architecture ni étendre l'ISA.
-- **T2.9.4 :** factoriser Lexer, Parser, Encoder, façade et CLI sans changement fonctionnel involontaire.
-- **T2.9.5 :** comparer avant/après les résultats des tests et les ROM `.az8`.
-
-### T2.10 — Mesures et optimisation
-
-**Priorité :** P2  
-**Statut :** ⬜ À réaliser
-
-- **T2.10.1 :** établir des mesures reproductibles de temps, mémoire, débit de cycles, taille des exécutables et temps d'assemblage.
-- **T2.10.2 :** optimiser les points coûteux mesurés du CPU et de l'émulateur, sans modifier le comportement de l'ISA.
-- **T2.10.3 :** examiner mémoire, pile, allocations et copies.
-- **T2.10.4 :** examiner les allocations et parcours du Lexer, Parser, Encoder, façade et CLI.
-- **T2.10.5 :** réduire les coûts évitables des tests sans dégrader leur fiabilité.
-- **T2.10.6 :** comparer les performances avant/après et conserver uniquement les améliorations mesurées, sans régression.
-
----
-
-## T3 — ROMs de Démonstration
-
-### Objectif du lot T3
-
-Créer des exemples complets d'utilisation d'Azure‑8.
-
-### Priorité du T3
-
-P2
-
-### Statut du lot T3
-
-⬜ À réaliser
-
----
-
-## ROMs Prévues
-
-### Counter
-
-Compteur simple.
-
----
-
-### LoopDemo
-
-Boucles et branchements.
-
----
-
-### MemoryDemo
-
-Lecture et écriture mémoire.
-
----
-
-### StackDemo
-
-Pile et sous-routines.
-
----
-
-### CallDemo
-
-CALL / RET.
-
----
-
-## T4 — Documentation Développeur
-
-### Objectif de la phase
-
-Documenter l'utilisation d'Azure‑8.
-
-### Priorité de la documentation développeur
-
-P2
-
-### Statut de la documentation développeur
-
-🔄 En cours : guide utilisateur AzureASM rédigé ; autres guides à produire et vérifier
-
----
-
-## Documents Cibles
-
-```text
-Azure-8_Assembler_User_Guide_v1.0.md (rédigé)
-
-Azure-8_Programming_Guide_v1.0.md
-
-Azure-8_ROM_Format_v1.0.md
-```
-
----
-
-### T4.1 — Audit et harmonisation de toute la documentation
-
-**Priorité :** P1  
-**Statut :** ⬜ À réaliser
-
-- Inventorier les documents actifs et les archives : architecture, spécifications, guides, rapports, roadmaps et releases.
-- Examiner **un document à la fois** : version, statut, objectifs, chemins, liens, références croisées, terminologie, encodage et cohérence de format Markdown.
-- Comparer les affirmations techniques à la spécification ISA, aux sources et aux **résultats de tests réellement disponibles**.
-- Rechercher les éléments obsolètes, les points marqués non résolus, les formats `.rom` ou `.asm` encore cités pour les nouveaux outils et les mentions incompatibles avec `.a8s` / `.az8`.
-- Conserver explicitement le contexte historique des versions archivées : ne pas transformer rétroactivement des faits historiques en fonctionnalités qui n'existaient pas alors.
-- Ajuster les guides et rapports au bon niveau de validation : *implémenté*, *testé*, *à confirmer*, *prévu*.
-- Consigner chaque revue et n'archiver qu'après décision documentée ; les archives v0.0.4 déjà certifiées restent certifiées selon T1.4, toute nouvelle divergence devant faire l'objet d'une note de correction plutôt qu'une annulation implicite.
-
-### T4.2 — Guides restant à finaliser
-
-**Priorité :** P2  
-**Statut :** ⬜ À réaliser
-
-- Finaliser les guides de programmation et de format ROM prévus dans le document original.
-- Mettre à jour le guide utilisateur AzureASM selon les anomalies et corrections réellement validées.
-
----
-
-## T5 — Validation de l'Assembleur
-
-### Objectif de la validation
-
-Garantir la conformité entre :
-
-```text
-Source ASM
-
-↓
-
-Assembleur
-
-↓
-
-ROM générée
-
-↓
-
-CPU Azure‑8
-```
-
-### Priorité de la validation
-
-P1
-
-### Statut de la validation
-
-🔄 En cours : tests nominaux et intégration `.az8` réussis ; validation d’erreurs, audit et conformité ROM → CPU à finaliser
-
----
-
-## Tests Prévus
-
-```text
-TestAssemblerNOP
-TestAssemblerHLT
-
-TestAssemblerMOV
-TestAssemblerLOAD
-TestAssemblerSTORE
-
-TestAssemblerPUSH
-TestAssemblerPOP
-TestAssemblerCALL
-TestAssemblerRET
-
-TestAssemblerINC
-TestAssemblerDEC
-TestAssemblerADD
-TestAssemblerSUB
-
-TestAssemblerCMP
-
-TestAssemblerJMP
-TestAssemblerJZ
-TestAssemblerJNZ
-```
-
----
-
-## Écosystème Azure
-
-### Objectif de l'écosystème
-
-Préparer progressivement :
-
-```text
-Azure8-SDK
-
-Azure8-IDE
-```
-
-sans implémentation complète durant ce cycle.
-
----
-
-## Livrables de la version
-
-### Outils
-
-```text
-Azure8Assembler
-```
-
----
-
-## Documentation
-
-```text
-Azure-8_Assembler_Guide_v1.0.md
-
-Azure-8_Programming_Guide_v1.0.md
-
-Azure-8_ROM_Format_v1.0.md
-```
-
----
-
-## ROMs
-
-```text
-Counter
-
-LoopDemo
-
-MemoryDemo
-
-StackDemo
-
-CallDemo
-```
-
----
-
-## Critères de Sortie
-
-La v0.0.5 est terminée lorsque :
-
-☑ Documentation historique harmonisée et certification v0.0.4 rapportées dans T1
-
-☑ Assembleur fonctionnel sur les cas validés
-
-☑ Génération `.az8` validée par tests et essai manuel
-
-☐ ROMs de démonstration créées
-
-☐ Documentation développeur rédigée
-
-☑ Tests assembleur nominaux validés
-
-☐ Aucune régression observée à la validation finale
-
-☑ ISA inchangée au cours des travaux présentés
-
----
-
-☐ Consolidation fonctionnelle et audit de sécurité terminés
-
-☐ Audit et harmonisation de la documentation actuelle terminés
-
-☐ Refactorisation globale et validation finale réalisées
-
-☐ Optimisations examinées et documentées sur la base de mesures
+- [x] Lexer présent.
+- [x] Parser présent.
+- [x] Encoder présent.
+- [x] Façade Assembler présente.
+- [x] CLI Windows compilable avec MSVC et C++17.
+- [x] Suite de tests `AzureEngineTests.exe` exécutée avec succès sur les scénarios existants.
+- [ ] Grammaire complète de première version validée pour toutes les erreurs.
+- [ ] Nommage final `Azure8ASM` appliqué et vérifié.
+
+### 4.2. Jeu d'instructions de référence
+
+| Famille | Instructions | Format observé dans le Parser |
+| --- | --- | --- |
+| Sans opérande | `NOP`, `HLT`, `RET` | Aucun |
+| Registre unique | `PUSH`, `POP`, `INC`, `DEC` | Registre |
+| Deux registres | `MOV`, `ADD`, `SUB`, `CMP` | Registre, virgule, registre |
+| Registre + adresse | `LOAD`, `STORE` | Registre, virgule, nombre |
+| Adresse unique | `CALL`, `JMP`, `JZ`, `JNZ` | Nombre |
+
+**Remarque :** le Parser actuel attend deux registres pour `MOV`. La forme `MOV A, 0xFF` ne doit pas être considérée comme autorisée sans évolution explicite de la grammaire.
+
+### 4.3. T2.1 à T2.6 — Fondations de l'assembleur
+
+- [x] Reconnaissance des instructions existantes dans le Lexer et le Parser.
+- [x] Encodage nominal des 17 instructions présent.
+- [x] Génération d'une ROM `.az8` par le CLI démontrée.
+- [x] Tests Lexer, Parser, Encoder et Assembler affichés `[PASS]`.
+- [ ] Vérification exhaustive des limites et des erreurs.
+- [ ] Validation de toutes les instructions par exécution d'une ROM sur le CPU.
+
+### 4.4. T2.7.1 — Infrastructure de diagnostic
+
+**Statut : mécanismes en place, couverture partielle.**
+
+- [x] `ParseResult` expose `success`, `instructions`, `error`, `line`, `column`.
+- [x] Une erreur du Parser vide les instructions partielles dans le scénario testé.
+- [x] `AssembleResult` expose les octets et le diagnostic.
+- [x] `AssembleDetailed()` transmet le diagnostic du Parser.
+- [x] `AssembleFileDetailed()` transmet les erreurs de lecture et de syntaxe.
+- [x] Surcharge `std::wstring` ajoutée pour les chemins Unicode Windows.
+- [x] CLI affiche fichier, ligne, colonne et erreur dans le cas `MOV A`.
+- [ ] Vérifier la précision du diagnostic pour chaque famille d'erreurs.
+- [ ] Vérifier les cas où le Lexer échoue avant le Parser.
+
+### 4.5. T2.7.2 — Erreurs syntaxiques et comportement manuel du CLI
+
+**Statut : EN COURS — priorité de travail actuelle.**
+
+#### A. Scénarios déjà validés
+
+- [x] `NOP` / `MOV A` / `HLT` : opérande manquant sur la ligne 2, colonne 1.
+- [x] Aucun octet partiel renvoyé par la façade pour ce scénario.
+- [x] Diagnostic transmis jusqu'au CLI ; code de sortie `1`.
+- [x] Fichier source inexistant : échec et message de lecture.
+- [x] `NOP` / `HLT` : ROM créée, code de sortie `0`.
+- [x] Erreur syntaxique : aucune nouvelle ROM publiée dans le test effectué.
+
+#### B. Famille sans opérande
+
+- [ ] `NOP A` : refus de l'opérande supplémentaire.
+- [ ] `HLT A` : refus de l'opérande supplémentaire.
+- [ ] `RET A` : refus de l'opérande supplémentaire.
+- [ ] Position exacte du token superflu.
+- [ ] Absence de ROM nouvelle ou partielle après erreur.
+
+#### C. Famille à registre unique
+
+- [ ] `PUSH` sans registre.
+- [ ] `POP` sans registre.
+- [ ] `INC` sans registre.
+- [ ] `DEC` sans registre.
+- [ ] Registre inconnu ou mauvais type.
+- [ ] Opérande supplémentaire après un registre valide.
+- [ ] Position et message exacts pour chaque cas.
+
+#### D. Famille à deux registres
+
+- [x] `MOV A` : instruction incomplète détectée.
+- [ ] `MOV` sans aucun opérande.
+- [ ] `MOV A B` : virgule absente.
+- [ ] `MOV A,` : deuxième registre absent.
+- [ ] `MOV X, B` : registre inconnu.
+- [ ] `MOV A, B, C` : opérande en trop.
+- [ ] Reproduire les catégories pertinentes pour `ADD`.
+- [ ] Reproduire les catégories pertinentes pour `SUB`.
+- [ ] Reproduire les catégories pertinentes pour `CMP`.
+- [ ] Vérifier la position et la propagation CLI.
+
+#### E. Famille registre + adresse
+
+- [ ] `LOAD` et `STORE` sans opérande.
+- [ ] Registre absent ou incorrect.
+- [ ] Virgule absente.
+- [ ] Adresse absente.
+- [ ] Adresse remplacée par un registre.
+- [ ] Opérande supplémentaire.
+- [ ] Adresse hors plage rejetée avant encodage.
+
+#### F. Famille adresse unique
+
+- [ ] `CALL` sans adresse ou avec type incorrect.
+- [ ] `JMP` sans adresse ou avec type incorrect.
+- [ ] `JZ` sans adresse ou avec type incorrect.
+- [ ] `JNZ` sans adresse ou avec type incorrect.
+- [ ] Opérande supplémentaire.
+- [ ] Adresse hors plage et position du diagnostic.
+
+#### G. Lexer et structure des sources
+
+- [ ] Mnémonique inconnu.
+- [ ] Token inattendu en début de ligne.
+- [ ] Littéral numérique malformé.
+- [ ] Virgule isolée ou ponctuation incorrecte.
+- [ ] Erreur après plusieurs lignes valides.
+- [ ] Fichier ne contenant que des espaces ou commentaires.
+- [ ] Vérifier que les commentaires et retours à la ligne ne créent pas de faux opérandes.
+
+#### H. Largeurs et bornes numériques
+
+**Architecture à respecter :** données des registres généraux A/B/C/D sur 8 bits ; adresses et PC/SP sur 16 bits. L'identifiant encodé d'un registre est distinct de la largeur de ses données.
+
+- [ ] Examiner `Lexer.cpp` et `Token.h` : stockage et conversion des nombres, dépassements et erreurs.
+- [ ] Vérifier `0x0000` comme adresse minimale.
+- [ ] Vérifier `0xFFFF` comme adresse maximale.
+- [ ] Refuser `0x10000` avec diagnostic explicite, sans troncature.
+- [ ] Vérifier les limites des valeurs 8 bits là où la grammaire les autorise réellement.
+- [ ] Vérifier que les registres A/B/C/D sont correctement identifiés et encodés.
+- [ ] Vérifier les deux octets d'une adresse et l'ordre faible puis fort.
+- [ ] Vérifier le comportement des nombres décimaux, hexadécimaux et malformés selon la syntaxe supportée.
+- [ ] Vérifier qu'aucune conversion vers `u16` n'efface silencieusement un dépassement.
+
+#### I. Utilisation manuelle du CLI
+
+- [ ] Aucun argument : aide et code d'échec.
+- [ ] Trop d'arguments : aide et code d'échec.
+- [x] Source inexistante : erreur de lecture constatée.
+- [ ] Fichier vide : comportement à décider, documenter et tester.
+- [ ] Extension incorrecte : politique à décider et tester.
+- [ ] Chemin avec espaces : vérifier le comportement.
+- [x] Chemin accentué : génération et affichage console testés.
+- [x] Sortie native UTF-8 redirigée : octets `C3-A9` constatés pour `é`.
+- [ ] Erreur lexicale : diagnostic et code de retour.
+- [x] Erreur syntaxique `MOV A` : diagnostic et code `1`.
+- [x] Programme valide `NOP` / `HLT` : code `0` et ROM présente.
+- [ ] Contrôler la cohérence des messages et de la documentation d'aide.
+
+#### J. Procédure de validation de chaque scénario
+
+- [ ] Ajouter un test ciblé au fichier de tests approprié.
+- [ ] Compiler avec la tâche **Build Tests**.
+- [ ] Exécuter `build/AzureEngineTests.exe`.
+- [ ] Vérifier le diagnostic (message, ligne, colonne).
+- [ ] Vérifier l'absence de sortie partielle.
+- [ ] Exécuter le CLI sur un `.a8s` réel lorsque pertinent.
+- [ ] Consigner la preuve de réussite avant de cocher le scénario.
+
+**Ordre immédiat :** commencer par l'examen de `Lexer.cpp` et `Token.h` pour les bornes numériques, puis reprendre les familles syntaxiques un cas à la fois. Aucun test non exécuté ne doit être déclaré validé.
+
+### 4.6. T2.7.3 — Publication des fichiers
+
+**Statut : parcours courants testés, audit avancé reporté à T2.8.**
+
+- [x] Création d'une nouvelle ROM `.az8`.
+- [x] Remplacement d'une ROM existante avec empreinte modifiée.
+- [x] Préservation d'une ROM après erreur syntaxique.
+- [x] Refus d'une destination correspondant à un répertoire.
+- [x] Refus de remplacement sous verrou exclusif.
+- [x] Nettoyage observable après remplacement refusé.
+- [x] Deux processus produisant la même ROM : codes `0`, résultat `00-FF`.
+- [x] Essai de concurrence A/B : ROM finale `00-00-FF`, sans mélange observé.
+- [x] `CREATE_NEW`, `WriteFile`, `FlushFileBuffers`, `ReplaceFileW`, `MoveFileExW` présents.
+- [x] `CleanupTemporaryFile()` intégré, avec avertissement en cas d'échec de suppression.
+- [x] `FILE_ATTRIBUTE_REPARSE_POINT` contrôlé dans le code.
+- [ ] Refus d'un lien symbolique direct testé : bloqué par les privilèges Windows.
+- [ ] Jonctions et points de réanalyse dans les répertoires parents.
+- [ ] Conditions TOCTOU et modifications concurrentes malveillantes.
+- [ ] Échecs partiels de `ReplaceFileW` et stratégie de récupération.
+- [ ] Échec réel de `DeleteFileW` reproduit et analysé.
+- [ ] Garantie de durabilité en cas de panne : non établie.
+
+`PublishROM()` et la coordination des écrivains ont un **contrat proposé seulement**, aucune implémentation validée. Ne pas prolonger cet audit au détriment de T2.7.2.
+
+### 4.7. T2.7.4 — Renommage Azure8ASM
+
+**Statut : planifié après stabilisation de la syntaxe.**
+
+- [x] Nom cible **Azure8ASM** retenu comme orientation.
+- [ ] Renommer `azureasm.exe` en `azure8asm.exe`.
+- [ ] Adapter les tâches de compilation VS Code.
+- [ ] Adapter les messages d'aide et diagnostics.
+- [ ] Adapter les références dans la documentation.
+- [ ] Vérifier les chemins et scripts de test.
+- [ ] Rejouer les tests complets et le CLI.
+
+Ne pas présumer de la syntaxe, des extensions ou des assembleurs d'une future machine Azure-16.
+
+### 4.8. T2.8 — Audit de sécurité
+
+**Priorité P1 — Statut : à réaliser ; risques pré-identifiés.**
+
+- [ ] Auditer les entrées et les erreurs du Lexer, Parser, Encoder et CLI.
+- [ ] Auditer les dépassements numériques, limites mémoire et tailles.
+- [ ] Auditer les chemins, liens, jonctions, fichiers temporaires et droits d'accès.
+- [ ] Examiner les garanties réelles des API Windows et les conditions TOCTOU.
+- [ ] Examiner la récupération après publication partielle et les fichiers résiduels.
+- [ ] Étudier fuzzing, analyse statique et tests négatifs reproductibles.
+- [ ] Consigner gravité, preuve, correction et validation de chaque risque.
+- [ ] Définir le périmètre minimal d'**AzureSecurity** : validation des entrées, chemins, fichiers temporaires, publication et diagnostics.
+- [ ] Étudier dépôt GitHub public, licence et politique de signalement de vulnérabilités, sans supposer qu'ils existent.
+
+AzureSecurity serait une bibliothèque indépendante, open source, développée uniquement pour les besoins réels de l'écosystème, en C++ proche du C, C ou assembleur si justifié. Ne pas réinventer la cryptographie ni promettre une sécurité absolue.
+
+### 4.9. T2.9 — Refactorisation globale des tests
+
+**Priorité P1 — Statut : à réaliser.**
+
+- [ ] Inventorier tous les tests CPU, mémoire, pile, flags, protections et assembleur.
+- [ ] Préserver les scénarios et assertions existants.
+- [ ] Harmoniser les conventions, diagnostics et codes de retour.
+- [ ] Séparer clairement tests nominaux, limites et erreurs.
+- [ ] Vérifier la reproductibilité des tests de fichiers.
+- [ ] Rejouer la suite complète après chaque refactorisation.
+
+### 4.10. T2.10 — Optimisations mesurées
+
+**Priorité P2 — Statut : à réaliser.**
+
+- [ ] Mesurer les performances de référence en Release.
+- [ ] Identifier les points coûteux avant d'optimiser.
+- [ ] Comparer chaque optimisation à la référence.
+- [ ] Tester l'absence de régression fonctionnelle et de sécurité.
+- [ ] N'utiliser C ou assembleur natif que lorsque les mesures justifient leur intérêt.
+
+## 5. T3 — ROM de démonstration
+
+**Priorité P2 — Statut : à réaliser.**
+
+- [ ] `Counter` : compteur simple.
+- [ ] `LoopDemo` : boucles et branchements.
+- [ ] `MemoryDemo` : accès mémoire.
+- [ ] `StackDemo` : pile et sous-routines.
+- [ ] `CallDemo` : `CALL` / `RET`.
+- [ ] Assembler et exécuter chaque démonstration sur Azure-8.
+- [ ] Documenter les résultats attendus et observés.
+
+Pong et Snake restent des démonstrations envisagées pour la version 1.0, pas des livrables confirmés de v0.0.5.
+
+## 6. T4 — Documentation développeur
+
+**Priorité P2 — Statut : à réaliser.**
+
+- [ ] `Azure-8_Assembler_Guide_v1.0.md`.
+- [ ] `Azure-8_Programming_Guide_v1.0.md`.
+- [ ] `Azure-8_ROM_Format_v1.0.md`.
+- [ ] Documenter `.a8s`, `.az8`, l'ISA et les limites de la grammaire.
+- [ ] Documenter les diagnostics, les codes de retour et les exemples CLI.
+- [ ] Documenter l'absence de labels dans la première version.
+- [ ] Vérifier chaque exemple avec la version réellement compilée.
+
+## 7. T5 — Validation de bout en bout
+
+**Priorité P1 — Statut : partiel.**
+
+Objectif : **source `.a8s` → assembleur → ROM `.az8` → CPU Azure-8**.
+
+| Instruction | Encodage nominal existant | Test de bout en bout à confirmer |
+| --- | --- | --- |
+| NOP | Oui | [ ] |
+| HLT | Oui | [ ] |
+| MOV | Oui | [ ] |
+| LOAD | Oui | [ ] |
+| STORE | Oui | [ ] |
+| PUSH | Oui | [ ] |
+| POP | Oui | [ ] |
+| CALL | Oui | [ ] |
+| RET | Oui | [ ] |
+| INC | Oui | [ ] |
+| DEC | Oui | [ ] |
+| ADD | Oui | [ ] |
+| SUB | Oui | [ ] |
+| CMP | Oui | [ ] |
+| JMP | Oui | [ ] |
+| JZ | Oui | [ ] |
+| JNZ | Oui | [ ] |
+
+Les noms historiques `TestAssemblerNOP` à `TestAssemblerJNZ` sont des objectifs de couverture, pas la preuve que toutes ces fonctions de test existent déjà indépendamment.
+
+- [ ] Tester les valeurs limites et les erreurs associées.
+- [ ] Vérifier les octets attendus de chaque ROM.
+- [ ] Exécuter les ROM sur le CPU virtuel.
+- [ ] Vérifier les résultats et l'absence de régression.
+
+## 8. Livrables et préparation de la suite
+
+- [ ] Assembleur stabilisé et renommé Azure8ASM.
+- [ ] ROM de démonstration T3 validées.
+- [ ] Guides T4 terminés.
+- [ ] Matrice T5 complétée.
+- [ ] Étudier ensuite Azure8-SDK, Azure8-IDE, débogueur et outils d'analyse.
+- [ ] Étudier plus tard l'intégration avancée à AzureLauncher.
+- [ ] Préparer AzureSecurity pendant l'audit, sans créer prématurément une bibliothèque générique.
+
+## 9. Checklist de sortie v0.0.5
+
+- [x] T1 déclaré clôturé dans la documentation historique.
+- [ ] T2.7.2 : erreurs syntaxiques et comportements CLI couverts et validés.
+- [ ] Contrôles numériques 8/16 bits et encodages validés.
+- [ ] Renommage Azure8ASM réalisé et validé.
+- [ ] Audit T2.8 terminé, risques résiduels consignés.
+- [ ] Refactorisation T2.9 terminée et testée.
+- [ ] Optimisations T2.10 documentées si retenues.
+- [ ] ROM de démonstration créées et validées.
+- [ ] Documentation développeur terminée.
+- [ ] Tests de bout en bout T5 réussis.
+- [ ] Suite complète exécutée sur la version candidate.
+- [ ] ISA inchangée.
+- [ ] Critères de release approuvés et version officiellement clôturée.
+
+## 10. Journal de validation et prochaine action
+
+### Preuves déjà communiquées
+
+- Tests de l'assembleur : `[PASS] Lexer`, `[PASS] Parser`, `[PASS] Encoder`, `[PASS] Assembler`.
+- Test d'erreur `MOV A` : ligne 2, colonne 1 ; code CLI `1`.
+- Test valide `NOP` / `HLT` : ROM générée ; code `0`.
+- Test de concurrence identique : ROM finale `00-FF`, empreinte SHA-256 relevée.
+- Test de concurrence A/B : ROM finale `00-00-FF`, conforme à B sur cet essai.
+- Test de remplacement verrouillé : refus, code `1`, ROM préservée.
+- Test Unicode natif : `é` encodé en UTF-8 `C3-A9`.
+- Test de lien symbolique direct : **non exécuté**, création refusée par Windows faute de privilèges.
+
+### Action immédiate
+
+1. Examiner `tools/assembler/Lexer/Lexer.cpp` et `tools/assembler/Lexer/Token.h`.
+2. Définir le premier test numérique de borne 16 bits sans inventer la grammaire.
+3. Corriger uniquement le problème démontré, puis compiler et exécuter les tests.
+4. Reprendre les erreurs syntaxiques famille par famille, puis l'usage manuel du CLI.
+5. Reporter les protections avancées de publication et AzureSecurity à T2.8.
+
+**Décision : v0.0.5 reste en cours. Aucune clôture anticipée.**
 
 ---
 
-## Préparation de la Suite
-
-Une fois la v0.0.5 validée, le projet pourra étudier :
-
-```text
-Azure8-SDK
-
-Azure8-IDE
-
-Débogueur Azure‑8
-
-Outils d'analyse
-
-Intégration avancée AzureLauncher
-```
-
----
-
-### Décision finale
-
-La v0.0.5 transforme Azure‑8 :
-
-```text
-de machine virtuelle stable
-
-↓
-
-en plateforme programmable
-```
-
-Cette version constitue la fondation de tous les futurs outils de l'écosystème Azure.
-
----
-
-## Fin du document
-
-Nom du document : Azure-8_Roadmap_v0.0.5.md
-
-Version : v0.0.5
-
-Statut : En cours
+**Fin du document** — `Azure-8_Roadmap_v0.0.5.md` — Document de suivi détaillé.
