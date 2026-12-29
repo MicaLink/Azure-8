@@ -13,7 +13,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("NOP");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 1);
@@ -22,7 +26,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("HLT");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 1);
@@ -31,7 +39,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("MOV A, B");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -42,7 +54,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("ADD A, B");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -53,7 +69,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("SUB A, B");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -64,7 +84,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("CMP A, B");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -75,7 +99,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("PUSH A");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 2);
@@ -86,7 +114,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("POP A");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 2);
@@ -97,7 +129,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("INC A");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 2);
@@ -108,7 +144,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("DEC A");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 2);
@@ -119,7 +159,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("LOAD A, 1000h");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 4);
@@ -132,7 +176,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("STORE A, 2000h");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 4);
@@ -145,7 +193,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("CALL 2000h");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -157,7 +209,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("JMP 4000h");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -169,7 +225,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("JZ 4000h");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -181,7 +241,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("JNZ 4000h");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 3);
@@ -193,7 +257,11 @@ void TestEncoder()
 
     {
         auto tokens = lexer.Tokenize("RET");
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+assert(result.success);
+
+const auto& instructions = result.instructions;
         auto bytes = encoder.Encode(instructions);
 
         assert(bytes.size() == 1);

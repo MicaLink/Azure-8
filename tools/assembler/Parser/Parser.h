@@ -3,10 +3,10 @@
 #include <vector>
 
 #include "../Lexer/Token.h"
-#include "Instruction.h"
+#include "ParseResult.h"
 
 class Parser
 {
 public:
-    std::vector<Instruction> Parse(const std::vector<Token>& tokens);
+    ParseResult Parse(const std::vector<Token>& tokens);
 };

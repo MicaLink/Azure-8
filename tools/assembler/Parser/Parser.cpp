@@ -1,103 +1,205 @@
 #include "Parser.h"
 
-std::vector<Instruction> Parser::Parse(const std::vector<Token>& tokens)
-{
-    std::vector<Instruction> instructions;
+#include <string>
 
-    for (size_t i = 0; i < tokens.size(); i++)
+// ========================================
+// Vérification des registres
+// ========================================
+
+static bool IsRegister(TokenType type)
+{
+    return type == TokenType::REGISTER_A ||
+           type == TokenType::REGISTER_B ||
+           type == TokenType::REGISTER_C ||
+           type == TokenType::REGISTER_D;
+}
+
+// ========================================
+// Analyse des instructions
+// ========================================
+
+ParseResult Parser::Parse(
+    const std::vector<Token>& tokens)
+{
+    ParseResult result;
+
+    size_t i = 0;
+
+    // Signaler une erreur et abandonner les instructions partielles.
+    auto fail = [&](const Token& token, const std::string& message) -> ParseResult
+    {
+        result.success = false;
+        result.instructions.clear();
+        result.error = message;
+        result.line = token.line;
+        result.column = token.column;
+
+        return result;
+    };
+
+    while (i < tokens.size())
     {
         const Token& token = tokens[i];
+
+        if (token.type == TokenType::EOF_TOKEN)
+        {
+            result.success = true;
+            return result;
+        }
+
+        // Vérifier qu'un opérande appartient
+        // à la même ligne que son instruction.
+        auto hasOperand = [&](size_t offset) -> bool
+        {
+            return offset < tokens.size() - i &&
+                   tokens[i + offset].type != TokenType::EOF_TOKEN &&
+                   tokens[i + offset].line == token.line;
+        };
+
+        size_t operandCount = 0;
+
+        enum class OperandFormat
+        {
+            None,
+            Register,
+            RegisterRegister,
+            RegisterAddress,
+            Address
+        };
+
+        OperandFormat format;
+
         switch (token.type)
         {
             case TokenType::NOP:
             case TokenType::HLT:
             case TokenType::RET:
-            {
-                Instruction instruction;
-                
-                instruction.opcode = token.type;
-
-                instructions.push_back(instruction);
-
+                format = OperandFormat::None;
                 break;
-            }
-
-            case TokenType::MOV:
-            case TokenType::ADD:
-            case TokenType::SUB:
-            case TokenType::CMP:
-            {
-                Instruction instruction;
-
-                instruction.opcode = token.type;
-
-                if (i + 3 < tokens.size())
-                {
-                    instruction.operands.push_back(tokens[i + 1]);
-                    instruction.operands.push_back(tokens[i + 3]);
-                }
-                
-                instructions.push_back(instruction);
-
-                break;
-            }
 
             case TokenType::PUSH:
             case TokenType::POP:
             case TokenType::INC:
             case TokenType::DEC:
-            {
-                Instruction instruction;
-
-                instruction.opcode = token.type;
-
-                if (i + 1 < tokens.size())
-                    instruction.operands.push_back(tokens[i + 1]);
-
-                instructions.push_back(instruction);
-
+                format = OperandFormat::Register;
                 break;
-            }
+
+            case TokenType::MOV:
+            case TokenType::ADD:
+            case TokenType::SUB:
+            case TokenType::CMP:
+                format = OperandFormat::RegisterRegister;
+                break;
 
             case TokenType::LOAD:
             case TokenType::STORE:
-            {
-                Instruction instruction;
-                
-                instruction.opcode = token.type;
-
-                if (i + 3 < tokens.size())
-                {
-                    instruction.operands.push_back(tokens[i + 1]);
-                    instruction.operands.push_back(tokens[i + 3]);
-                }
-
-                instructions.push_back(instruction);
-
+                format = OperandFormat::RegisterAddress;
                 break;
-            }
 
             case TokenType::CALL:
             case TokenType::JMP:
             case TokenType::JZ:
             case TokenType::JNZ:
-            {
-                Instruction instruction;
-                
-                instruction.opcode = token.type;
-
-                if (i + 1 < tokens.size())
-                    instruction.operands.push_back(tokens[i + 1]);
-
-                instructions.push_back(instruction);
-
+                format = OperandFormat::Address;
                 break;
-            }
-        
+
             default:
+                return fail(token, "Unexpected token: " + token.lexeme);
+        }
+
+        switch (format)
+        {
+            case OperandFormat::None:
+                operandCount = 0;
+                break;
+
+            case OperandFormat::Register:
+            case OperandFormat::Address:
+                operandCount = 1;
+                break;
+
+            case OperandFormat::RegisterRegister:
+            case OperandFormat::RegisterAddress:
+                operandCount = 3;
                 break;
         }
+
+        // Vérifier que tous les éléments attendus
+        // sont présents sur la ligne courante.
+        for (size_t n = 1; n <= operandCount; ++n)
+        {
+            if (!hasOperand(n))
+            {
+                return fail(
+                    token,
+                    "Missing or incomplete operand for " + token.lexeme
+                );
+            }
+        }
+
+        // Vérifier les types d'opérandes.
+        if (format == OperandFormat::Register)
+        {
+            if (!IsRegister(tokens[i + 1].type))
+                return fail(tokens[i + 1], "Expected register");
+        }
+        else if (format == OperandFormat::Address)
+        {
+            if (tokens[i + 1].type != TokenType::NUMBER)
+                return fail(tokens[i + 1], "Expected address");
+        }
+        else if (format == OperandFormat::RegisterRegister ||
+                 format == OperandFormat::RegisterAddress)
+        {
+            if (!IsRegister(tokens[i + 1].type))
+                return fail(tokens[i + 1], "Expected register");
+
+            if (tokens[i + 2].type != TokenType::COMMA)
+                return fail(tokens[i + 2], "Expected comma");
+
+            const TokenType expected =
+                format == OperandFormat::RegisterRegister
+                    ? TokenType::REGISTER_A
+                    : TokenType::NUMBER;
+
+            if (format == OperandFormat::RegisterRegister)
+            {
+                if (!IsRegister(tokens[i + 3].type))
+                    return fail(tokens[i + 3], "Expected register");
+            }
+            else if (tokens[i + 3].type != expected)
+            {
+                return fail(tokens[i + 3], "Expected address");
+            }
+        }
+
+        // Refuser les opérandes supplémentaires.
+        if (hasOperand(operandCount + 1))
+        {
+            return fail(
+                tokens[i + operandCount + 1],
+                "Unexpected extra operand"
+            );
+        }
+
+        Instruction instruction;
+        instruction.opcode = token.type;
+
+        if (operandCount == 1)
+        {
+            instruction.operands.push_back(tokens[i + 1]);
+        }
+        else if (operandCount == 3)
+        {
+            instruction.operands.push_back(tokens[i + 1]);
+            instruction.operands.push_back(tokens[i + 3]);
+        }
+
+        result.instructions.push_back(instruction);
+
+        i += operandCount + 1;
     }
 
-    return instructions;
+    result.success = true;
+    return result;
 }

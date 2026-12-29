@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <string>
+#include <cstddef>
 
 enum class TokenType
 {
@@ -51,4 +52,7 @@ struct Token
     std::string lexeme;
 
     uint16_t value = 0;
+
+    size_t line = 0;
+    size_t column = 0;
 };

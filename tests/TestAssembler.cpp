@@ -164,5 +164,77 @@ void TestAssembler()
         std::remove("test.az8");
     }
 
+    // ========================================
+    // Test : propagation des erreurs du Parser
+    // ========================================
+
+    {
+        auto result = assembler.AssembleDetailed(
+            "NOP\n"
+            "MOV A\n"
+            "HLT\n"
+        );
+
+        // L'assemblage doit échouer
+        assert(!result.success);
+
+        // Aucun octet ne doit être généré
+        assert(result.bytes.empty());
+
+        // Un diagnostic doit être disponible
+        assert(!result.error.empty());
+
+        // L'erreur doit être localisée
+        assert(result.line == 2);
+        assert(result.column == 1);
+    }
+
+    // ========================================
+    // Test : erreur de lecture du fichier source
+    // ========================================
+
+    {
+        auto result = assembler.AssembleFileDetailed(
+            "fichier_inexistant.a8s"
+        );
+
+        assert(!result.success);
+        assert(result.bytes.empty());
+        assert(!result.error.empty());
+
+        assert(result.line == 0);
+        assert(result.column == 0);
+    }
+
+    // ========================================
+    // Test : erreur syntaxique dans un fichier
+    // ========================================
+
+    {
+        std::ofstream source("test_invalid.a8s");
+
+        assert(source.is_open());
+
+        source
+            << "NOP\n"
+            << "MOV A\n"
+            << "HLT\n";
+
+        source.close();
+
+        auto result = assembler.AssembleFileDetailed(
+            "test_invalid.a8s"
+        );
+
+        assert(!result.success);
+        assert(result.bytes.empty());
+        assert(!result.error.empty());
+
+        assert(result.line == 2);
+        assert(result.column == 1);
+
+        std::remove("test_invalid.a8s");
+    }
+
     std::cout << "[PASS] Assembler\n";
 }

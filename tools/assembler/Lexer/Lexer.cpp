@@ -7,53 +7,62 @@
 std::vector<Token> Lexer::Tokenize(const std::string& source)
 {
     std::vector<Token> tokens;
-
     std::stringstream input(source);
     std::string line;
-    std::string normalized;
+    size_t lineNumber = 0;
 
-    // ========================================
-    // Prétraitement du code source
-    // ========================================
-
+    // Parcourir les lignes sans modifier les positions du texte d'origine.
     while (std::getline(input, line))
     {
-        // Supprimer les commentaires de la ligne courante
-        size_t commentPos = line.find(';');
+        lineNumber++;
 
-        if (commentPos != std::string::npos)
-            line = line.substr(0, commentPos);
+        // Ignorer les commentaires à partir du premier point-virgule.
+        const size_t commentPos = line.find(';');
+        const size_t limit = (commentPos == std::string::npos) ? line.size() : commentPos;
 
-        // Normaliser les virgules
-        for (char c : line)
+        size_t pos = 0;
+
+        while (pos < limit)
         {
-            if (c == ',')
-                normalized += " , ";
-            else
-                normalized += c;
+            const unsigned char c = static_cast<unsigned char>(line[pos]);
+
+            if (std::isspace(c))
+            {
+                pos++;
+                continue;
+            }
+
+            // Isoler la virgule en conservant sa colonne d'origine.
+            if (line[pos] == ',')
+            {
+                Token token = ParseWord(",");
+                token.line = lineNumber;
+                token.column = pos + 1;
+                tokens.push_back(token);
+                pos++;
+                continue;
+            }
+
+            const size_t begin = pos;
+
+            while (pos < limit && !std::isspace(static_cast<unsigned char>(line[pos])) && line[pos] != ',')
+            {
+                pos++;
+            }
+            
+            Token token = ParseWord(line.substr(begin, pos - begin));
+            token.line = lineNumber;
+            token.column = begin + 1;
+            tokens.push_back(token);
         }
-
-        // Preserve separation between lines
-        normalized += '\n';
     }
 
-    // ========================================
-    // Tokenization
-    // ========================================
+    // Convention : les positions commencent à 1 ; EOF pointe après le source.
+    const bool endsWithNewline = !source.empty() && source.back() == '\n';
+    const size_t eofLine = lineNumber + (endsWithNewline ? 1 : 0);
+    const size_t eofColumn = endsWithNewline || lineNumber == 0 ? 1 : line.size() + 1;
 
-    std::stringstream stream(normalized);
-    std::string word;
-
-    while (stream >> word)
-    {
-        tokens.push_back(ParseWord(word));
-    }
-    
-    // ========================================
-    // End of file
-    // ========================================
-
-    tokens.push_back({ TokenType::EOF_TOKEN, "EOF", 0 });
+    tokens.push_back({ TokenType::EOF_TOKEN, "EOF", 0, eofLine == 0 ? 1 : eofLine, eofColumn });
 
     return tokens;
 }

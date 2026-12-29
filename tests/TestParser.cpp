@@ -4,14 +4,23 @@
 #include <cassert>
 #include <iostream>
 
-void TestParser()
+// ========================================
+// Instructions sans opérande
+// ========================================
+
+static void TestParserNoOperands()
 {
     Lexer lexer;
     Parser parser;
+
     {
         auto tokens = lexer.Tokenize("NOP");
 
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
         assert(instructions[0].opcode == TokenType::NOP);
@@ -20,7 +29,11 @@ void TestParser()
     {
         auto tokens = lexer.Tokenize("HLT");
 
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
         assert(instructions[0].opcode == TokenType::HLT);
@@ -29,16 +42,34 @@ void TestParser()
     {
         auto tokens = lexer.Tokenize("RET");
 
-        auto instructions = parser.Parse(tokens);
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
         assert(instructions[0].opcode == TokenType::RET);
     }
+}
+
+// ========================================
+// Instructions registre / registre
+// ========================================
+
+static void TestParserRegisterRegister()
+{
+    Lexer lexer;
+    Parser parser;
 
     {
         auto tokens = lexer.Tokenize("MOV A, B");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -52,8 +83,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("ADD A, B");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -67,8 +102,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("SUB A, B");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -82,8 +121,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("CMP A, B");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -94,11 +137,25 @@ void TestParser()
         assert(instructions[0].operands[0].type == TokenType::REGISTER_A);
         assert(instructions[0].operands[1].type == TokenType::REGISTER_B);
     }
+}
+
+// ========================================
+// Instructions à registre unique
+// ========================================
+
+static void TestParserSingleRegister()
+{
+    Lexer lexer;
+    Parser parser;
 
     {
         auto tokens = lexer.Tokenize("PUSH A");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -111,8 +168,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("POP A");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -125,8 +186,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("INC A");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -139,8 +204,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("DEC A");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -150,11 +219,25 @@ void TestParser()
 
         assert(instructions[0].operands[0].type == TokenType::REGISTER_A);
     }
+}
+
+// ========================================
+// Instructions registre / adresse
+// ========================================
+
+static void TestParserRegisterAddress()
+{
+    Lexer lexer;
+    Parser parser;
 
     {
         auto tokens = lexer.Tokenize("LOAD A, 1000h");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -168,8 +251,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("STORE A, 2000h");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -180,11 +267,25 @@ void TestParser()
         assert(instructions[0].operands[0].type == TokenType::REGISTER_A);
         assert(instructions[0].operands[1].value == 0x2000);
     }
+}
+
+// ========================================
+// Instructions à adresse unique
+// ========================================
+
+static void TestParserAddress()
+{
+    Lexer lexer;
+    Parser parser;
 
     {
         auto tokens = lexer.Tokenize("CALL 2000h");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -197,8 +298,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("JMP 4000h");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -211,8 +316,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("JZ 4000h");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -225,8 +334,12 @@ void TestParser()
 
     {
         auto tokens = lexer.Tokenize("JNZ 4000h");
-        
-        auto instructions = parser.Parse(tokens);
+
+        auto result = parser.Parse(tokens);
+
+        assert(result.success);
+
+        const auto& instructions = result.instructions;
 
         assert(instructions.size() == 1);
 
@@ -236,6 +349,42 @@ void TestParser()
 
         assert(instructions[0].operands[0].value == 0x4000);
     }
+}
+
+// ========================================
+// Test : operande manquant
+// ========================================
+
+static void TestParserMissingOperand()
+{
+    Lexer lexer;
+    Parser parser;
+
+    auto tokens = lexer.Tokenize(
+        "NOP\n"
+        "MOV A\n"
+        "HLT\n"
+    );
+    auto result = parser.Parse(tokens);
+
+    assert(!result.success);
+    assert(result.instructions.empty());
+    assert(result.line == 2);
+    assert(result.column == 1);
+    }
+
+// ========================================
+// Suite des tests du Parser
+// ========================================
+
+void TestParser()
+{
+    TestParserNoOperands();
+    TestParserRegisterRegister();
+    TestParserSingleRegister();
+    TestParserRegisterAddress();
+    TestParserAddress();
+    TestParserMissingOperand();
 
     std::cout << "[PASS] Parser\n";
 }

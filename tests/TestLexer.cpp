@@ -212,6 +212,40 @@ static void TestLexerMultilineComments()
 }
 
 // ========================================
+// Vérification des positions des tokens
+// ========================================
+
+static void TestLexerPositions()
+{
+    Lexer lexer;
+
+    auto tokens = lexer.Tokenize(
+        "; Initialisation\n"
+        "MOV A, B\n"
+        "HLT\n"
+    );
+
+    assert(tokens.size() == 6);
+
+    assert(tokens[0].line == 2);
+    assert(tokens[0].column == 1);
+
+    assert(tokens[1].line == 2);
+    assert(tokens[1].column == 5);
+
+    assert(tokens[2].line == 2);
+    assert(tokens[2].column == 6);
+
+    assert(tokens[3].line == 2);
+    assert(tokens[3].column == 8);
+
+    assert(tokens[4].line == 3);
+    assert(tokens[4].column == 1);
+
+    assert(tokens[5].type == TokenType::EOF_TOKEN);
+}
+
+// ========================================
 // Lexer test suite
 // ========================================
 
@@ -225,6 +259,7 @@ void TestLexer()
     TestLexerComments();
     TestLexerCaseInsensitive();
     TestLexerMultilineComments();
+    TestLexerPositions();
 
     std::cout << "[PASS] Lexer\n";
 }
