@@ -246,6 +246,27 @@ static void TestLexerPositions()
 }
 
 // ========================================
+// Test : dépassement d'une adresse 16 bits
+// ========================================
+
+static void TestLexerAddressOverflow()
+{
+    Lexer lexer;
+
+    auto tokens = lexer.Tokenize(
+        "JMP 10000h\n"
+    );
+
+    assert(tokens.size() == 3);
+
+    assert(tokens[0].type == TokenType::JMP);
+
+    // Une adresse dépassant 16 bits ne doit
+    // jamais être acceptée comme nombre valide.
+    assert(tokens[1].type == TokenType::NUMBER_OUT_OF_RANGE);
+}
+
+// ========================================
 // Lexer test suite
 // ========================================
 
@@ -260,6 +281,7 @@ void TestLexer()
     TestLexerCaseInsensitive();
     TestLexerMultilineComments();
     TestLexerPositions();
+    TestLexerAddressOverflow();
 
     std::cout << "[PASS] Lexer\n";
 }

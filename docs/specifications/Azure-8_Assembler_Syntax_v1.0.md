@@ -73,7 +73,7 @@ Le langage évite volontairement les constructions complexes.
 ## Extension
 
 ```text
-.asm
+.a8s
 ```
 
 ---

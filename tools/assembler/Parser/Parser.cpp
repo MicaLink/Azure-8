@@ -145,8 +145,19 @@ ParseResult Parser::Parse(
         }
         else if (format == OperandFormat::Address)
         {
-            if (tokens[i + 1].type != TokenType::NUMBER)
-                return fail(tokens[i + 1], "Expected address");
+            const Token& operand = tokens[i + 1];
+
+            if (operand.type == TokenType::NUMBER_OUT_OF_RANGE)
+                return fail(operand, "Address out of range");
+
+            if (operand.type == TokenType::INVALID_NUMBER)
+                return fail(operand, "Invalid number");
+
+            if (operand.type == TokenType::UNKNOWN)
+                return fail(operand, "Invalid addresss: " + operand.lexeme);
+            
+            if (operand.type != TokenType::NUMBER)
+                return fail(operand, "Expected address");
         }
         else if (format == OperandFormat::RegisterRegister ||
                  format == OperandFormat::RegisterAddress)

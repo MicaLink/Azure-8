@@ -3,6 +3,8 @@
 #include <sstream>
 #include <algorithm>
 #include <cctype>
+#include <limits>
+#include <stdexcept>
 
 std::vector<Token> Lexer::Tokenize(const std::string& source)
 {
@@ -175,12 +177,33 @@ Token Lexer::ParseWord(const std::string& word)
 
     if (IsNumber(word))
     {
-        return
+        try
         {
-            TokenType::NUMBER,
-            word,
-            ParseNumber(word)
-        };
+            const bool hexadecimal = word.back() == 'h' || word.back() == 'H';
+
+            const std::string digits = hexadecimal ? word.substr(0, word.size() - 1) : word;
+
+            const unsigned long value = std::stoul(digits, nullptr, hexadecimal ? 16 : 10);
+
+            // Refuser toute valeur dépassant 16 bits.
+            if (value > std::numeric_limits<uint16_t>::max())
+                return { TokenType::NUMBER_OUT_OF_RANGE, word };
+
+            return
+            {
+                TokenType::NUMBER,
+                word,
+                static_cast<uint16_t>(value)
+            };
+        }
+        catch (const std::invalid_argument&)
+        {
+            return { TokenType::INVALID_NUMBER, word };
+        }
+        catch (const std::out_of_range&)
+        {
+            return { TokenType::NUMBER_OUT_OF_RANGE, word };
+        }     
     }
 
     return { TokenType::UNKNOWN, word };

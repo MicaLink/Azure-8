@@ -42,7 +42,9 @@ enum class TokenType
     EOL,
     EOF_TOKEN,
 
-    UNKNOWN
+    UNKNOWN,
+    INVALID_NUMBER,
+    NUMBER_OUT_OF_RANGE
 };
 
 struct Token
