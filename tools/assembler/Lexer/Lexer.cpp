@@ -206,5 +206,10 @@ Token Lexer::ParseWord(const std::string& word)
         }     
     }
 
+    // Détecter un littéral numérique malformé.
+    // Les instructions et registres ont déjà été reconnus.
+    if (!word.empty() && std::isdigit(static_cast<unsigned char>(word.front())))
+        return { TokenType::INVALID_NUMBER, word };
+
     return { TokenType::UNKNOWN, word };
 }

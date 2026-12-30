@@ -154,7 +154,7 @@ ParseResult Parser::Parse(
                 return fail(operand, "Invalid number");
 
             if (operand.type == TokenType::UNKNOWN)
-                return fail(operand, "Invalid addresss: " + operand.lexeme);
+                return fail(operand, "Invalid address: " + operand.lexeme);
             
             if (operand.type != TokenType::NUMBER)
                 return fail(operand, "Expected address");

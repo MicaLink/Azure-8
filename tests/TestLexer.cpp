@@ -267,6 +267,23 @@ static void TestLexerAddressOverflow()
 }
 
 // ========================================
+// Vérifier la classification d'un nombre malformé.
+// ========================================
+
+static void TestLexerInvalidNumber()
+{
+    Lexer lexer;
+
+    const auto tokens = lexer.Tokenize("JMP 12Gh\n");
+
+    assert(tokens.size() == 3);
+    assert(tokens[0].type == TokenType::JMP);
+    assert(tokens[1].type == TokenType::INVALID_NUMBER);
+    assert(tokens[1].line == 1);
+    assert(tokens[1].column == 5);
+}
+
+// ========================================
 // Lexer test suite
 // ========================================
 
@@ -282,6 +299,7 @@ void TestLexer()
     TestLexerMultilineComments();
     TestLexerPositions();
     TestLexerAddressOverflow();
+    TestLexerInvalidNumber();
 
     std::cout << "[PASS] Lexer\n";
 }
