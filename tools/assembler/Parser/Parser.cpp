@@ -168,19 +168,28 @@ ParseResult Parser::Parse(
             if (tokens[i + 2].type != TokenType::COMMA)
                 return fail(tokens[i + 2], "Expected comma");
 
-            const TokenType expected =
-                format == OperandFormat::RegisterRegister
-                    ? TokenType::REGISTER_A
-                    : TokenType::NUMBER;
+            // Vérifier le deuxième opérande selon le format.
+            const Token& operand = tokens[i + 3];
 
             if (format == OperandFormat::RegisterRegister)
             {
-                if (!IsRegister(tokens[i + 3].type))
-                    return fail(tokens[i + 3], "Expected register");
+                if (!IsRegister(operand.type))
+                    return fail(operand, "Expected register");
             }
-            else if (tokens[i + 3].type != expected)
+            else
             {
-                return fail(tokens[i + 3], "Expected address");
+                // Distinguer les erreurs numériques des erreurs de type.
+                if (operand.type == TokenType::NUMBER_OUT_OF_RANGE)
+                    return fail(operand, "Address out of range");
+
+                if (operand.type == TokenType::INVALID_NUMBER)
+                    return fail(operand, "Invalid number");
+
+                if (operand.type == TokenType::UNKNOWN)
+                    return fail(operand, "Invalid address: " + operand.lexeme);
+
+                if (operand.type != TokenType::NUMBER)
+                    return fail(operand, "Expected address");
             }
         }
 
