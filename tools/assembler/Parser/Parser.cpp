@@ -124,6 +124,18 @@ ParseResult Parser::Parse(
                 break;
         }
 
+        // Vérifier la virgule avant le contrôle complet
+        // du nombre d'opérandes.*
+        if (format == OperandFormat::RegisterRegister || format == OperandFormat::RegisterAddress)
+        {
+            if (hasOperand(1) && hasOperand(2))
+            {
+                if (tokens[i + 2].type != TokenType::COMMA)
+                    return fail(tokens[i + 2], "Expected comma");
+            }
+        }
+        
+
         // Vérifier que tous les éléments attendus
         // sont présents sur la ligne courante.
         for (size_t n = 1; n <= operandCount; ++n)
