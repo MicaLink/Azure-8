@@ -284,6 +284,23 @@ static void TestLexerInvalidNumber()
 }
 
 // ========================================
+// Vérifier la classification d'un registre inconnu.
+// ========================================
+
+static void TestLexerUnknownRegister()
+{
+    Lexer lexer;
+
+    const auto tokens = lexer.Tokenize("MOV E, A\n");
+
+    assert(tokens.size() == 5);
+    assert(tokens[1].type == TokenType::UNKNOWN);
+    assert(tokens[1].lexeme == "E");
+    assert(tokens[1].line == 1);
+    assert(tokens[1].column == 5);
+}
+
+// ========================================
 // Lexer test suite
 // ========================================
 
@@ -300,6 +317,7 @@ void TestLexer()
     TestLexerPositions();
     TestLexerAddressOverflow();
     TestLexerInvalidNumber();
+    TestLexerUnknownRegister();
 
     std::cout << "[PASS] Lexer\n";
 }

@@ -174,9 +174,16 @@ ParseResult Parser::Parse(
         else if (format == OperandFormat::RegisterRegister ||
                  format == OperandFormat::RegisterAddress)
         {
-            if (!IsRegister(tokens[i + 1].type))
-                return fail(tokens[i + 1], "Expected register");
+            // Vérifier le premier registre.
+            const Token& firstOperand = tokens[i + 1];
 
+            if (firstOperand.type == TokenType::UNKNOWN)
+                return fail(firstOperand, "Invalid register");
+            
+            if (!IsRegister(firstOperand.type))
+                return fail(firstOperand, "Expected register");
+
+            // Vérifier la virgule.
             if (tokens[i + 2].type != TokenType::COMMA)
                 return fail(tokens[i + 2], "Expected comma");
 
@@ -185,6 +192,9 @@ ParseResult Parser::Parse(
 
             if (format == OperandFormat::RegisterRegister)
             {
+                if (operand.type == TokenType::UNKNOWN)
+                    return fail(operand, "Invalid register");
+
                 if (!IsRegister(operand.type))
                     return fail(operand, "Expected register");
             }
