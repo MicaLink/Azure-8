@@ -152,8 +152,13 @@ ParseResult Parser::Parse(
         // Vérifier les types d'opérandes.
         if (format == OperandFormat::Register)
         {
-            if (!IsRegister(tokens[i + 1].type))
-                return fail(tokens[i + 1], "Expected register");
+            const Token& operand = tokens[i + 1];
+
+            if (operand.type == TokenType::UNKNOWN)
+                return fail(operand, "Invalid register");
+
+            if (!IsRegister(operand.type))
+                return fail(operand, "Expected register");
         }
         else if (format == OperandFormat::Address)
         {
