@@ -371,7 +371,45 @@ static void TestParserMissingOperand()
     assert(result.instructions.empty());
     assert(result.line == 2);
     assert(result.column == 1);
+}
+
+// ========================================
+// Tests de non-regression des diagnostics
+// ========================================
+
+static void TestParserSyntaxDiagnostics()
+{
+    Lexer lexer;
+    Parser parser;
+
+    struct TestCase
+    {
+        const char* source;
+        const char* expectedError;
+        size_t expectedLine;
+        size_t expectedColumn;
+    };
+
+    const TestCase cases[] =
+    {
+        { "ADD A",   "Invalid operand count", 1, 1 },
+        { "MOV A,",  "Invalid operand count", 1, 1 },
+        { "LOAD A,", "Invalid operand count", 1, 1 },
+        { "MOV A B", "Expected comma",        1, 7 }
+    };
+
+    for (const auto& test : cases)
+    {
+        const auto tokens = lexer.Tokenize(test.source);
+        const auto result = parser.Parse(tokens);
+
+        assert(!result.success);
+        assert(result.instructions.empty());
+        assert(result.error == test.expectedError);
+        assert(result.line == test.expectedLine);
+        assert(result.column == test.expectedColumn);
     }
+}
 
 // ========================================
 // Suite des tests du Parser
@@ -385,6 +423,7 @@ void TestParser()
     TestParserRegisterAddress();
     TestParserAddress();
     TestParserMissingOperand();
-
+    TestParserSyntaxDiagnostics();
+    
     std::cout << "[PASS] Parser\n";
 }

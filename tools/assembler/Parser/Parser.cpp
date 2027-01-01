@@ -104,6 +104,9 @@ ParseResult Parser::Parse(
                 break;
 
             default:
+                if (token.type == TokenType::UNKNOWN)
+                    return fail(token, "Unknown instruction");
+
                 return fail(token, "Unexpected token: " + token.lexeme);
         }
 
@@ -142,10 +145,17 @@ ParseResult Parser::Parse(
         {
             if (!hasOperand(n))
             {
-                return fail(
-                    token,
-                    "Missing or incomplete operand for " + token.lexeme
-                );
+                if (format == OperandFormat::RegisterRegister || format == OperandFormat::RegisterAddress)
+                {
+                    if (n == 2 && hasOperand(1))
+                        return fail(token, "Invalid operand count");
+                    
+                    if (n == 3 && hasOperand(1) && tokens[i + 2].type != TokenType::COMMA)
+                        return fail(token, "Expected comma");
+
+                    return fail(token, "Invalid operand count");
+                }
+                return fail(token, "Missing or incomplete operand for " + token.lexeme);
             }
         }
 
