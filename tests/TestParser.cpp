@@ -392,10 +392,19 @@ static void TestParserSyntaxDiagnostics()
 
     const TestCase cases[] =
     {
-        { "ADD A",   "Invalid operand count", 1, 1 },
-        { "MOV A,",  "Invalid operand count", 1, 1 },
-        { "LOAD A,", "Invalid operand count", 1, 1 },
-        { "MOV A B", "Expected comma",        1, 7 }
+        { "ADD A",             "Invalid operand count",    1, 1 },
+        { "MOV A,",            "Invalid operand count",    1, 1 },
+        { "LOAD A,",           "Invalid operand count",    1, 1 },
+        { "MOV A B",           "Expected comma",           1, 7 },
+        { "MULT A, B",         "Unknown instruction",      1, 1 },
+        { "MOV E, A",          "Invalid register",         1, 5 },
+        { "MOV A, E",          "Invalid register",         1, 8 },
+        { "CALL 10000h",       "Address out of range",     1, 6 },
+        { "CALL 12Gh",         "Invalid number",           1, 6 },
+        { "CALL A",            "Expected address",         1, 6 },
+        { "RET A",             "Unexpected extra operand", 1, 5 },
+        { "JMP DEBUT",         "Invalid address: DEBUT",   1, 5 },
+        { "NOP\nHLT\nMOV A B", "Expected comma",           3, 7 }
     };
 
     for (const auto& test : cases)
